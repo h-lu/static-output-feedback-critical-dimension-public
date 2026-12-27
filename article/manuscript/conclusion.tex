@@ -1,19 +1,25 @@
-\begin{proof}[Proof of Theorem~\ref{thm:main}]
-\textbf{(1)}
-In these cases $d(m,p)$ is odd by Lemma~\ref{lem:parity}, so
-Proposition~\ref{prop:positive} gives real pole assignment.
+\subsection{Completion of the classification}\label{sec:completion}
 
-\noindent\textbf{(2)}
-Proposition~\ref{prop:two} for two outputs and
-Theorem~\ref{thm:realify} for two even counts give
-\eqref{eq:missing}. Proposition~\ref{prop:transfer} gives the open
-sets with the prescribed margin. For three outputs and $p\ge3$,
-Theorem~\ref{thm:four} covers $p\equiv0,1,2\pmod4$ by
-Corollary~\ref{cor:polynomial}(2). Theorem~\ref{thm:reflection}
-covers $p\equiv3\pmod4$ by Corollary~\ref{cor:polynomial}(1).
-Transposition gives all the exchanged cases.
+Reversal in grade $n$ carries the constant line onto $\R t^n$.
+Thus the last construction fits the same criterion as the others.
+
+\begin{proof}[Proof of Theorem~\ref{thm:classification} and Corollary~\ref{cor:grass}]
+Section~\ref{sec:plants} proves the parity criterion and the two
+odd-degree assertions. Suppose the degree is even. After exchanging
+channels if needed, Proposition~\ref{prop:two} covers two outputs
+and Proposition~\ref{thm:realify} covers two even counts.
+
+Otherwise we can take $p$ odd and $m,p\ge3$. If $m$ is even,
+Proposition~\ref{prop:dilation} applies. For two odd counts with
+different residues modulo four, take $m\equiv3$, $p\equiv1$.
+For equal residues order them by $m\le p$. Proposition~\ref{prop:dilation}
+then covers both cases except $m=3$, $p\equiv3\pmod4$. In that case
+use Proposition~\ref{thm:reflection} with $V(t)=R(1/t)$ and
+$k=n$ in \eqref{eq:missing}.
+
+Thus \eqref{eq:missing} holds in every even-degree case in
+Table~\ref{tab:cases}. Proposition~\ref{prop:transfer} gives
+\eqref{eq:margin}. The choice of a plant without a complex base
+point in Section~\ref{sec:plants} then gives the even-degree
+assertion of the corollary.
 \end{proof}
-
-The remaining question is whether density can hold when $m,p\ge4$
-and at least one of $m,p$ is odd. The smallest pairs still to
-decide, up to transposition, include $(4,5)$ and $(5,5)$.

@@ -1,0 +1,226 @@
+\section{Polynomial determinants and gain matrices}\label{sec:plants}
+
+We use the same compactification of the gain matrices for every
+channel pair. It lets us pass from a polynomial exclusion to
+an open set in the full plant space. In the other direction it
+relates real pole assignment to a linear section of the Grassmannian.
+The homeomorphism $\Sigma\mapsto(A\tp,C\tp,B\tp)$ preserves the
+closed-loop spectrum on replacing $K$ by $K\tp$, so we can exchange
+the channel counts.
+
+\subsection{A determinant outside the gain chart}
+
+For $X=\binom{H}{J}$ with $H$ square of size $m$, define
+\begin{equation}\label{eq:extended}
+ f_{\Sigma,X}(s)=\det\begin{pmatrix}sI_n-A&-BJ\\-C&H\end{pmatrix}.
+\end{equation}
+The coefficients are linear in the maximal minors of $X$, by
+expansion in the last $m$ columns. The coefficient at degree $n$ is
+$\det H$. When $H$ is
+invertible the Schur complement gives
+\begin{equation}\label{eq:gain}
+       f_{\Sigma,X}(s)=\det H\,\det(sI_n-A-BJH^{-1}C).
+\end{equation}
+A block companion realization \cite[Lemma~2.2]{Lu} will be useful
+also on the boundary $\det H=0$.
+For an arbitrary matrix
+\begin{equation}\label{eq:companion}
+ W(s)=[D(s)\ {-P(s)}],\qquad
+ D=s^p I_m+\sum_{i=0}^{p-1}D_i s^i,\qquad P=\sum_{i=0}^{p-1}P_i s^i,
+\end{equation}
+where $D_i\in\R^{m\times m}$ and $P_i\in\R^{m\times p}$,
+take $A$ in $p$ block rows of size $m$, with first block column
+$-D_{p-1},\ldots,-D_0$, identity superdiagonal and zeros elsewhere.
+Take $B$ with blocks $P_{p-1},\ldots,P_0$ and $C=[I_m\ 0\ \cdots\ 0]$.
+Then
+\begin{equation}\label{eq:realize}
+                 f_{\Sigma,X}(s)=\det(W(s)X)
+\end{equation}
+for all frames, including $\det H=0$. Indeed, for $H=I_m$ and $J=K$
+successive elimination of the blocks $x_{j+1}=s x_j+
+(D_{p-j}-P_{p-j}K)x_1$ leaves $(D-PK)x_1=0$. The pivots are
+constant and the polynomials monic. Equations \eqref{eq:gain} and
+\eqref{eq:realize} then agree for invertible $H$, hence everywhere
+by polynomiality.
+
+We allow Laurent polynomial rows and rows with finite nonzero
+poles. Only the maximal minors need be polynomial after a common
+rescaling. As in \cite[Proposition~2.4]{Lu}, we reverse the
+polynomial matrix and then shift $A$. See \cite[Proposition~2.3]{Fer}
+for a related M\"obius map.
+For $(3,4)$, Hao \cite[\S\S3--4]{Hao}
+also treats limits of gain graphs with $\det H=0$.
+
+\begin{proposition}\label{prop:transfer}
+Let $V(t)$ be an $m\times N$ matrix over $\R(t)$. Suppose that
+for a fixed integer $k$,
+\begin{equation}\label{eq:missing}
+       t^k\det(V(t)X)\in\V_n\setminus\R t^n
+                    \qquad\text{for every real frame }X .
+\end{equation}
+Then \eqref{eq:margin} holds on a nonempty open set for each $M>0$.
+\end{proposition}
+
+\begin{proof}
+We first find polynomial rows of grade $p$ with the same scaled
+minors up to one nonzero constant. Let $\mathcal R$ be the row
+space of $V$ over $\R(t)$, of dimension $m$ by \eqref{eq:missing}.
+The module $\mathcal R\cap\R[t]^{1\times N}$ has rank $m$ and
+torsion-free quotient in $\R[t]^{1\times N}$. Over the principal
+ideal domain $\R[t]$ the quotient is free. Thus a basis of the
+module extends to a polynomial basis of the ambient module.
+The matrix $V_0$ of these $m$ rows has relatively prime maximal
+minors, by expansion of the determinant of the extended basis.
+Since the rows span $\mathcal R$, the scaled minors of $V$ are
+the corresponding minors of $V_0$ times one rational function.
+This function is polynomial by coprimality and \eqref{eq:missing}
+on coordinate frames.
+
+We can arrange that the leading row vectors of $V_0$ are independent.
+Given a dependence, reduce a row of largest participating degree
+by multiples of the others, using powers of $t$ to match the degrees.
+This preserves the minors and decreases the sum of row degrees.
+At termination the sum is the degree of some minor, hence at most
+$n$. Every nonzero polynomial row in $\mathcal R$ has degree at
+least $p$. Otherwise its at most $p$ coefficient vectors have an
+$m$-plane in their common kernel, contradicting \eqref{eq:missing}
+on a frame of that plane. All row degrees are therefore $p$, the
+sum is $n$, and the common polynomial factor is constant. The
+basis extension also gives $\operatorname{rank}V_0(0)=m$.
+
+Choose a real invertible $T$ with $V_0(0)T=[I_m\ 0]$. Apply
+\eqref{eq:realize} to $s^p V_0(1/s)T$. For this plant
+$f_{\Sigma,X}=s^n\det(V_0(1/s)TX)$ is nonconstant on every real
+frame. On the compact set $X\tp X=I_m$, and uniformly on some
+neighborhood of the plant, we therefore have
+\[
+  \sum_{j=1}^n\big|[s^j]f_{\Sigma,X}\big|\ge c_0>0,\qquad
+  |f_{\Sigma,X}(0)|\le B_0 .
+\]
+Take $R>0$ with $B_0((1+1/R)^n-1)<c_0$. If all roots had modulus
+greater than $R$, expansion of $f_{\Sigma,X}(0)\prod_j(1-s/s_j)$
+over its roots $s_j$ would contradict the lower bound. Orthonormalizing
+$\binom{I_m}{K}$ preserves the roots for every $K$. Thus every
+closed loop has a pole of real part at least $-R$ throughout this
+neighborhood. Translation by $A\mapsto A+(M+R+1)I_n$ gives
+\eqref{eq:margin}.
+\end{proof}
+
+\subsection{Generic plants and the pure power}
+
+We need the converse construction on a dense open set. We include
+the choice of coordinates since density is taken in the entire
+space $\Pl_{m,p}$.
+
+\begin{lemma}\label{lem:generic}
+On a dense open subset of $\Pl_{m,p}$, \eqref{eq:realize} holds
+with a matrix \eqref{eq:companion} having no complex base point.
+Its maximal minors have greatest common divisor one and maximum
+degree $n$.
+\end{lemma}
+
+\begin{proof}
+The stack of $C,CA,\ldots,CA^{p-1}$ is invertible on a dense open
+set, since it is invertible for the block shift with first block
+column zero in \eqref{eq:companion}. On this set solve
+\[
+        CA^p+\sum_{i=0}^{p-1}D_i CA^i=0 .
+\]
+Let $S_1=C$ and $S_{j+1}=S_j A+D_{p-j}C$ for $1\le j\le p$.
+Then $S_{p+1}=0$ and the stack $S$ of $S_1,\ldots,S_p$ is
+invertible by unit triangularity. The matrices $SAS^{-1},SB,CS^{-1}$
+are those of \eqref{eq:companion}, with $P_i$ read from $SB$.
+All the coefficients depend continuously on the plant. Conversely,
+small changes in the lower coefficients of $W$ are realized by
+small changes of the plant, keeping this basis $S$ fixed.
+
+In the complex coefficient space of \eqref{eq:companion}, the
+matrices with a complex base point form a Zariski closed set.
+Indeed the incidence defined by $\det(WX)\equiv0$ is closed in the
+product with the projective Grassmannian, so its projection is closed
+\cite[Tag 01WC]{Stacks}. To give a point outside this set we use
+the Wronskian of the annihilator, a variant of
+\cite[proof of Proposition~2.5]{Lu} with a prescribed leading block.
+Set
+\begin{equation}\label{eq:osc}
+        O(s)_{ij}=[z^j]\,z^i(s-z)^p,\qquad
+                   0\le i<m,\quad 0\le j<N .
+\end{equation}
+The leading coefficient is $[I_m\ 0]$. Given a complex frame $X$,
+let the rows of $L$ form a basis of its annihilator. Regard them
+as polynomials $L_i(z)$ of grade $N-1$. Then
+\[
+       \det\binom{O(s)}{L}
+           =\det\left(\frac{L_i^{(j)}(s)}{j!}\right)_{0\le i,j<p}.
+\]
+Indeed in powers of $z-s$ the first $p$ columns of $O$ are zero
+and the last $m$ form a lower triangular matrix with diagonal
+$(-1)^p$. The column permutation contributes the same sign
+$(-1)^{mp}$ as this block. Choosing the $L_i$ with strictly
+increasing degrees gives a nonzero leading coefficient on the
+right by the Vandermonde determinant of the degrees.
+Thus $\det(O(s)X)\not\equiv0$ on every complex frame. The proper
+algebraic exceptional set has empty interior on real coefficients.
+By the changes of $W$ allowed above, this proves density among
+plants as well.
+
+The minor $\det D$ is monic of degree $n$. A common nonconstant
+factor would leave all minors in a space of dimension at most $n$.
+Then $\det(WX)\equiv0$ would impose at most $n$ homogeneous linear
+equations on the Pl\"ucker coordinates. Such equations have a common
+complex solution on the Grassmannian, since $n$ general hyperplanes
+have $d(m,p)>0$ distinct points of intersection with it
+\cite[(2) and the discussion following Theorem~1.3]{RS} and the
+complex Grassmannian is compact. We may pad a shorter list by zero
+equations before approximation.
+\end{proof}
+
+For odd $d(m,p)$, any $n$ real homogeneous linear equations on the
+Pl\"ucker coordinates have a real solution. A general real tuple
+cuts the smooth complex Grassmannian transversely in $d(m,p)$
+distinct points by \eqref{eq:degree}, so conjugation gives a real
+plane. Such tuples are dense since the exceptional algebraic set is
+proper. The real Grassmannian is compact, so the conclusion holds
+for every tuple.
+For $V$ in Corollary~\ref{cor:grass} and a target $T\ne0$ of grade $n$, apply
+this to the coefficients of $F_X$ modulo the line $\R T$. These
+are $n$ linear equations by Cauchy--Binet. In the absence of real
+base points the resulting multiple of $T$ is nonzero. For plants
+in Lemma~\ref{lem:generic} and monic targets of degree $n$, the
+block $H$ is then invertible and \eqref{eq:gain} supplies the gain.
+
+Conversely, in any nonempty open set disjoint from $S_{m,p}$ choose
+a plant as in Lemma~\ref{lem:generic}. Then $V(t)=W(t-1)$ has no
+complex base point and retains the degree and gcd conditions. A
+multiple of $t^n$ on a real frame would be nonzero, hence would give
+a gain assigning $(s+1)^n$, a contradiction. This proves
+Corollary~\ref{cor:grass} once \eqref{eq:margin} is established.
+
+\subsection{The parity test}
+
+We include the arithmetic behind the list in
+Theorem~\ref{thm:classification} \cite{Ber}, \cite[Proposition~1.5]{RS}.
+By symmetry suppose $m\le p$. In
+\[
+    d(m,p)=\frac{(mp)!}{\prod_{0\le i<m,\ 0\le j<p}(i+j+1)}
+\]
+the denominator has at most $\lfloor mp/q\rfloor$ factors divisible
+by any $q\ge2$. Indeed, writing $m=Aq+r$, $p=Bq+s$, $0\le r,s<q$,
+their number is
+\[
+       ABq+As+Br+\max(0,r+s-q)
+              \le ABq+As+Br+\lfloor rs/q\rfloor .
+\]
+For $p\ge m\ge3$ there is a power of two in $[m+p,mp]$. The largest
+power at most $mp$ works since $mp/2\ge m+p-1$ except at $(3,3)$,
+where we use $8$. At this power the inequality is strict by the
+largest denominator factor $m+p-1$. Summing over powers of two
+proves evenness.
+
+For $m=2$ we have $d(2,p)=\binom{2p}{p}/(p+1)$. The exponent of
+two in $j!$ is $\sum_{k\ge1}\lfloor j/2^k\rfloor=j-s_2(j)$,
+where $s_2$ counts ones in binary. Thus the exponent in $d(2,p)$
+is $s_2(p+1)-1$. Finally $d(1,p)=1$.
+
+It remains to construct \eqref{eq:missing} for each even-degree
+pair. We use $k=0$ unless the power of $t$ is indicated explicitly.

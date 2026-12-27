@@ -1,9 +1,9 @@
 \newcommand{\DoNotLoadEpstopdf}{}
 \documentclass[11pt,a4paper]{article}
 \ifdefined\pdftrailerid\pdftrailerid{}\fi
-\usepackage[a4paper,hmargin=28mm,vmargin=25mm,ignoreheadfoot,verbose]{geometry}
 \usepackage[T1]{fontenc}
 \usepackage{lmodern}
+\usepackage[a4paper,hmargin=28mm,vmargin=25mm,ignoreheadfoot,verbose]{geometry}
 \usepackage{amsmath,amssymb,amsthm,mathtools,booktabs}
 \usepackage{microtype}
 \usepackage{xcolor}
@@ -11,79 +11,97 @@
 \usetikzlibrary{arrows.meta}
 \definecolor{navy}{RGB}{19,65,107}
 \usepackage[colorlinks=true,linkcolor=navy,citecolor=navy,urlcolor=navy]{hyperref}
-\hypersetup{pdfauthor={Haibo Lu},
-  pdftitle={Real static output-feedback stabilizability at the critical dimension: Two- and three-channel classifications and even channel pairs}}
+\hypersetup{pdfauthor={Haibo Lu},pdftitle={A classification of generic stabilizability by real static output feedback at the critical dimension}}
 \newtheorem{theorem}{Theorem}[section]
+\newtheorem{corollary}[theorem]{Corollary}
 \newtheorem{proposition}[theorem]{Proposition}
 \newtheorem{lemma}[theorem]{Lemma}
-\newtheorem{corollary}[theorem]{Corollary}
 \theoremstyle{definition}
-\newtheorem{definition}[theorem]{Definition}
 \newtheorem{construction}[theorem]{Construction}
 \newcommand{\R}{\mathbb R}
 \newcommand{\C}{\mathbb C}
-\newcommand{\PP}{\mathbb P}
-\newcommand{\OO}{\mathcal O}
-\newcommand{\calS}{\mathcal S}
-\newcommand{\calP}{\mathcal P}
+\newcommand{\Pl}{\mathcal P}
 \newcommand{\Gr}{\operatorname{Gr}}
-\newcommand{\rank}{\operatorname{rank}}
-\newcommand{\im}{\operatorname{im}}
-\newcommand{\Aut}{\operatorname{Aut}}
-\newcommand{\ord}{\operatorname{ord}}
-\newcommand{\Span}{\operatorname{span}}
-\newcommand{\coeff}[2]{[#1^{#2}]}
-\newcommand{\tpose}{^{\mathsf T}}
-\newcommand{\diag}{\operatorname{diag}}
-\newcommand{\srm}{\operatorname{sgn}}
-\numberwithin{equation}{section}
-\newcommand{\res}{\operatorname{res}}
-\newcommand{\ud}{\,\mathrm{d}}
-\newcommand{\Dcal}{\mathcal D}
-\newcommand{\Mcal}{\mathcal M}
-\newcommand{\Wcal}{\mathcal W}
-\newcommand{\Lcal}{\mathcal L}
+\newcommand{\V}{\mathcal V}
 \newcommand{\eps}{\varepsilon}
 \newcommand{\ii}{\mathrm i}
-\newcommand{\scm}{\nu}
-\newcommand{\meet}[1]{\langle #1\rangle}
+\newcommand{\dd}{\,\mathrm d}
+\newcommand{\tp}{^{\mathsf T}}
+\newcommand{\diag}{\operatorname{diag}}
 \newcommand{\norm}[1]{\lVert #1\rVert}
-\newcommand{\cl}{\operatorname{cl}}
-\title{Real static output-feedback stabilizability\\at the critical dimension\\
-\large Two- and three-channel classifications and even channel pairs}
+\newcommand{\scm}[1]{\mathcal L\bigl(#1\bigr)}
+\newcommand{\mom}[1]{\mathcal I\bigl(#1\bigr)}
+\newcommand{\field}{\mathbb R(u)}
+\newcommand{\resp}{\mathcal D}
+\newcommand{\MJ}{\mathcal M_J}
+\newcommand{\MW}{\mathcal M_W}
+\newcommand{\epar}{\mathrm e}
+\newcommand{\opar}{\mathrm o}
+\newcommand{\res}{\operatorname{res}}
+\newcommand{\wedgeform}{\mathcal B}
+\newcommand{\OO}{\mathrm O}
+\newcommand{\MM}{\mathrm M}
+\newcommand{\NN}{\mathrm N}
+\newcommand{\hatS}{\widehat S}
+\newcommand{\hatB}{\widehat B}
+\newcommand{\hatC}{\widehat C}
+\newcommand{\hatD}{\widehat D}
+\newcommand{\PP}{\mathbb P}
+\newcommand{\sheaf}{\mathcal O}
+\newcommand{\Aut}{\operatorname{Aut}}
+\newcommand{\Span}{\operatorname{span}}
+\newcommand{\Dcal}{\mathcal D}
+\newcommand{\Mcal}{\mathcal M}
+\newcommand{\meet}[1]{\langle #1\rangle}
+\numberwithin{equation}{section}
+\title{A classification of generic stabilizability by real static output feedback at the critical dimension}
 \author{Haibo Lu\\ \normalsize Shanghai Institute of Technology}
-\date{27 December 2026}
+\date{28 December 2026}
 \begin{document}
 \maketitle
 \begin{abstract}
-For real continuous-time linear systems with $m$ outputs, $p$ inputs and
-$mp$ states, we study density of the plants stabilizable by real static
-output feedback. We prove that for two outputs density holds exactly
-when $p+1$ is a power of two. For three outputs density fails for every
-$p\ge3$. We also prove failure of density whenever both counts are even.
-All conclusions hold with inputs and outputs exchanged. In each negative
-case, given any positive margin, there is a nonempty open set of plants
-for which every real gain leaves an eigenvalue to the right of that
-margin. For three outputs we construct polynomial determinants using
-four points on a rational curve or a perturbation of two polynomial rows
-evaluated near a reflection. Both constructions exclude identically
-vanishing determinants on the entire real Grassmannian.
+Consider real continuous-time linear plants with $m$ outputs, $p$
+inputs and $mp$ states. We prove that those stabilizable by real
+static output feedback are dense if and only if the Grassmannian
+$\Gr(m,\C^{m+p})$ has odd Pl\"ucker degree. Equivalently, one
+channel count is one, or the smaller is two and the larger is
+one less than a power of two. Otherwise, for each $M>0$ we
+construct a nonempty Euclidean open set of plants on which every
+real constant gain leaves a pole with real part greater than $M$.
+To control unbounded gains we construct polynomial determinants
+on real planes that omit every multiple of $t^{mp}$, including
+zero. To complete the classification we move the center of a
+dilation and combine the resulting relations at the roots of a target
+polynomial with two vanishing moments and a further coefficient at infinity.
 \end{abstract}
 \input{introduction}
-\input{transfer}
+\input{plants}
 \input{two}
 \input{incidence}
-\input{four}
-\input{four-limits}
+\input{construction}
+\input{graphs}
 \input{reflection}
+\input{quadrature}
+\input{adjacent}
+\input{centered}
+\input{displacement}
+\input{symbols}
+\input{bounds}
+\input{scale}
+\input{moments}
+\input{three}
 \input{reciprocal}
 \input{finite}
 \input{roots}
 \input{conclusion}
 \appendix
-\input{degree}
-\input{effective}
+\input{parameters}
 \section*{Use of artificial intelligence}
-OpenAI Codex (GPT-6.3 Astra) was used extensively to assist in developing and checking mathematical arguments, searching the literature, preparing and revising the manuscript, and preparing and running reproducible computational materials. The mathematical conclusions are based on the arguments presented in the paper. The author takes responsibility for the manuscript.
+OpenAI Codex (GPT-6.3 Astra) was used extensively to assist in
+developing and checking mathematical arguments, searching the
+literature, preparing and revising the manuscript, and preparing
+and running reproducible computational materials. The mathematical
+conclusions are based on the arguments presented in the paper.
+The author takes responsibility for the manuscript.
 \input{references}
 \end{document}

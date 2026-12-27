@@ -1,0 +1,168 @@
+\section{Orthogonality and the surviving minors}\label{sec:quad}
+
+We finish the proof of Proposition~\ref{prop:reduction}. The sign
+in Lemma~\ref{lem:strict} gives a positive limiting integral. The
+target in \eqref{eq:graph} gives a second evaluation that is zero
+except for one choice of the first prefix. We analyze equality by
+quadrature at the roots of $P_L$.
+
+\subsection{Degree bounds in the cofactor expansion}
+
+Let $S_{-1}=0$, $S_0=1$ and $S_{j+1}(y)=yS_j(y)-S_{j-1}(y)$.
+These monic polynomials for $j\ge0$ are orthonormal for the measure
+$\nu_{\rm sc}$ below, by the substitution $y=2\cos\vartheta$,
+\begin{equation}\label{eq:Chebyshev}
+   S_j(2\cos\vartheta)=\frac{\sin((j+1)\vartheta)}{\sin\vartheta},
+       \qquad \dd\nu_{\rm sc}(y)=\frac{\sqrt{4-y^2}}{2\pi}\dd y
+                    \quad(-2<y<2).
+\end{equation}
+For polynomials in $u$ set
+\begin{equation}\label{eq:semicircle}
+             \scm F=\int_{-2}^2 F(\ii y)\dd\nu_{\rm sc}(y).
+\end{equation}
+By \eqref{eq:recurrence}, $P_j(\ii y)=\ii^j S_j(y)$. Thus
+\begin{equation}\label{eq:ortho}
+       \scm{P_j F}=(-1)^j[u^j]F \qquad(\deg F\le j).
+\end{equation}
+The roots of $P_j$ are simple and imaginary, and successive
+polynomials are coprime. We will also use the identity
+\begin{equation}\label{eq:pprime}
+            (u^2+4)P_j'=juP_j+2(j+1)P_{j-1},
+\end{equation}
+which follows by induction from \eqref{eq:recurrence}.
+
+For $0\le r'<s'$ the determinant of the
+coefficient vectors of $t^{r'},t^{s'}$ in the ordered basis $1,t$
+is $(-1)^{r'}P_{s'-r'-1}$. Indeed multiplication by $t$ has
+determinant $-1$, and $t^i=P_{i-2}+tP_{i-1}$ for $i>0$.
+
+In the expansion of $Z$ from \eqref{eq:cof} select a minor of $M$
+of order $j$ on index sets $I,J\subset\{1,\ldots,r-1\}$. With $s$
+strictly lower triangular corrections in the remaining determinant,
+the multiplier is $\pm u^s t^{d_*-j-s}$. We have
+\[
+ \sum I\ge j(j+1)/2,\qquad \sum J\ge \sum I+2s ,
+\]
+since the complementary row indices exceed the complementary column
+indices by at least $2s$ in total. Thus $\eta\ge2j+2s$ in
+\eqref{eq:minor}. The same bound applies with $w$ replaced by
+$w_1$. In fact, decreasing the indices of $I$ by one, increasing
+those of $J$ by one, then dilating by $\phi$ gives the original
+minor by \eqref{eq:hankel}, preserving the excess. If $r-1\in J$
+the original minor is zero.
+
+Use \eqref{eq:graph} to replace $wd$ when computing the alternating
+determinant of $Z,d$ in \eqref{eq:cof}. Since
+$N_0-(d_*-j-s)-1=L+x+s\ge L-a>0$ with $x=i+j-a$, the corresponding term
+of $B$ in \eqref{eq:omega} has the form
+\begin{equation}\label{eq:term}
+ \begin{gathered}
+         \pm \xi P_{L+x+s}(u)\ u^s w_1\det M_{I,J},\\
+  \deg(u^s w_1\det M_{I,J})\le L+(1+e)x-2x^2-2j-s .
+ \end{gathered}
+\end{equation}
+The index of $P$ exceeds the degree bound by $2x^2-ex+2j+2s$,
+positive unless $x=j=s=0$.
+
+\subsection{The case of equality}
+
+Suppose that $r\ge2$ occurs along a sequence
+$(\theta,c)\to(-1,0)$. Fix the dimensions on a subsequence and
+normalize as in Lemma~\ref{lem:strict}. Since $\scm{B_\infty}>0$,
+\eqref{eq:ortho} and \eqref{eq:term} require $i=a$ and $\xi\ne0$
+eventually. In particular this excludes the identically zero
+response for $r\ge2$ along the sequence.
+
+Now $N_0=L+r$ and $[u^L]w=\xi$. Indeed only the term $w t^r$
+of $wd$ can contribute at $t^{L+r}$ by Lemma~\ref{lem:grades}
+after restoring the two pure segments. Since $w$ is a coordinate
+of $\Omega$, $\xi$ has a finite limit. For $x=j$ the terms in
+\eqref{eq:term} have grade at most $2L+ej-2j^2$. The entire
+$j=0$ contribution is $\xi P_L w_1$ by triangularity and the
+sign $(-1)^{d_*}$ in \eqref{eq:omega}. Hence
+\begin{equation}\label{eq:boundary}
+       \scm B=(-1)^L\theta^L\xi^2,\qquad [u^{2L}]B=\theta^L\xi^2 .
+\end{equation}
+In particular $\xi_\infty=\lim\xi\ne0$.
+
+The polynomial $B_\infty-(-1)^L\xi_\infty^2 P_L^2$ has grade
+$2L-1$ and integral zero. On this grade \eqref{eq:semicircle}
+is a positively weighted sum of the values at the $L$ roots of
+$P_L$. Indeed divide by $P_L$, discard the multiple by
+\eqref{eq:ortho}, and interpolate the remainder. Positivity of each
+weight follows by applying the formula to the square of the
+corresponding real cardinal polynomial in $y$ at the roots of $S_L$.
+By Lemma~\ref{lem:strict} we obtain
+\begin{equation}\label{eq:zeros}
+                   P_L(u)=0 \quad\Longrightarrow\quad B_\infty(u)=0 .
+\end{equation}
+
+We show that $w_\infty=\lim w$ also vanishes at these roots.
+The products $w b_j$ for $1\le j<r$ are bounded in coefficients
+by the first row of $A$ and the normalization of $\Omega$. Since
+$[u^L]w_\infty=\xi_\infty\ne0$, all the $b_j$ for $j\ge1$ and
+their dilates have rational limits away from the zeros of the
+limiting denominators. The limiting $Z$ is nonzero in the quadratic
+extension. Otherwise evaluating \eqref{eq:cof} with $b_0=0$
+would give $B_\infty=0$ identically. Thus at generic $t$ we can use
+\begin{equation}\label{eq:lastentry}
+     (w b_0) Z(t)=\xi t^{L+r}-w d(t)\big|_{b_0=0}
+\end{equation}
+to bound $w b_0$. In fact we can choose as many distinct real
+$u=t-t^{-1}$ as needed away from the limiting poles and zeros of
+$Z$. Interpolating \eqref{eq:lastentry} for $w b_0$ in the grade
+given by \eqref{eq:minor} gives a coefficient bound, so we may
+also take a limit of $w b_0$.
+
+If $P_L(u)=0$ and $w_\infty(u)\ne0$, then
+$w_\infty(-u)=\overline{w_\infty(u)}\ne0$. All entries of $H$
+therefore converge there. Both values of the limiting $d$ over
+$u$ are nonzero by \eqref{eq:graph}, since $t$ and $-1/t$ are
+nonzero. Thus $H^2+uH-I_r$ is invertible in the limit. Deleting
+the first row and column leaves nullity at most one. The resulting
+matrix is $-I_{d_*}-\overline A A$ in the limit, as in
+Lemma~\ref{lem:cofactor}. It is singular by \eqref{eq:zeros} and
+has even nullity by \eqref{eq:nullity}, a contradiction.
+
+It follows that $w_\infty=\xi_\infty P_L$. Eventually $w$ has
+simple roots, one near each root of $P_L$. Two distinct roots of
+$w$ cannot be related by $\phi$. Near a pair of nonzero limiting
+roots they would be conjugate by reality and uniqueness in the
+two neighborhoods. Comparison of imaginary parts would give
+$\theta=-1$. Near zero there is room for at most one root.
+
+For $1\le j<r$ the positions $(0,j)$ and $(1,j-1)$ of $M$ show
+that $w b_j$ and $w(b_j\circ\phi)$ are polynomials. Thus both a
+finite pole of $b_j$ and its preimage under $\phi$ must be roots
+of $w$. Such a pole can occur only at the fixed point $c$. It would be simple,
+and the residue matrix of $M$ would have rank at most one, since
+$w$ times every minor of order two is polynomial. For the largest
+$j\ge1$ with such a pole, the first $j+1$ rows and columns of the
+residue matrix have nonzero antidiagonal and zeros beyond it. This
+is impossible. Hence each $b_j$ for $j\ge1$ is polynomial, whereas
+\eqref{eq:minor} gives
+\[
+                    \deg(w b_j)\le L-1+e-j<L=\deg w .
+\]
+This contradicts $b_{r-1}\ne0$ and excludes $r\ge2$ in a
+neighborhood of $(-1,0)$ with $\theta\ne-1$.
+
+\subsection{A graph of size one}
+
+For $r=0$, \eqref{eq:graph} gives $w=\xi t^{L+i-a}$ with
+$w\ne0$. This is impossible since $L+i-a>0$ and the coefficient
+of $t$ in the basis $1,t$ of that power is $P_{L+i-a-1}\ne0$. For $r=1$ it gives
+\[
+                w(t+b_0)=\xi t^{L+i-a+1}.
+\]
+Comparing coefficients of $t$ yields $\xi\ne0$ and
+$w=\xi P_{L+i-a}$. By \eqref{eq:grade},
+$L+i-a\le L+(1+e)(i-a)-2(i-a)^2$, so $i=a$. The constant
+coefficient gives $wb_0=\xi P_{L-1}$.
+
+Thus the only nonzero coordinates of $\omega$ are, up to signs,
+$w,wb_0$ on the two prefixes $(f,g+1),(f+1,g)$ with $f=a$,
+$g=a+e-1$. The corresponding normalized original minors converge
+to these coordinates. Removing their nonzero difference factors
+in \eqref{eq:prefix} gives \eqref{eq:adj}, proving
+Proposition~\ref{prop:reduction}.

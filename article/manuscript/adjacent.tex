@@ -1,0 +1,161 @@
+\section{The common covector of two adjacent determinants}\label{sec:adjacent}
+
+We now study the simultaneous limits \eqref{eq:adj}. The two
+determinants have $m-1$ rows in common. Depending on the residue
+classes, we will change the order and sometimes the lengths of
+the lists.
+In every case we first let the determinants approach their two
+lines at a fixed dilation. We then let the dilation tend to a
+reflection. Keeping these limits separate allows us to differentiate
+an exterior product without differentiating a family of frames.
+
+\subsection{Normalization and deletion of a row}
+
+Use $v$ for the coordinate centered at the fixed point, or its
+reciprocal after reversal. Denote the multiplier in this coordinate
+by $q<0$, $q\ne-1$, and write $F_j=F(q^j v)$, and likewise for
+other functions. Let $F,G$ be polynomial rows of grades $d_F,d_G$ and length
+$f+g+1$, where $f,g\ge1$ and $d_F\ge f$, $d_G\ge g$. Their common
+list consists of $F_0,\ldots,F_{f-1},G_0,\ldots,G_{g-1}$. For any
+row $Y$ of the same length put
+\begin{equation}\label{eq:U}
+ \begin{split}
+ U(Y)&=\sigma v^{-\nu}\det(F_0,\ldots,F_{f-1},G_0,\ldots,G_{g-1},Y),
+                 \qquad \nu=\binom f2+\binom g2,\\
+ U(F_f)&=\alpha v^f\widetilde J,\qquad
+ U(G_g)=\beta v^g\widetilde W .
+ \end{split}
+\end{equation}
+Here $\sigma,\alpha,\beta$ are nonzero real scalars, and
+$\widetilde J,\widetilde W$ tend to the prescribed nonzero
+polynomials $J,W$ at fixed $q$. Thus the two scalars $\alpha,\beta$
+can absorb all nonzero constant factors in a change of lists.
+Moving $F_f$ past the $G$ rows
+changes only a constant sign. Put
+\begin{equation}\label{eq:Ugrades}
+ \begin{gathered}
+    h=f(d_F+1-f)+g(d_G+1-g),\qquad
+    \Delta_F=d_F-2f,\quad \Delta_G=d_G-2g .
+ \end{gathered}
+\end{equation}
+On constant rows $U$ has grade $h$ by distinctness of the coefficient
+indices. The grades of $\widetilde J,\widetilde W$ are
+$h+\Delta_F,h+\Delta_G$.
+
+We will sometimes reverse both generating rows in their prescribed
+grades and replace $q$ by $1/q$. For a list of length $k$ from
+a row of grade $D$ the new evaluations contribute a factor
+$v^{kD}q^{-D\binom k2}$ relative to the old ones at $1/v$, since
+the new row at $q^{-j}v$ is $q^{-jD}v^D F(q^j/v)$ for the first list.
+After accounting for the prefix powers at both ends, the contribution
+to the grade of reversal is $k(D+1-k)$. Thus the common covector
+reverses in grade $h$ and the two determinants in grades
+$h+\Delta_F,h+\Delta_G$, up to nonzero constants. These grades
+apply even if the limiting target has smaller degree.
+
+We may assume $U$ is an isometry from constant real rows to
+polynomials with the coefficient norm. Indeed full coefficient
+rank is a nonempty Zariski open condition. For an example, use $f$
+separate columns $(v^i,0)\tp$, $0\le i<f$, then $g$ columns
+$(0,v^j)\tp$, $d_G-g<j\le d_G$, and a shared column $(v^{d_F},1)\tp$.
+Relative to the last coordinate of $U$, the other coordinates are
+nonzero multiples of $v^{d_F-i}$ and $v^{-j}$ by the two
+Vandermonde determinants. These powers are distinct. Perturb each
+approximating frame as little as necessary to obtain full rank
+while preserving convergence of both scaled determinants. Right
+multiplication of the frame by an invertible matrix $T$ changes
+$U(Y)$ to $\det T\,U(YT^{-1})$. Choice of $T$ and $\sigma$ now
+gives the isometry. Furthermore multiplying $F,G$ by $a_1,a_2\ne0$
+and dividing $\sigma$ by $a_1^fa_2^g$ keeps $U$ fixed. It multiplies
+$\alpha,\beta$ by $a_1,a_2$, respectively.
+
+Let $M_F(Y,Z)$ be the determinant on $F_1,\ldots,F_{f-1}$,
+$G_1,\ldots,G_g,Y,Z$ divided by $v^{\nu-f+1}$. Define $M_G$
+on $F_1,\ldots,F_f,G_1,\ldots,G_{g-1},Y,Z$ with divisor
+$v^{\nu-g+1}$. Alternating deletion gives the identity
+\begin{equation}\label{eq:wedge}
+ \begin{split}
+       (U\wedge U_1)/v&=\widetilde J\MJ+\widetilde W\MW,\\
+       \MJ&=(-1)^g\sigma q^{-\nu}\alpha M_F,\qquad
+       \MW=\sigma q^{-\nu}\beta M_G .
+ \end{split}
+\end{equation}
+Here $(U\wedge U_1)(Y,Z)=U(Y)U_1(Z)-U(Z)U_1(Y)$ and
+$U_1(v)=U(qv)$. To verify \eqref{eq:wedge}, apply $U$ to the
+alternating dependence of the $f+g+2$ rows
+$F_1,\ldots,F_f,G_1,\ldots,G_g,Y,Z$. Only $F_f,G_g,Y,Z$ contribute.
+For the $F_f$ term the factor $v^f$ of \eqref{eq:U} cancels the
+change $v^{f-1}$ of divisor with one power left over, and the
+$G_g$ term gives the same power. Both forms wedge to zero with
+$U_1$ and vanish on insertion of any row of their defining lists.
+
+We will use the following degree rules, also on moving rows. On
+constant inputs the forms $\MJ,\MW$ have respective grades
+\begin{equation}\label{eq:forms}
+              j_0=h-\Delta_F-2,\qquad w_0=h-\Delta_G-2.
+\end{equation}
+For a list of grade $d$ already present $t$ times, select the
+parity part $\sum_k c_{2k+\pi} w^k$ of its generating row
+$\sum_j c_j v^j$, where $w=v^2$, $\pi\in\{0,1\}$. Inserting its
+$n$th derivative in $w$, up to any scalar, increases the grade bound
+in $v$ by $d-t-(2n+\pi)$. Inserting this derivative and the next
+increases it by
+\begin{equation}\label{eq:cost}
+                     2d-(2t+1)-2(2n+\pi)-2 .
+\end{equation}
+Indeed all selected indices in that list are distinct. The two
+additional ones increase the maximal sum by $2d-(2t+1)$ before
+the powers lost in the derivatives and parity extraction.
+
+If $\widetilde J D+\widetilde W H$ is bounded in fixed grades
+and the limiting $J,W$ are coprime, then $D,H$ are separately
+bounded provided the grade of $D$ is below $\deg W$ or that of
+$H$ is below $\deg J$. Otherwise division by the larger norm
+would give a nonzero relation in those grades at the limit.
+The same observation applies to arrays of coefficients.
+
+\subsection{A derivative test at reflection}
+
+Write
+\[
+   U=R(w)+vS(w),\qquad H=\lfloor h/2\rfloor,\quad H'=\lfloor(h-1)/2\rfloor
+\]
+with $R,S$ of grades $H,H'$. For any polynomial array $T(v)$
+write $T=T_{\epar}(w)+vT_{\opar}(w)$. Put $\delta=q^2-1$.
+The product in \eqref{eq:wedge} has a useful first variation.
+For $U$ converging in coefficients as $q\to-1$, using the same
+letters for limits, we have
+\begin{equation}\label{eq:variation}
+ \begin{split}
+ (U\wedge U_1)/v&\longrightarrow -2R\wedge S,\\
+ \delta^{-1}\big((U\wedge U_1)/v\big)_{\opar}
+ &=\frac{R(w)\wedge R(q^2w)+qw S(w)\wedge S(q^2w)}{\delta w}\\
+ &\longrightarrow \wedgeform:=R\wedge R'-wS\wedge S'.
+ \end{split}
+\end{equation}
+Indeed the numerator involves ordinary polynomial divided differences,
+since $R\wedge R=S\wedge S=0$. Primes on functions of $w$ denote
+derivatives in $w$. For any polynomial row $Y(w)$ with
+$R(Y)=S(Y)=0$, differentiation gives
+\begin{equation}\label{eq:square}
+          \wedgeform(Y,Y')=R(Y')^2-wS(Y')^2 .
+\end{equation}
+Consequently a vanishing sum with positive weights at negative
+nodes implies vanishing of the two contractions there.
+
+To interpolate these contractions we use a degree saving. If a
+covector $T$ of grade $h_0$ in $w$ vanishes on the derivatives
+of a row $Y$ of grade $d$ through order $j-1$, then
+\begin{equation}\label{eq:factorial}
+                 \deg T(Y^{(j)})\le h_0+d-2j .
+\end{equation}
+For $j\le d$, in $w^jY^{(j)}$ replace the falling factorial of
+the coefficient index $k$ by $\prod_{r=0}^{j-1}(k-d+r)$. Their
+difference has degree below $j$ in $k$ and contributes zero on
+contraction by the lower derivative identities. The replacement
+removes the $j$ highest indices, and division by $w^j$ gives
+\eqref{eq:factorial}. For $j>d$ the assertion is immediate.
+If all derivatives of a row are annihilated by both $R,S$,
+descending from the highest derivative gives annihilation of
+each coefficient separately. The isometry of $U$, preserved in
+coefficient limits, then implies that the row is zero.

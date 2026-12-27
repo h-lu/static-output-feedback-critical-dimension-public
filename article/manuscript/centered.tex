@@ -1,0 +1,213 @@
+\section{Comparison with center zero}\label{sec:centered}
+
+We first use the exterior identity with center zero. In the residue
+classes $(0,1),(0,3),(3,1)$ a comparison of leading coefficients
+gives an extra zero at reflection. After reversal this allows us
+to apply the derivative test of Section~\ref{sec:adjacent}.
+
+\begin{proposition}\label{prop:centered}
+In \eqref{eq:dimensions} assume either $e=0$ and $a$ even, or
+$e=1$ with $a$ odd and $b$ even. Take $c=0$. For all negative
+$\theta$ sufficiently close to $-1$, $\theta\ne-1$, there is no
+sequence realizing \eqref{eq:adj}.
+\end{proposition}
+
+In particular this includes $p=3$ for $m\equiv0\pmod4$ and
+$m=3$ for $p\equiv1\pmod4$. We give the argument also for these
+endpoints, where a list can have length one.
+
+\subsection{An evaluation at the preceding shift}
+
+Suppose that \eqref{eq:adj} holds along $q=\theta\to-1$ with
+$c=0$. We use $u$ for the variable, interchanging $F,G$ for $e=1$.
+In \eqref{eq:U} we then have
+\begin{equation}\label{eq:old}
+ \begin{gathered}
+ f=a,\qquad g=a+e-1,\qquad d_F=f+b,\quad d_G=g+b,\quad
+ h=(f+g)(b+1),\\
+ s=h+b-f=L-1+e,\qquad L=h+b-g,\qquad
+ J=P_s,\quad W=P_{L-e}.
+ \end{gathered}
+\end{equation}
+In particular $g$ is odd. The grades of $\widetilde J,\widetilde W$
+are $s,L$. Normalize $[u^s]\widetilde J=[u^{L-e}]\widetilde W=1$,
+take $U$ isometric and $\norm G=1$. The limits are first to
+$J,W$ at fixed $q$, then as $q\to-1$.
+
+We will study the two-variable polynomial
+\begin{equation}\label{eq:phi}
+    \Phi(u,z)=U(u)\bigl(G(z)\bigr)
+            =\prod_{j=0}^{g-1}(z-q^j u)\,\Xi(u,z).
+\end{equation}
+Here $\norm\Phi=\norm G=1$ by isometry, and $U(G_j)=0$ for
+$0\le j<g$ gives the displayed factors.
+The separate grades of $\Xi$ are $h-g,b$, and its coefficients
+are bounded since multiplication by the product stays injective
+at $q=-1$. We have
+\begin{equation}\label{eq:mu}
+        \Xi(u,q^g u)=\mu\widetilde W,\qquad
+                    \beta=\mu\prod_{j=0}^{g-1}(q^g-q^j).
+\end{equation}
+Thus $\mu$ is bounded. We will prove that it tends to zero.
+
+Consider the polynomial
+\begin{equation}\label{eq:back}
+ B=U_1(F_0)/u^f,\qquad
+ \rho=[u^s]B=(-1)^f q^{T_G-\nu}\alpha,\qquad
+ T_G=g d_G-\binom g2 .
+\end{equation}
+It has grade $s$ by distinctness of indices. At the highest
+coefficient, compared to $U(F_f)/u^f$, the $F$ shifts undergo a
+cyclic permutation of length $f+1$, the $g$ shifts on $G$ increase
+by one with exponent sum $T_G$, and the divisor contributes
+$q^{-\nu}$. This proves the formula for $\rho$.
+
+\begin{lemma}\label{lem:back}
+At fixed $q$ sufficiently close to $-1$ the polynomials $B/\rho$
+are bounded. Their monic limits $B_*$ tend to $P_s$ as $q\to-1$.
+\end{lemma}
+
+\begin{proof}
+On the pair $F_0,F_{-1}$, multiplication of \eqref{eq:wedge}
+by $u^{1-2f}$ gives
+\[
+    -q^{-f}B(u)B(u/q)=\widetilde J D_1+\widetilde W D_2,
+      \qquad \deg D_1\le s,\quad \deg D_2\le L-4+2e .
+\]
+The multipliers $D_1,D_2$ are polynomials in $u$. Indeed adding two $F$ shifts to $t$ existing
+ones gains at least $2t+1$ powers at zero and at most
+$2d_F-2t-1$ at the top. Use $t=f-1,f$ respectively in
+\eqref{eq:forms}.
+
+For real $D$ of grade $s$ the form $\scm{D(u)D(u/q)}$ is
+uniformly positive definite near $q=-1$ by \eqref{eq:semicircle}.
+If $B/\rho$ were unbounded at fixed $q$, divide by its norm
+and take a limit $D$ of norm one with $\deg D<s$. After the
+corresponding quadratic rescaling both multipliers stay bounded
+by coprimeness, since $L-4+2e<s$. Thus
+\[
+         D(u)D(u/q)=P_s H_1+P_{L-e} H_2,\qquad
+           \deg H_1\le s,\qquad\deg H_2\le L-4+2e .
+\]
+The second term has grade at most $2s-2$, so comparison at
+$2s$ gives $\deg H_1<s$. Both terms have zero integral by
+\eqref{eq:ortho}, a contradiction. For a monic limit the same
+comparison gives
+$\scm{B_*(u)B_*(u/q)}=(-1)^s q^{-s}$.
+Uniform positivity gives boundedness, and as $q\to-1$ the only
+monic limit with squared norm one under this form is $P_s$,
+by orthogonality.
+\end{proof}
+
+\subsection{The highest coefficient of the other row}
+
+Put $c_d=[u^d]G$ with $d=d_G$ and
+\[
+       V=u^{b-1}U(c_d),\qquad
+       \tau=[u^{h-g}z^b]\Xi .
+\]
+By \eqref{eq:phi}, $V$ is bounded, has grade $L-1$, and
+$[u^{L-1}]V=\tau$. Evaluate \eqref{eq:wedge} on $F_0,c_d$,
+multiply by $u^{b-f}$ and divide by $\rho$. We obtain
+\begin{equation}\label{eq:compare}
+      -(B/\rho)V=\widetilde J H_J+\widetilde W H_W,\qquad
+       \deg H_J\le L-1,\qquad \deg H_W\le s-1.
+\end{equation}
+Indeed the extra $F$ row gains at least $f-1$ powers at zero
+and at most $b+1,b$ respectively at the top. In particular $u^{b-f}$ leaves no negative powers, since $b\ge1$.
+Prescribing $c_d$ lowers the largest possible exponent sum of the remaining $G$
+rows by $g,g-1$, respectively. These bounds with \eqref{eq:forms}
+give \eqref{eq:compare}. Lemma~\ref{lem:back} and $s-1<\deg J$
+ensure bounded multipliers in the first limit.
+
+For $e=0$, $s=L-1$. To compute the coefficient of $H_J$ at $s$,
+compare $M_F(F_0,c_d)$ with $U(c_d)$. Moving $F_0$ to the front
+crosses $f-1+g$ rows. The $G$ shifts increase by one, now with
+sum of exponents $T_G-g$ since $c_d$ is already in use.
+By \eqref{eq:wedge} and \eqref{eq:back},
+\[
+ [u^s]H_J=\frac{(-1)^g q^{-\nu}\alpha}{\rho}
+                 (-1)^{f-1+g}q^{T_G-g}\tau=-q^{-g}\tau .
+\]
+At the first limit \eqref{eq:ortho} gives
+$\scm{B_* V}=(-1)^s q^{-g}\tau$. By Lemma~\ref{lem:back}
+the left side differs from $(-1)^s\tau$ by a quantity tending to
+zero. Since $g$ is odd, $\tau\to0$. Comparison at degree $L$
+in \eqref{eq:mu} gives $\mu=q^{gb}\tau\to0$.
+
+For $e=1$, $f=g$ and $s=L$. Here $[u^{L-1}]H_W$ is needed.
+The highest coefficient of $u^{b-f} M_G(F_0,c_d)$ uses the same
+sets of exponents as the highest coefficient of $U(F_f)/u^f$.
+On $F$ we move $F_0$ across $2f-1$ rows in the first determinant
+and $F_f$ across $f$ in the second. On $G$ we have replaced shift
+zero by the highest coefficient row at the end. The ratio of
+scalar determinants is the Vandermonde on $q,\ldots,q^{g-1}$
+divided by that on $1,q,\ldots,q^{g-1}$. Both determinants are
+one for $g=1$. Consequently
+\[
+ \begin{split}
+ [u^{L-1}]H_W
+   &=\frac{\sigma q^{-\nu}\beta}{\rho}\,
+       \frac{(-1)^{f+1}\alpha}{\sigma\prod_{j=1}^{g-1}(q^j-1)}
+     =-\mu q^{\binom g2-T_G}(q^g-1).
+ \end{split}
+\]
+Now $\scm{B_*V}=(-1)^{L-1}\mu q^{\binom g2-T_G}(q^g-1)$
+by \eqref{eq:compare}. The left side tends to zero since
+$\deg V<L$ and $B_*\to P_L$. Again $\mu\to0$.
+
+\subsection{Reversal and the discrete derivative test}
+
+Reverse $F,G$ in grades $d_F,d_G$ and invert $q$, using the same
+letters for the resulting data. By Section~\ref{sec:adjacent},
+$U$ reverses in grade $h$ after choice of $\sigma$. Thus $\Phi$
+reverses in grades $(h,d_G)$, preserving the isometry and the
+normalization of $G$. In \eqref{eq:phi}, $\Xi$ reverses
+in grades $(h-g,b)$ up to a signed power of $q$. Its evaluation
+at the new $q^g u$ thus tends to zero, by reversal of
+\eqref{eq:mu} in grade $h-g+b=L$. The limiting $\Xi$ is
+divisible by $z+u$ since $g$ is odd. With $g=2r+1$, the other factors
+in \eqref{eq:phi} tend to $(z-u)^{r+1}(z+u)^r$. Hence
+$(z^2-u^2)^{r+1}$ divides the limiting $\Phi$. Separating the two
+$z$ parities and then the two $u$ parities shows that $R,S$ in
+\eqref{eq:variation} vanish on derivatives through order $r$ of
+both parity rows of $G$, in the variable $w=u^2$.
+
+The reversed targets in grades $s,L$ are $V_0(w),u^e E_0(w)$, where
+\begin{equation}\label{eq:reversepair}
+         V_0=u^sP_s(1/u),\qquad E_0=u^{L-e}P_{L-e}(1/u).
+\end{equation}
+Indeed $L$ is even when $e=0$ and odd when $e=1$. The polynomial
+$E_0$ has $\ell=(L-e)/2$ distinct roots $w_j<-1/4$ and, by
+\eqref{eq:pprime} at the reciprocal roots,
+\[
+          \frac{V_0(w_j)}{E_0'(w_j)}
+                 =-\frac{w_j^e(1+4w_j)}{L+1-e}.
+\]
+In particular these quotients have constant nonzero sign.
+
+Take $Y$ to be either parity row of $G$ differentiated $j\ge r$
+times. By \eqref{eq:forms} and \eqref{eq:cost} the two multipliers
+in \eqref{eq:wedge} on $Y,Y'$ have grades at most $L-2-e$ and
+$L-1$, respectively. The first bound is strictly below the degree
+$L$ of $u^e E_0$ in \eqref{eq:reversepair}. Since the two
+reversed targets are coprime, both multipliers are bounded
+at the first limit. In the coefficient of $u$ over $\R[w]$ the
+second term vanishes at all $w_j$, and the multiplier of $V_0$
+has grade at most $\ell-2$. Interpolation gives
+\[
+    \sum_j\frac{\big((U\wedge U_1)/u\big)_{\opar}(Y,Y')(w_j)}
+                    {E_0'(w_j)V_0(w_j)}=0
+\]
+at this limit. Divide by $q^2-1$ and use \eqref{eq:variation}.
+When both contractions vanish through the indicated order,
+\eqref{eq:square} gives a sum of one sign. Both contractions on
+$Y'$ vanish at the nodes. By \eqref{eq:factorial} their grades
+are at most
+\[
+     \lfloor h/2\rfloor+\lfloor d_G/2\rfloor-2(r+1)
+               \le\ell-1,\qquad h+d_G=L+2g.
+\]
+They vanish identically. Starting with order $r$, induction gives
+vanishing on every coefficient of $G$, contrary to the isometry
+and $\norm G=1$. This proves Proposition~\ref{prop:centered}.

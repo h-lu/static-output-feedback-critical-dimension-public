@@ -7,10 +7,10 @@ will control roots that diverge with the poles.
 
 \subsection{The choice of residues}
 
-Let $\Mcal$ be a real linear functional on $P_{40d}$ satisfying
+Let $\Mcal$ be a real linear functional on $\V_{40d}$ satisfying
 \begin{equation}\label{eq:positiveM}
       \Mcal\big(q(y)q(-y)\big)>0
-            \qquad (0\ne q\in P_{10d}).
+            \qquad (0\ne q\in \V_{10d}).
 \end{equation}
 This is an open condition by compactness on the unit sphere.
 For existence, sum the evaluations at more than $10d$ distinct
@@ -24,45 +24,45 @@ $\Mcal(q)=\sum_i\chi_i q(y_i)$ with every $\chi_i$ real and nonzero.
 Indeed the evaluations span the dual even after any one deletion,
 by Vandermonde interpolation. Thus in the affine space of solutions
 no coordinate vanishes identically. With $\rho>0$ small take
-\begin{equation}\label{eq:nodes}
+\begin{equation}\label{eq:pair-nodes}
        K_0=6d-5,\qquad x_i=\rho y_i,\qquad
        z_i=1/x_i,\qquad \xi_i=-x_i^{K_0}\chi_i .
 \end{equation}
-If Theorem~\ref{thm:reflection} fails, Lemma~\ref{lem:scalar} applies
+If Proposition~\ref{thm:reflection} fails, Lemma~\ref{lem:scalar} applies
 for every fixed such $\rho$ and every admissible $\lambda$, by first
 letting $s\downarrow0$. We shall take limits as $\lambda\to-1$
 at fixed $\rho$, then as $\rho\downarrow0$.
 
 \subsection{Cancellation of common factors}
 
-A polynomial of grade $j$ means a polynomial of degree at most $j$
-regarded as a homogeneous form of degree $j$ by homogenization.
-Reversal sends it to $\bar f(x)=x^j f(1/x)$. The bar will denote
-reversal only. For \eqref{eq:pairlim} we assign grades according to the table
+We homogenize in the stated grades, including zeros at infinity.
+In the following sections a bar denotes reversal, so
+$\bar f(x)=x^j f(1/x)$ for $f$ of grade $j$.
+For \eqref{eq:pairlim} we assign grades according to the table
 \[
-       M=r+1+\ell,\qquad
+       d_D=L+1+\ell,\qquad
   \begin{array}{c|cccc}
         &D&Y&V&W\\ \hline
-  \text{grade}&M&M-1&2b-2&3b-6.
+  \text{grade}&d_D&d_D-1&2d_P-2&3d_P-6.
   \end{array}
 \]
 Let $C$ be the homogeneous gcd of the entries of $V$ and let $g$
 be its grade. Then
-\begin{equation}\label{eq:common}
+\begin{equation}\label{eq:pair-common}
  V=CV_0,\qquad W=C C_\lambda W_0,\qquad
- j=3b-6-2g\ge0 ,
+ j=3d_P-6-2g\ge0 ,
 \end{equation}
 where $W_0$ has grade $j$. Indeed $V_0$ has no common finite root
-and its maximum degree is $2b-2-g$. The identity
+and its maximum degree is $2d_P-2-g$. The identity
 $V\times V_\lambda/t=W P_\lambda/\lambda$ gives the factorization
 of $W$ at finite roots by primitivity of $P_\lambda$.
 At infinity $V_0\times V_{0,\lambda}/t$ has degree at most
-$2(2b-2-g)-2$ by cancellation of the leading term. As $\deg P=b$,
+$2(2d_P-2-g)-2$ by cancellation of the leading term. As $\deg P=d_P$,
 this gives the claimed grade of $W_0$.
 
 Set $f=Cw$ and $s_0=2\ell+2+g$. Since $U=fV_0$, the scalar $f$
 has growth $O(t^{s_0})$ at infinity and only possible simple poles
-at the $z_i$. By \eqref{eq:residues},
+at the $z_i$. By \eqref{eq:pair-residues},
 \[
       \res_{z_i}f=\xi_i z_i C(z_i)D(z_i)D(z_i/\lambda).
 \]
@@ -92,7 +92,7 @@ can have a pole. Using
  V_0\cdot P_{\lambda^2}=t^2 C_\lambda W_0,\qquad
  V_{0,\lambda}\cdot P=t^2 C W_0/\lambda
 \]
-in \eqref{eq:residues} shows that the residues in \eqref{eq:correction}
+in \eqref{eq:pair-residues} shows that the residues in \eqref{eq:correction}
 are the negatives of those of $Z$. Thus their sum is polynomial.
 This proves \eqref{eq:finitechart}, including multiplicities when
 $D$ vanishes at a pole.
@@ -109,10 +109,10 @@ For $x=1/t$, write $\bar f=x^{s_0}f(1/x)$ and
 \[
             \mathcal H(x)=\bar C(x)\bar D(x)\bar D(\lambda x).
 \]
-Using \eqref{eq:nodes} and $s_0+1-g-2M=-K_0$ in the residues of
+Using \eqref{eq:pair-nodes} and $s_0+1-g-2d_D=-K_0$ in the residues of
 $f$ gives
 \begin{equation}\label{eq:reversal}
- \lambda^M\bar f(x)=\pi(x)+\sum_i\chi_i\frac{\mathcal H(x_i)}{x-x_i},
+ \lambda^{d_D}\bar f(x)=\pi(x)+\sum_i\chi_i\frac{\mathcal H(x_i)}{x-x_i},
  \qquad
  \Pi(x)=\pi(x)+\sum_i\chi_i\frac{\mathcal H(x_i)-\mathcal H(x)}{x-x_i}.
 \end{equation}
@@ -120,15 +120,15 @@ Here $\pi$ is the polynomial part, of degree at most $s_0$ by
 regularity of $f$ at $t=0$. Our second divisibility is
 \begin{equation}\label{eq:infinitychart}
  \bar D(x)\mid
- \lambda^{s_0-1-2M}\Pi(x)\Pi(x/\lambda)\bar W_0(x)-\beta\bar Y(x).
+ \lambda^{s_0-1-2d_D}\Pi(x)\Pi(x/\lambda)\bar W_0(x)-\beta\bar Y(x).
 \end{equation}
 At zero, reverse $ff_\lambda W_0/\lambda=\beta Y-ZD$ using
-$2s_0+j=M-1$. The factor $Z(1/x)/x$ is regular there. Replacing
-$\lambda^M\bar f$ by $\Pi$ changes it by a multiple of $\bar D$
+$2s_0+j=d_D-1$. The factor $Z(1/x)/x$ is regular there. Replacing
+$\lambda^{d_D}\bar f$ by $\Pi$ changes it by a multiple of $\bar D$
 regular at zero, and the same holds at the argument $x/\lambda$.
 At nonzero $x$, \eqref{eq:udef} gives
 \begin{equation}\label{eq:ureverse}
- x^{s_0}\lambda^M u(1/x)=\pi(x)+
+ x^{s_0}\lambda^{d_D} u(1/x)=\pi(x)+
    \sum_i\chi_i\frac{\mathcal H(x_i)-(x_i/x)^{K_0}\mathcal H(x)}{x-x_i}.
 \end{equation}
 Its difference from $\Pi$ is a multiple of $\mathcal H$ with multiplier
@@ -138,8 +138,8 @@ at all the remaining points, again with multiplicities.
 
 We record the high coefficients in \eqref{eq:ureverse}. Write
 $\mathcal H_{\le k}$ for truncation to degree $k$. Then
-\begin{equation}\label{eq:high}
- b_i=[t^{s_0+i}]\lambda^M u
+\begin{equation}\label{eq:pair-high}
+ b_i=[t^{s_0+i}]\lambda^{d_D} u
    =\sum_\nu\chi_\nu x_\nu^{i-1}\mathcal H_{\le K_0-i}(x_\nu)
               \qquad (1\le i\le K_0).
 \end{equation}
@@ -148,11 +148,11 @@ with $j<K_0$, the fraction for the node $x_\nu$ in
 \eqref{eq:ureverse} equals
 $\sum_{i=1}^{K_0-j}x_\nu^{j+i-1}x^{-i}$. For $j\ge K_0$ it is a
 polynomial in $x$ with all coefficients divisible by $x_\nu^{K_0}$
-as polynomials in the node. Thus the coefficients of $\lambda^M u$
+as polynomials in the node. Thus the coefficients of $\lambda^{d_D} u$
 through degree $s_0$ agree with those of $t^{s_0}\pi(1/t)$ up to
 $O(\rho^{K_0})$, since $\mathcal H$ has bounded coefficients.
 
-\subsection{Uniform bounds and iterated limits}
+\subsection{Uniform bounds and iterated limits}\label{sec:normalized-limits}
 
 To find the degrees that persist in \eqref{eq:finitechart} we need
 a lower bound on the norm of $u$. Define
@@ -162,7 +162,7 @@ a lower bound on the norm of $u$. Define
 \]
 Use the integers
 \begin{equation}\label{eq:indices}
- p_0=2L-2-\ell,\qquad R_*=2\ell+2g+3=s_0+g+1,\qquad
+ p_0=L-2-\ell,\qquad R_*=2\ell+2g+3=s_0+g+1,\qquad
  R_*+j=p_0+1 .
 \end{equation}
 By \eqref{eq:data} and \eqref{eq:pairlim},
@@ -171,8 +171,8 @@ By \eqref{eq:data} and \eqref{eq:pairlim},
 \end{equation}
 In fact multiplication by $v$ moves the $\widehat S$ index by
 at most one and commutes with lowering before reaching index zero.
-Starting with $\widehat S_{L-1}$ or $\widehat S_L$, there are at
-most $\lfloor\ell/2\rfloor\le a-1$ such multiplications. Counting
+Starting with $\widehat S_{J_*-1}$ or $\widehat S_{J_*}$, there are at
+most $\lfloor\ell/2\rfloor\le d/2-1$ such multiplications. Counting
 the odd powers of $t$ separately shows that the even and odd indices
 in $Y$ have respective lower bounds
 \begin{equation}\label{eq:indicesY}
@@ -182,7 +182,7 @@ in $Y$ have respective lower bounds
 Thus for some $0\le\delta\le2\ell+2$,
 \begin{equation}\label{eq:degD}
      \deg Y=p_0+\delta,\qquad
-     \deg D=\deg Y+1,\qquad M-\deg D=2\ell+2-\delta .
+     \deg D=\deg Y+1,\qquad d_D-\deg D=2\ell+2-\delta .
 \end{equation}
 This holds also at limits of normalized data, with $\delta$ computed
 anew there. By compactness and injectivity the norms of $D,Y$ are
@@ -192,7 +192,7 @@ of $\bar D$, taken together, also have norm bounded away from zero.
 Put
 \[
  \mathcal T_\rho=\norm{\bar C(\rho x)}\,\norm{\bar D(\rho x)}^2,
- \qquad \mathcal N=\norm{\lambda^M u}.
+ \qquad \mathcal N=\norm{\lambda^{d_D} u}.
 \]
 We use $\gtrsim$ for an inequality up to a positive factor uniform
 in the small parameters, and $\asymp$ for the two inequalities.
@@ -205,11 +205,11 @@ With tildes denoting normalization after the substitution $\rho x$,
 Its moments under $\Mcal$ against $1,x,\ldots,x^g$ cannot all be
 arbitrarily small. Indeed at $\lambda=-1$ test with
 $\widetilde C(-x)$ and apply \eqref{eq:positiveM} to
-$\widetilde C\widetilde D$, of degree at most $g+M<10d$.
+$\widetilde C\widetilde D$, of degree at most $g+d_D<10d$.
 The lower bound is uniform on the product of coefficient unit spheres
-and persists near $-1$. Removing the truncation in \eqref{eq:high}
+and persists near $-1$. Removing the truncation in \eqref{eq:pair-high}
 costs $O(\rho^{K_0})$. We obtain
-\begin{equation}\label{eq:bounds}
+\begin{equation}\label{eq:pair-bounds}
 \begin{aligned}
  b_i&=\rho^{i-1}\Mcal_y\big(y^{i-1}\mathcal H(\rho y)\big)
                  +O(\rho^{K_0})\qquad (1\le i\le K_0),\\
@@ -218,7 +218,7 @@ costs $O(\rho^{K_0})$. We obtain
 \end{aligned}
 \end{equation}
 For the lower bound on $\mathcal N$ we used
-$K_0>2g+4\ell+4$, a consequence of $2g\le3b-6$ and $b+\ell=d$.
+$K_0>2g+4\ell+4$, a consequence of $2g\le3d_P-6$ and $d_P+\ell=d$.
 The estimate on $\pi$ follows from the low coefficients. For the
 last estimate, if $|\beta|/\mathcal N^2$ tended to infinity, division
 of \eqref{eq:finitechart} by $\beta$ would give $D\mid Y$ in the
@@ -231,15 +231,15 @@ quotients are bounded.
 First let $\lambda\to-1$ at fixed $\rho$. We take subsequential limits
 of the normalized data and of
 \[
-       \lambda^M u/\mathcal N,\quad \pi/\mathcal N,\quad
+       \lambda^{d_D} u/\mathcal N,\quad \pi/\mathcal N,\quad
        \beta/\mathcal N^2,\quad 1/\mathcal N .
 \]
 The last term is bounded for this fixed $\rho$. These data also
 determine $\Pi/\mathcal N$. If $1/\mathcal N\to0$, all the normalized
-$b_i$ tend to zero by \eqref{eq:bounds}. Next let $\rho\downarrow0$,
-taking subsequences with fixed integer data $b,\ell,g,j$ in both
-limits. By \eqref{eq:bounds}, $b_i/\mathcal N\to0$ for $i>g+1$.
-Write $u_\infty$ for the iterated limit of $\lambda^M u/\mathcal N$ and retain
+$b_i$ tend to zero by \eqref{eq:pair-bounds}. Next let $\rho\downarrow0$,
+taking subsequences with fixed integer data $d_P,\ell,g,j$ in both
+limits. By \eqref{eq:pair-bounds}, $b_i/\mathcal N\to0$ for $i>g+1$.
+Write $u_\infty$ for the iterated limit of $\lambda^{d_D} u/\mathcal N$ and retain
 $Y,D,W_0$ for the other limits. Equation~\eqref{eq:finitechart}
 now gives
 \begin{equation}\label{eq:limitfinite}
@@ -252,11 +252,11 @@ If $\deg u_\infty=R_*$, then $b_{g+1}/\mathcal N$ has nonzero iterated
 limit. Thus on this subsequence for all sufficiently small $\rho$
 the first limit of $1/\mathcal N$ was positive. We can then use
 the original, unscaled equations
-\eqref{eq:reversal}--\eqref{eq:high} at $\lambda=-1$, with
+\eqref{eq:reversal}--\eqref{eq:pair-high} at $\lambda=-1$, with
 \begin{equation}\label{eq:exactscale}
                     \mathcal N\asymp\rho^g\mathcal T_\rho
 \end{equation}
-by \eqref{eq:bounds}. Only the necessary scalar equations will be
+by \eqref{eq:pair-bounds}. Only the necessary scalar equations will be
 used at $\lambda=-1$. Construction~\ref{con:residues} was applied
 at $\lambda\ne-1$.
 

@@ -1,0 +1,158 @@
+\section{The limiting plane and its cofactor}\label{sec:graphs}
+
+We start with the sequence at fixed $(\theta,c)$ in
+Proposition~\ref{prop:reduction}. A shift on the two lists restricts
+the form of the limiting plane. We use this restriction to compare
+the two branches of $t^2-ut-1=0$.
+
+\subsection{The limit of all the minors}
+
+Stack the two lists of difference rows through index $N-1$,
+including zero rows. Their $m$ columns are independent over $\field$.
+Indeed on each polynomial summand of the ambient space the matrix of
+differences has a triangular square submatrix with nonzero diagonal
+$\eps^i\prod_{j=1}^i(\theta^j-1)$. Divide the exterior product of
+the columns by its coefficient norm. By \eqref{eq:grade}, along a
+subsequence we get a nonzero polynomial limit $\omega$. It represents
+an $m$-plane $\mathcal E$ over $\field$. For instance, at a nonzero
+limiting minor one obtains a frame with an identity submatrix by
+ratios of minors.
+
+Let $S$ send a column in either list to the column with entries
+$(Sx)_j=x_{j+1}$, with a final zero. Before taking the limit, each
+stacked column satisfies
+\[
+             (S+\eps I/v)x(u)=(\eps/v)x(\phi(u)).
+\]
+Consequently
+\begin{equation}\label{eq:plane}
+                        S\mathcal E(u)\subset\mathcal E(\phi(u)).
+\end{equation}
+Indeed the planes converge at every real $u\ne c$ where the chosen
+limiting minor and its dilate are nonzero. For each vector of the
+limiting plane at $u$, take convergent representatives in the
+varying planes. The operator $S+\eps I/v$ maps these representatives
+to the planes at $\phi(u)$ and tends to $S$. This gives the
+inclusion at such $u$, hence the rational identity.
+
+In a single list, a subspace satisfying \eqref{eq:plane} is spanned
+by an initial segment of coordinate vectors. Given a vector with
+largest possible last nonzero index $j$, iteration of $S$ followed
+by substitution of $\phi^{-1}(u)$ gives $j+1$ vectors in the subspace
+with distinct last indices. This applies both to the projections
+of $\mathcal E$ and to its intersections with the two lists.
+
+Let $i,k$ be the dimensions of the two intersections and $r=m-i-k$.
+The projection lengths are $i+r,k+r$. After removing the two pure
+initial segments, order the remaining coordinates as follows.
+\[
+ \begin{array}{c|cccc}
+    \text{first list}&i&i+1&\cdots&i+r-1\\
+    \text{second list}&m-1-i&m-2-i&\cdots&k
+ \end{array}
+\]
+Both projections of the quotient are isomorphisms. Write the first
+coordinates as $(-1)^i M$ times the second, with $M$ invertible of
+size $r$ (the matrix is empty if $r=0$). Let $S_r$ act on length $r$ as $S$ does on one list,
+$T_r=S_r\tp$ and $D_r=\diag((-1)^j)_{0\le j<r}$. Equation
+\eqref{eq:plane} in the quotient gives, with $M_1=M\circ\phi$,
+\begin{equation}\label{eq:hankel}
+ S_r M=M_1 T_r,\qquad
+ M_{xy}=b_{x+y}(\phi^x(u)),\qquad b_j=0\quad(j\ge r).
+\end{equation}
+The entry formula follows from the first row by the shift equation.
+For $r>0$ we have $b_{r-1}\ne0$ by invertibility.
+
+The prefix with $i$ first-list and $m-i$ second-list entries
+has a nonzero coordinate $w$ in $\omega$. For a minor of $M$ on
+row and column sets $I,J$ of size $j$, \eqref{eq:grade} gives
+\begin{equation}\label{eq:minor}
+ \begin{gathered}
+   w\det M_{I,J}\in\V_{L+(1+e)x-2x^2-\eta},\qquad x=i+j-a,\\
+   \eta=\sum_{s\in I}s+\sum_{s\in J}s-j(j-1).
+ \end{gathered}
+\end{equation}
+Indeed this is a signed coordinate of $\omega$ obtained by adding
+first-list positions $i+s$ for $s\in I$ and removing second-list
+positions $m-1-i-s$ for $s\in J$.
+
+\subsection{Comparison on the two branches}
+
+The response \eqref{eq:response} is linear on exterior products,
+so its value on $\omega$ belongs to $\R t^{mp}$. Expansion on
+the pure initial segments yields
+\begin{equation}\label{eq:graph}
+ \begin{split}
+       w d(t)&=\xi t^{N_0},\qquad N_0=L+a+e-k,\quad \xi\in\R,\\
+       d(t)&=\det(tI_r+H),\qquad
+       H=D_r M+u(T_r^2+T_r^4+\cdots).
+ \end{split}
+\end{equation}
+All shift sums stop before the size of the matrix. We use the
+value one for the determinant of the empty matrix. In this
+expansion the first $i$ pure columns select the first $i$ rows.
+The last $k$ rows on the remaining pure columns are triangular in
+reverse order with diagonal $\pm t$, and the earlier rows are
+zero on these columns. In the middle block, an increment $2j$
+acts by $T_r^{2j}$. Multiplying the rows by their alternating signs
+gives $tI_r+H$. Removing $t^{L-a+k}$ gives $N_0$, with constant
+signs absorbed into $\xi$.
+
+Suppose $r\ge2$ and put $d_*=r-1$. Write $[\,\cdot\,]_{\widehat 0}$
+for deletion of row and column zero. In the basis $1,t$ over
+$\field$ write
+\begin{equation}\label{eq:cof}
+  Z(t)=\det[tI_r+H]_{\widehat 0},\qquad
+  d=d_0+td_1,\qquad Z=z_0+tz_1,\qquad R=z_0d_1-z_1d_0 .
+\end{equation}
+The entry $b_0$ occurs in $d$ with coefficient $Z$, so $R$ is
+independent of $b_0$. Put $J_j=T_j+T_j^3+\cdots$ for $j\ge1$
+and take $J_0$ to be empty. Define
+\begin{equation}\label{eq:short}
+ \begin{split}
+ A&=D_{d_*}\bigl(b_{x+y+1}(\phi^x(u))\bigr)_{0\le x,y<d_*}
+                                                    +uJ_{d_*},\\
+ A^\sharp&=A_1-(u+\phi(u))J_{d_*}.
+ \end{split}
+\end{equation}
+At $(\theta,c)=(-1,0)$ the correction in $A^\sharp$ vanishes.
+
+\begin{lemma}\label{lem:cofactor}
+For the quantities in \eqref{eq:graph}--\eqref{eq:short},
+\[
+ R=\det[H^2+uH-I_r]_{\widehat 0}
+                   =(-1)^{d_*}\det(I_{d_*}+A^\sharp A).
+\]
+\end{lemma}
+
+\begin{proof}
+Let $t'=u-t=-1/t$. Take entry $00$ of
+\[
+ \frac{(H+tI_r)^{-1}-(H+t'I_r)^{-1}}{t'-t}
+                         =(H^2+uH-I_r)^{-1}
+\]
+and multiply by $d(t)d(t')$. The numerator on the left after
+clearing denominators is $Z(t)d(t')-Z(t')d(t)=(t'-t)R$.
+The determinant identity extends by polynomiality to singular
+matrices. To compute $[H(H+uI_r)]_{\widehat 0}$, omit the last
+column of the first factor and the last row of the second, since
+$H_{x,r-1}=0$ for $x>0$. The two square factors with entries
+$H_{x+1,y}$ and $(H+uI_r)_{x,y+1}$ are $-A^\sharp$ and $A$
+respectively, by \eqref{eq:hankel} and \eqref{eq:short}.
+\end{proof}
+
+The entries of $A$ might diverge as $(\theta,c)\to(-1,0)$. Denoting
+the exterior product of all columns by $\bigwedge$, we use instead
+\begin{equation}\label{eq:omega}
+      \Omega=w\bigwedge\binom{I_{d_*}}{A},\qquad
+      B=(-1)^{d_*}w w_1 R
+       =w w_1\det\begin{pmatrix}I_{d_*}&-A^\sharp\\A&I_{d_*}\end{pmatrix}.
+\end{equation}
+Before addition of $uJ_{d_*}$, the minors defining $\Omega$ are
+signed minors of $M$ times $w$, so they are polynomial of bounded
+grade by \eqref{eq:minor}. The addition acts by a polynomial change
+of coordinates. For $w_1\bigwedge\binom{I_{d_*}}{A^\sharp}$ we
+apply the dilation to $\Omega$ and then subtract
+$(u+\phi(u))J_{d_*}x$ from the second coordinate group on $(x,y)$.
+Hence $B$ is polynomial of bounded grade, bilinear in the two
+exterior products.

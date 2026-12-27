@@ -1,0 +1,171 @@
+\section{Displacement of the fixed point}\label{sec:displacement}
+
+The comparison of Section~\ref{sec:centered} used the parity of
+$g$ and the fixed grades in \eqref{eq:reversepair}. We now vary
+the center and use the first variation of the targets for
+\begin{equation}\label{eq:remaining}
+ \begin{gathered}
+       5\le m\le p,\quad m,p\ \text{odd},\quad m\equiv p\pmod4,\\
+       m\ge6,\quad m\equiv2\pmod4,\quad p\ge3\ \text{odd}.
+ \end{gathered}
+\end{equation}
+The auxiliary coordinate $v$ lets
+us move the targets relative to the reflection. We order the lists
+so that at zero displacement the first target is even in $v$.
+Writing the two targets there as $E(w)$ and $v^\lambda Q(w)$
+with $w=v^2$ and $\lambda\in\{0,1\}$ as in Section~\ref{sec:nodes},
+we have $Q(w_j)/E'(w_j)>0$ at every root $w_j$ of $E$.
+
+\subsection{Three choices of lists}
+
+Retain $a,b$ from \eqref{eq:dimensions} and put $d=a+b$.
+In the first row of \eqref{eq:choices} the difference $b-a$ is even.
+In the two mixed cases $a$ is odd and $a\le b$ is equivalent to
+$m<p$. We choose the shorter lists when there is a choice of
+complementary frames.
+\begin{equation}\label{eq:choices}
+\begin{array}{c|cc|c|cc|cc|c}
+ \toprule
+   &m&p&\text{range}&f&g&d_F&d_G&\theta\\
+ \midrule
+ \OO&2a+1&2b+1&a\le b&a&a&d&d&q\\
+ \MM&2a&2b+1&a\le b&a&a-1&d&d-1&1/q\\
+ \NN&2a&2b+1&b<a&b&b&d-1&d&q\\
+ \bottomrule
+\end{array}
+\end{equation}
+Here $L=\lfloor mp/2\rfloor$ as before. Set
+$\ell=\lfloor L/2\rfloor$ and $\lambda=2\ell+1-L$, so
+$\lambda=1$ in $\OO$ and $\lambda=0$ in $\MM,\NN$.
+In these presentations the targets in \eqref{eq:U} will be
+\begin{equation}\label{eq:targets}
+ \begin{array}{c|cc}
+     & J(v;c)&W(v;c)\\\hline
+   \OO&P_L(v+c)&P_{L-1}(v+c)\\
+   \MM,\NN&v^{L-1}P_{L-1}(1/v+c)&-v^L P_L(1/v+c)
+ \end{array}
+\end{equation}
+in grades $2\ell,L$, respectively. The sign of the last entry
+can be absorbed into $\beta$.
+
+We justify the simultaneous changes from \eqref{eq:adj}. First
+translate to the centered variable $u-c$. In type $\OO$ interchange
+the two lists, which have identical lengths and grades. In type
+$\MM$ reverse both generating rows in their prescribed grades,
+inverting the multiplier. By Section~\ref{sec:adjacent} the
+two grades of reversal are $L-1,L$.
+
+In type $\NN$ we first replace the original frame by a complementary
+frame. We spell out the transformation because it must work on
+both determinants at once. For a block of grade $D$ its $k$
+evaluations have entries $\theta^{ji}v^i$, $0\le j<k$, $0\le i\le D$.
+A basis of the kernel over $\R(v)$ consists of columns with entries
+\begin{equation}\label{eq:complement}
+       c_i\theta^{si}v^{D-i},\qquad
+       c_i=\prod_{t\ne i}(\theta^i-\theta^t)^{-1},
+       \qquad 0\le s<D+1-k ,
+\end{equation}
+where $0\le t\le D$. Orthogonality follows by Lagrange interpolation
+since $j+s<D$, and independence follows from the Vandermonde
+determinant. Complementary minors of the two arrays are proportional
+with the complementary permutation signs. After removing both prefix
+powers the proportionality is constant in $v$, since for $|I|=k$
+\[
+ \sum_{i\in I}i-\binom k2=
+       \sum_{i\notin I}(D-i)-\binom{D+1-k}2 .
+\]
+Apply this to both blocks and take an ordinary real orthogonal
+complement of the original frame in coefficient coordinates.
+The minors of the complementary frame have the same permutation
+signs up to an overall sign, so Cauchy--Binet gives proportional
+polynomials. Formula \eqref{eq:complement} amounts to multiplying
+the coefficients by $c_i$, reversing them and using multiplier
+$1/\theta$, up to constant row factors. Since the weights are
+independent of $k$, the same complementary frame works for both
+prefixes. The old lengths $(a+1,a-1)$ and $(a,a)$ give $(b,b+1)$
+and $(b+1,b)$, respectively. Ordering the shorter grade first
+interchanges the two entries in each of these pairs. The new frame
+has $2b+1$ columns. Finally reverse
+the two generating rows as in $\MM$, inverting the multiplier
+again. The grades are $L-1,L$. For example, when $(m,p)=(6,5)$
+the lengths change from $(4,2),(3,3)$ to $(3,2),(2,3)$,
+and we reverse in grades $14,15$. For $p=3$ the new lengths are
+$(2,1),(1,2)$, so $f=g=1$. These operations preserve the
+two limits with suitable nonzero scalar factors.
+
+\subsection{The roots and the displacement derivative}\label{sec:nodes}
+
+Let $J(v;0)=E(w)$, $W(v;0)=v^\lambda Q(w)$, where $w=v^2$.
+In all three cases $E$ is monic of degree $\ell$, and its roots
+$w_1,\ldots,w_\ell$ are distinct. The first derivative of $J$
+with respect to $c$ at zero is $vK(w)$. From \eqref{eq:targets}
+we obtain
+\begin{equation}\label{eq:nodes}
+\begin{array}{c|c|c|c}
+ & w_j & p_j=Q(w_j)/E'(w_j) & K\\ \hline
+ \OO&(-4,0)&(w_j+4)/(L+1)&2E'\\
+ \MM,\NN&(-\infty,-1/4)&w_j(1+4w_j)/L&2\ell E-2w E'
+\end{array}
+\end{equation}
+where the second column gives the interval containing each root.
+The degrees of $Q$ in $\OO$ and in $\MM,\NN$ are $\ell-1$ and
+$\ell$, respectively. The roots follow from the sine formula in
+\eqref{eq:Chebyshev}. The quotients follow from
+\eqref{eq:pprime}. In the mixed cases $2vE'=-v^{L-3}P_{L-1}'(1/v)$ at a root, and
+$P_L=P_{L-2}$ there in the reciprocal variable.
+
+In particular $p_j>0$. Two weights will be useful. Write
+\begin{equation}\label{eq:weights}
+ \mom T=\sum_{j=1}^{\ell}\frac{T(w_j)}{E'(w_j)Q(w_j)},\qquad
+ P(w)=
+ \begin{cases}
+      w+4 &(\OO),\\
+      -1-4w &(\MM,\NN).
+ \end{cases}
+\end{equation}
+Both $\mom T$ and $\mom{PT}$ are positive weighted sums on these
+nodes. For $\deg Y\le\ell-1$, interpolation gives
+$\mom{QY}=[w^{\ell-1}]Y$. Moreover
+\begin{equation}\label{eq:kappa}
+     P(w_j)K(w_j)=\kappa Q(w_j),\qquad
+      \kappa=2(L+1)\ \text{in }\OO,\quad 2L\ \text{in }\MM,\NN .
+\end{equation}
+
+For the rest of the proof set
+\begin{equation}\label{eq:gamma}
+                 c=\gamma\delta,\qquad \delta=q^2-1 .
+\end{equation}
+The following proposition states the bound on $\gamma$ that we
+need. Its proof occupies Sections~\ref{sec:symbols}--\ref{sec:moments}.
+
+\begin{proposition}\label{prop:exclude}
+Fix dimensions in \eqref{eq:remaining} and use the corresponding
+row of \eqref{eq:choices}. The set of real $\gamma$ with the
+following property is bounded. There is a
+sequence of negative $q$ tending to $-1$, $q\ne-1$, such that for
+each of these $q$ there is a sequence of real frames as in
+\eqref{eq:U} with
+$(\widetilde J,\widetilde W)\to(J,W)$ of \eqref{eq:targets}
+and \eqref{eq:gamma}.
+\end{proposition}
+
+In a proof by contradiction the order of limits is therefore
+\[
+ \begin{array}{ccl}
+   (\widetilde J,\widetilde W)\to(J,W) && q,\gamma\ \text{fixed},\\
+   q\to-1 && \gamma\ \text{fixed},\\
+   |\gamma|\to\infty && \text{on the preceding limits}.
+ \end{array}
+\]
+We take subsequences in this order. The first limit gives exact
+targets before division by $\delta$. At fixed $\gamma$ we control
+the selected parities in \eqref{eq:smallparts}, obtain
+\eqref{eq:reduced} and justify setting $\alpha=\beta=1$.
+We bound the full divided form in Section~\ref{sec:insertion}
+for fixed $\gamma$. Only the limit $W_1$ of one parity component
+needs a bound uniform in $\gamma$. The rescalings in \eqref{eq:last}
+follow from the row estimates \eqref{eq:rowbounds} and \eqref{eq:sharp}
+and preserve the nonzero evaluation in \eqref{eq:Zvalues} for each type.
+We then combine the node relations
+\eqref{eq:bz} with the two moments \eqref{eq:moments} and a
+further coefficient at infinity.

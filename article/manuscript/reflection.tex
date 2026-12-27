@@ -1,264 +1,128 @@
-\section{Perturbing a pair of reflected rows}\label{sec:reflection}
+\section{Nonvanishing at the limiting reflection}\label{sec:reflection}
 
-For the last residue class we identify the space of input columns
-with two polynomial spaces of equal dimension. Evaluation near a
-reflection will first restrict the possible base points to pairs of
-proportional polynomial rows. We then perturb the evaluations at
-finitely many poles. Although the rows acquire poles, all maximal
-minors remain polynomial.
+On the imaginary axis the two exterior products in \eqref{eq:omega}
+become conjugate in the limit. This gives a sign for the limiting
+determinant. To prove that it is nonzero as a polynomial we first
+study the shift equation with reflection in place of dilation.
 
-\begin{theorem}\label{thm:reflection}
-For $a\ge1$ and $p=4a-1$ there is a real rational matrix $R(t)$ of
-size $3\times(p+3)$ with polynomial maximal minors of degrees at most
-$3p$ such that $\det(R(t)X)$ is nonconstant for every real three-frame
-$X$.
-\end{theorem}
+\subsection{A rational obstruction}
 
-Put
+For a rational function or matrix $C$ put $C^*(u)=C(-u)$, entrywise.
+For real rational entries this is complex conjugation at imaginary
+arguments where the entries are defined. There is no transposition. We allow a
+vanishing last antidiagonal in the following calculation.
+
+\begin{lemma}\label{lem:shift}
+Let $s\ge0$ and let $a_j\in\field$ for $0\le j<s$, extended by
+zero for $j\ge s$. For
 \[
- d=2a,\qquad r=3d-2,\qquad L=3a-1,\qquad
- p=2d-1,\qquad n=3p=2r+1 .
+            A_{ij}=(-1)^i a_{i+j}((-1)^i u)+u(J_s)_{ij}
+                       \qquad(0\le i,j<s)
 \]
-A frame in $P_d\oplus P_d$ consists of a pair $F,G$ of rows of
-three polynomials, with the three columns of the stacked coefficient
-matrix independent. For a function $f$ of $t$ put $f_\lambda(t)=f(\lambda t)$.
-We take $\lambda$ real and negative, close to $-1$ but distinct from it.
-Use $v=t^2$ and the polynomials of \eqref{eq:Chebyshev}, writing
-$\widehat S_i=S_i(v+3)$. Set
-\begin{equation}\label{eq:data}
- E=\widehat S_L,\quad Q=\widehat S_{L-1},\quad
- A=-\widehat S_{L-2}+\mu t Q,\quad B=Q-\mu t E .
-\end{equation}
-Take $\mu=S_L(3)$. This choice will be used in Section~\ref{sec:finite}.
-By the recurrence,
-\begin{equation}\label{eq:bezout}
- AE+BQ=Q^2-\widehat S_{L-2}E=1.
-\end{equation}
-The degrees of $E,Q,B$ are $r,r-2,r+1$, respectively.
-Since $A,B$ are coprime and $\deg B>r$, the map
-$(Y_1,Y_2)\mapsto AY_1+BY_2$ from $P_r^2$ to $P_n$ is injective,
-hence bijective by dimension.
-
-\subsection{A normal vector near reflection}
-
-For $H=F\times G$ we have $H\cdot F_\lambda/t,H\cdot G_\lambda/t\in P_r$.
-The determinants vanish at zero before division by $t$, and the
-coefficient of degree $3d$ vanishes by a repeated row. If the image
-of this pair under the bijection is constant, the pair must be
-$c(E,Q)$. The vector triple product then gives
-\[
-          H\times H_\lambda/t=c(QF_\lambda-EG_\lambda).
-\]
-We need the following version in which the normal may arise as a
-limit after rescaling.
-
-\begin{lemma}\label{lem:normal}
-For $\lambda\ne-1$ sufficiently close to $-1$, no real frame
-$F,G$, nonzero $U\in P_{2d}^3$ and $\kappa\in\R$ satisfy
-\begin{equation}\label{eq:normal}
- U\cdot F=U\cdot G=0,\qquad
- U\times U_\lambda/t=\kappa(Q F_\lambda-E G_\lambda).
-\end{equation}
+one has $\det(I_s+A^* A)\ne0$ over $\field$.
 \end{lemma}
 
 \begin{proof}
-Suppose there are solutions along $\lambda\to-1$. A constant right
-basis change of the frame and the inverse transpose change of $U$
-preserve the equations after adjusting $\kappa$. We may use
-orthonormal coefficient frames and normalize $U$ separately to norm
-one. The map $(F,G)\mapsto Q F_\lambda-E G_\lambda$ is injective even
-at $-1$, by \eqref{eq:bezout} and $\deg E>d$. Thus $\kappa$ is bounded.
-Pass to coefficient limits, with the same notation for limiting rows
-when there is no ambiguity.
-
-Write $U=I(v)+tJ(v)$ and $F=F_e(v)+tF_o(v)$, and decompose $G$
-in the same way. In the limit each of $F_e,F_o,G_e,G_o$ is
-perpendicular to both $I$ and $J$. Indeed, if the limit of
-$\kappa$ is nonzero, the left side of the second equation in
-\eqref{eq:normal} becomes even. By injectivity the odd parts of $F,G$
-vanish, so we can separate the first two identities by parity.
-If $\kappa\to0$, then $I\times J=0$ in the limit. Over $\R(v)$
-the nonzero one of these rows spans both, and perpendicularity
-follows again by separation of the even and odd parts.
-
-Before passage to the limit put $q=\lambda^2$. The odd part of
-$U\times U_\lambda/t$, divided by $t$, equals
-\[
- \frac{I(v)\times I(qv)+\lambda v J(v)\times J(qv)}{v}.
-\]
-By \eqref{eq:normal} it is orthogonal componentwise to $P_{2a-2}$
-for the translate of $\scm$ to $-5<v<-1$. Indeed
-$\deg_v F_o,\deg_v G_o\le a-1$ and $(2a-2)+(a-1)<L-1$.
-Both cross products vanish at $q=1$ for each choice of coefficients.
-Dividing by $q-1$ and taking limits therefore gives
-\begin{equation}\label{eq:normalmoment}
-          I\times I'-vJ\times J'\ \perp\ P_{2a-2},
+We induct from the empty matrix. Consider the equations
+\begin{equation}\label{eq:xy}
+                         Ax=y,\qquad A^*y=-x .
 \end{equation}
-where the derivatives are in $v$.
+The submatrix on deleting row and column zero has the same form
+with coefficients $-a_{j+2}^*$. By induction, given $x_0,y_0$,
+there is a unique solution of the equations with their first
+components omitted.
 
-For a row $D$ of degree at most $a$ perpendicular to $I,J$,
-the test $D\times D'$ has degree at most $2a-2$. The integrand
-in \eqref{eq:normalmoment} is then
+If a nonzero solution of \eqref{eq:xy} exists, then
+$(y^*,-x^*)$ is also a solution. The pair $(x_0,y_0)$ is nonzero
+by uniqueness for the reduced equations. Thus
+$x_0 x_0^*+y_0 y_0^*\ne0$ by evaluation on the imaginary axis,
+so the two initial pairs are independent over $\field$.
+Consequently every solution of the reduced equations satisfies
+\eqref{eq:xy}. Choose the one with $x_0=1$, $y_0=0$.
+
+Extend the formula for $A$ to indices $i,j\ge0$ with the same
+strictly lower triangular odd subdiagonals. Beyond row $s-1$
+only this lower triangular part remains, so \eqref{eq:xy} extends
+the two sequences uniquely. All rows have finite support. For
+the upper and lower shifts $S,T$ on sequences,
+\begin{equation}\label{eq:infinite}
+                      ST=I,\qquad SA+A^*T=uI .
+\end{equation}
+The terms with $a_j$ cancel, and
+$S(T+T^3+\cdots)-(T+T^3+\cdots)T=I$.
+
+Set $x'=Sy-ux$, $y'=Tx$. By \eqref{eq:infinite}, since $TSy=y$,
 \[
-           (I\cdot D')^2-v(J\cdot D')^2.
+ A^*y'=-SAx+ux=-x',\qquad
+ SAx'=-A^*TSy+uSy-uSAx=x=Sy'.
 \]
-Here we differentiated $I\cdot D=J\cdot D=0$. Since $v<0$, the
-two scalar products vanish identically. Iterating with derivatives
-of $D$ and starting with its highest nonzero derivative shows
-perpendicularity of $I,J$ to every coefficient vector of $D$.
-The coefficient vectors of $F_e,F_o,G_e,G_o$ span $\R^3$,
-contrary to the normalization of $U$.
+On the first $s$ coordinates this pair satisfies the reduced
+equations, hence both full equations. Since $y'_0=0$, it is a
+multiple of $(x,y)$. The proportionality extends to all indices
+by uniqueness. With factor $z\in\field$ this gives $Tx=zy$,
+$Sy=(z+u)x$, whence $1=z(z+u)$. This contradicts nonsquareness
+of $u^2+4$ in $\field$.
 \end{proof}
 
-\subsection{The deformation and its polynomial minors}
+\subsection{Limits of the two planes}
 
-Fix $\lambda$ as in Lemma~\ref{lem:normal}. If $F\times G=0$,
-the undeformed determinant vanishes. To control such frames choose
-at least $8d$ distinct positive real nodes $z_i$ with nonzero real
-weights $\xi_i$. Their precise choice will be made in
-Section~\ref{sec:charts}. Write $\omega=(A,B)$ and
-$\omega^\perp=(B,-A)\tpose$.
-
-\begin{construction}\label{con:residues}
-For small real $s$ define the two-row operator $\mathcal R$
-on $P_d\oplus P_d$ by the equations
-\begin{equation}\label{eq:resdef}
- \mathcal R(t)=\binom{F(t)}{G(t)}
-     -s\sum_i\frac{\xi_i}{t-z_i}
-        \omega^\perp(z_i/\lambda)\,\omega(z_i)\mathcal R(\lambda z_i).
+For any square complex matrix $C$ one has
+\begin{equation}\label{eq:nullity}
+        \det(I+\overline C C)\ge0,\qquad
+          \dim_{\C}\ker(I+\overline C C)\ \text{even}.
 \end{equation}
-Here and below, formulas on $F,G$ give the action column by column.
-Take for $R(t)$ the three rows of the stack
-\[
-       \begin{pmatrix}\mathcal R(t)\\ \omega(t)\mathcal R(\lambda t)/t\end{pmatrix}.
-\]
-\end{construction}
+Indeed $\overline C C$ and $C\overline C$ have the same characteristic
+polynomial, so the nonreal eigenvalues occur in conjugate pairs.
+On the generalized eigenspace of a negative eigenvalue the
+conjugate-linear map $x\mapsto\overline{Cx}$ preserves that space
+and squares to $\overline C C$. The determinant of this square is
+an absolute square, so the dimension is even. The argument also
+applies to the eigenspace itself.
 
-The equations obtained by evaluating at all $\lambda z_i$ form a real
-linear system with identity matrix at $s=0$, since the evaluation
-points avoid the poles. Hence the operators in \eqref{eq:resdef}
-exist uniquely and are analytic in $s$ near zero. Denote the two
-rows of $\mathcal R$ on a frame by $R_1,R_2$ and put
-\begin{equation}\label{eq:response}
-   H=R_1\times R_2,\qquad
-   \mathbf Y=\mathcal R_\lambda H\tpose/t,\qquad
-   \det(R(t)X)=\omega\mathbf Y .
-\end{equation}
-At $t=0$ the numerator of $\mathbf Y$ vanishes, and at infinity
-$\mathbf Y=O(t^r)$ by the leading row cancellation used before
-Lemma~\ref{lem:normal}. At $z_i$ both residue rows of $\mathcal R$
-are proportional to $\ell_i=\omega(z_i)\mathcal R(\lambda z_i)$.
-Thus $H$ has at most a simple pole, with residue perpendicular to
-$\ell_i$. At $z_i/\lambda$ the residue of $\mathcal R_\lambda$
-is the product of $\omega^\perp(z_i/\lambda)$ and a row,
-and left multiplication by $\omega$ cancels the pole. Consequently
-$\omega\mathbf Y$ is a polynomial of degree at most $2r+1=n$.
-This applies in particular to all maximal minors.
+Consider data from \eqref{eq:graph} for $(\theta,c)\to(-1,0)$,
+with $i,k,r$ fixed and $r\ge2$. Rescale $w,\xi$ by the same real
+factor so that $\norm{\Omega}=1$. By the bounded grades we may take
+a subsequence on which $\Omega$ converges to a nonzero polynomial
+exterior product.
 
-\subsection{The scale of a possible solution}
-
-Suppose there are orthonormal frames with $\omega\mathbf Y=c$ constant
-along a sequence $s\downarrow0$. The scalar $c$ may vary and may be
-zero. Pass to a limiting frame. By Lemma~\ref{lem:normal} and the
-bijection after \eqref{eq:bezout} the limit satisfies $F\times G=0$.
-By cancelling common factors we can write it as
-\begin{equation}\label{eq:hkp}
- (F,G)=(hP,kP),\qquad b=\deg P\ge2,\quad \ell=d-b,\quad
- h,k\in P_\ell .
-\end{equation}
-Here $P$ is a primitive polynomial row with three independent
-entries, and $h,k$ are not both zero. Define
-\begin{equation}\label{eq:pairlim}
- \begin{aligned}
- V&=P\times P_\lambda/t,&
- W&=\det(P,P_\lambda,P_{\lambda^2})/t^3,\\
- D&=A h_\lambda+B k_\lambda,& Y&=Q h_\lambda-E k_\lambda .
- \end{aligned}
-\end{equation}
-In particular $D,Y$ are nonzero by coprimeness and the degree bounds.
-The three independent entries of $P$ have a basis with distinct
-lowest degrees. The leading determinant at zero in this basis contains
-the Vandermonde of the corresponding powers of $\lambda$. These
-powers are distinct since $\lambda<0$ and $\lambda\ne-1$. Thus $W$
-and $V$ are nonzero. The sum of three distinct lowest degrees is at
-least three, and using a basis of distinct highest degrees gives
-$\deg W\le3b-6$. Similarly $\deg V\le2b-2$.
-
-The following identities retain the first nonzero terms of the normal
-and the next order of the scalar determinant.
-
-\begin{lemma}\label{lem:scalar}
-There exist real rational functions $w,Z$ and a real scalar $\beta$
-such that
-\begin{equation}\label{eq:scalar}
-   U=wV\ne0,\qquad ww_\lambda W/\lambda=\beta Y-ZD .
-\end{equation}
-The only possible finite poles of $U$ are simple poles at the $z_i$,
-and $U=O(t^{2d})$ at infinity. The function $Z$ tends to zero at
-infinity and has at most simple poles at $z_i,z_i/\lambda$.
-The residues are
-\begin{equation}\label{eq:residues}
-\begin{aligned}
- \res_{z_i}U&=\xi_i z_i D(z_i)D(z_i/\lambda)V(z_i),\\
- \res_{z_i}Z&=-\xi_i D(z_i/\lambda)\,U(\lambda z_i)\cdot P(z_i)/z_i,\\
- \res_{z_i/\lambda}Z&=-\xi_i D(z_i)\,U(z_i/\lambda)\cdot P(\lambda z_i)/z_i .
-\end{aligned}
-\end{equation}
+\begin{lemma}\label{lem:strict}
+In this normalization $B$ converges to a polynomial $B_\infty$
+which is nonnegative on the imaginary axis and is not identically
+zero.
 \end{lemma}
 
 \begin{proof}
-All coefficient estimates for rational functions use fixed common
-denominators and bounded numerator degrees. Let $\tau$ be the
-coefficient norm of $H$ after multiplication by $\prod_i(t-z_i)$.
-It tends to zero. Denoting by $\mathcal R_i^*$ the regular part at
-$z_i$, we obtain
-\[
- \res_{z_i}H=-s\xi_i\ell_i\times[\omega(z_i/\lambda)\mathcal R_i^*].
-\]
-After division by $s$ the limit is the first right side of
-\eqref{eq:residues}. At least one of these vectors is nonzero,
-since the nonzero triple $tD(t)D(t/\lambda)V(t)$ has degree at most
-$1+2(r+1+\ell)+2b-2=8d-3$. Hence $\tau\ge c_0s$ for some $c_0>0$.
+By \eqref{eq:omega} the limit is the determinant obtained by
+adjoining to the limiting exterior product its reflection rotated
+by $(x,y)\mapsto(-y,x)$. At imaginary arguments where the plane
+is a graph of $C$, the value is $\det(I+\overline C C)$ times the
+squared modulus of the pivot. The sign extends to all planes by
+density of graphs, and the determinant vanishes at a zero of the
+exterior product.
 
-By \eqref{eq:bezout} and $\omega\mathbf Y=c$ write
-\[
-        \mathbf Y=c(E,Q)\tpose+\omega^\perp Z_s .
-\]
-Coprimeness of $A,B$ excludes poles of $Z_s$ outside the two lists,
-and $\deg B=r+1$ gives $Z_s=O(1/t)$ at infinity. Direct substitution
-in \eqref{eq:response} gives
-\begin{equation}\label{eq:Zs}
-\begin{aligned}
- \res_{z_i}Z_s&=-s\xi_i H(\lambda z_i)\cdot
-                 [\omega(z_i/\lambda)\mathcal R_i^*]/z_i,\\
- \res_{z_i/\lambda}Z_s&=-s\xi_i H(z_i/\lambda)\cdot\ell_i/z_i .
-\end{aligned}
-\end{equation}
-Indeed for any row $T$ we have
-$\mathcal R(\lambda z_i)(\ell_i\times T)\tpose
- =\omega^\perp(z_i)(H(\lambda z_i)\cdot T)$.
-At the other pole the residue factor $1/\lambda$ from changing the
-argument combines with $1/t$ to give $1/z_i$. Thus $Z_s=O(s\tau)$.
+Let $\mathcal F$ be the limiting plane over $\field$ in coordinates
+$(x,y)$ and put $z=D_{d_*}(y-uJ_{d_*}x)$. Before the limit the
+planes in coordinates $(x,z)$ are the graphs with matrix entries
+$b_{i+j+1}(\phi^i(u))$. Thus $(x,z)\mapsto(T_{d_*}x,S_{d_*}z)$
+takes each plane into its dilate by \eqref{eq:hankel}. The inclusion
+passes to the limit with dilation replaced by reflection, as in
+\eqref{eq:plane}.
 
-The vector triple product now gives
-\begin{equation}\label{eq:rationalcross}
- H\times H_\lambda/t
-   =c[Q(R_1)_\lambda-E(R_2)_\lambda]-Z_s\,\omega\mathcal R_\lambda .
-\end{equation}
-The coefficient of $c$ tends to $YP_\lambda\ne0$. Consequently
-$c=O(\tau^2)$, since $s=O(\tau)$. If $\tau/s$ tends to infinity
-along a subsequence, the residues of $H/\tau$ tend to zero. Its
-nonzero limit along a further subsequence is then polynomial of
-degree at most $2d$. This limit is perpendicular to $F,G$ in
-\eqref{eq:hkp}. Dividing \eqref{eq:rationalcross} by $\tau^2$ gives
-\eqref{eq:normal} in the limit, contradicting Lemma~\ref{lem:normal}.
+The pure $x$-space is now a final segment of length $k'$ and the
+pure $z$-space an initial segment of length $i'$. The projections
+are the final segment of length $d_*-i'$ and the initial segment
+of length $d_*-k'$, respectively. On the middle indices
+$i',\ldots,d_*-k'-1$ the graph from $x$ to $z$ satisfies
+\eqref{eq:hankel} with $\phi(u)=-u$. On returning to $y$, its
+matrix on these indices has the form in Lemma~\ref{lem:shift}.
+The sign $(-1)^{i'}$ can be absorbed into the coefficients, and
+$J_{d_*}$ restricts to the corresponding matrix on the interval.
 
-Hence $\tau$ is bounded above and below by positive multiples of $s$.
-Pass to limits $H/s\to U\ne0$, $c/s^2\to\beta$, $Z_s/s^2\to Z$.
-The residue calculations give \eqref{eq:residues}. We have
-$\mathcal R H\tpose=0$ and $\mathbf Y=O(s^2)$, so $U$ is perpendicular
-to $P$ and $P_\lambda$. It follows that $U=wV$ over $\R(t)$.
-Since $V\times V_\lambda/t=W P_\lambda/\lambda$, division of
-\eqref{eq:rationalcross} by $s^2$ and cancellation of $P_\lambda$
-give \eqref{eq:scalar}.
+If $B_\infty$ vanished identically, some nonzero $(x,y)$ would
+belong to both $\mathcal F$ and its rotated reflection. The first
+$i'$ entries of $x,y$ vanish by the projection conditions. The middle
+entries satisfy \eqref{eq:xy}, so vanish by Lemma~\ref{lem:shift}.
+On the last $k'$ entries the projection condition on $z$ and its
+reflected counterpart give $y=uJ_{d_*}x$ and $x=uJ_{d_*}y$.
+Strict lower triangularity gives $x=y=0$, a contradiction.
 \end{proof}

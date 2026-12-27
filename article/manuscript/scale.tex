@@ -1,0 +1,140 @@
+\section{The size of the odd part of the covector}\label{sec:scale}
+
+Suppose now that the data of Proposition~\ref{prop:exclude} exist
+along a sequence $|\gamma|\to\infty$. We show that the odd part
+$vS$ of $U$ is of order $|\gamma|^{-1}$. The essential evaluation
+takes place at the zero of the linear weight $P$, on one side of
+all the interpolation nodes.
+
+\subsection{Interpolation outside the nodes}
+
+The values at the roots of $E$ of the polynomial two-form
+\begin{equation}\label{eq:combined}
+            T=PW_1+\kappa\gamma J_0
+\end{equation}
+are bounded independently of $\gamma$. Indeed they equal
+$P\wedgeform/Q$ by \eqref{eq:reduced} and \eqref{eq:kappa}, and
+$R,S$ are bounded. By \eqref{eq:common},
+\[
+       \deg J_0\le\ell-x-y,\qquad
+       \deg W_1\le\ell-x-y-1+\lambda .
+\]
+Thus $T$ has grade less than $\ell$ except when $\lambda=1$,
+$x=0$, $y=1$, that is, type $\OO$ with $a=b$.
+
+Outside this exception, $T$ is bounded in coefficients by
+interpolation. At the zero $w_*$ of $P$ we have
+$\gamma J_0(w_*)=O(1)$, so $\gamma S(w_*)=O(1)$ by
+\eqref{eq:AB} and Lemma~\ref{lem:rowbounds}.
+In type $\OO$, the partial fractions of $c_1/E$ have nonnegative
+residues by \eqref{eq:residues}, no polynomial part, and all poles
+to the right of $-4$. Thus $|c_1(-4)|$ bounds their total mass up
+to a fixed factor. The column of $C_*$ in \eqref{eq:columns} and
+\eqref{eq:rowbounds} give
+\begin{equation}\label{eq:smallc}
+         \norm{c_1}\le {\rm const.}\,|c_1(-4)|
+                        =O(\norm S/|\gamma|)\qquad(\OO).
+\end{equation}
+For $\MM,\NN$ use $-b_1/E$, whose poles are all to the left of
+$-1/4$. Now the $D_*$ column gives
+\begin{equation}\label{eq:smallb}
+         \norm{b_1}\le {\rm const.}\,|b_1(-1/4)|
+                        =O(\norm S/|\gamma|)\qquad(\MM,\NN).
+\end{equation}
+
+\subsection{Equal odd channel counts}
+
+When $a=b$ in $\OO$, interpolation controls $T$ only up to a
+constant two-form times $E$. We identify a subspace on which this
+extra term vanishes.
+
+\begin{lemma}\label{lem:equal}
+Estimate \eqref{eq:smallc} also holds in $\OO$ for $a=b$.
+\end{lemma}
+
+\begin{proof}
+Here $h=2\ell$ and $H=\ell$. Put
+$\rho=[w^\ell]R$ and $T_0=[w^{\ell-1}]W_1$. We claim
+\begin{equation}\label{eq:rho}
+         \rho\ne0,\qquad \rho\wedge T_0=0,\qquad
+                      \rho(C_*)=\rho(D_*)=0 .
+\end{equation}
+If $\rho=0$, \eqref{eq:factorial} for $A_*$ with grade bound
+$\ell-1$ on $R$ contradicts $R(A_*)=E$ since $x=0$.
+For the middle identity take the coefficient at $v^{h+2\ell-2}$
+in $U_1\wedge\MW=0$, divide by $\delta$ and pass to the first
+two limits. Indeed $\MW$ has grade $2\ell-2$ in $v$ and its even
+part divided by $\delta$ tends to $W_1$.
+
+The coefficients in $C_*,D_*$ come from $G$ indices $k\ge a$.
+For $k>a$ the coefficient $[v^h]U(g_k)$ is zero by repetition
+of a top index. At $k=a$ it is a fixed multiple, for each $q$,
+of $[v^L]\widetilde W$. The two determinants use exactly the
+highest $a$ indices of $F$ and the highest $a+1$ of $G$, with
+nonzero Vandermonde factors and $\beta=1$. Since $W=P_{L-1}(v+c)$
+has degree below $L$, this coefficient tends to zero at the first
+limit. The row scalings in \eqref{eq:rows} involve only constants
+at fixed $q$. This proves the last identities in \eqref{eq:rho}
+coefficientwise.
+
+Now $T-ET_0$ has grade at most $\ell-1$ and is bounded by its
+values at the nodes. Since $\rho\wedge T_0=0$ and $\rho\ne0$,
+$T_0$ vanishes on two inputs from $\ker\rho$. At $-4$ the form
+$T$ equals $\kappa\gamma J_0$, and
+$E J_0(C_*,D_*)=2(b_1c_1+w d_1^2)$ by \eqref{eq:reduced} and
+\eqref{eq:columns}. Evaluating $T-ET_0$ on $C_*(-4),D_*(-4)$
+and using \eqref{eq:rowbounds} gives
+\begin{equation}\label{eq:four}
+       |\gamma|\,|b_1(-4)c_1(-4)-4d_1(-4)^2|
+                              \le {\rm const.}\,\norm S .
+\end{equation}
+
+To control cancellation, let $t_j=4+w_j$ and
+$M_0=\max_j(-w_j)<4$. By the grade of $d_1$,
+$\sum_j\eta_j=0$. Thus \eqref{eq:residues} and Cauchy--Schwarz give
+\[
+ 16\left(\sum_j\frac{\eta_j}{t_j}\right)^2
+  =\left(\sum_j\frac{-w_j\eta_j}{t_j}\right)^2
+  \le M_0\left(\sum_j\frac{\beta_j}{t_j}\right)
+         \left(\sum_j\frac{\chi_j}{t_j}\right).
+\]
+It follows that $4d_1(-4)^2\le (M_0/4)b_1(-4)c_1(-4)$.
+
+Finally $|b_1(-4)|$ is bounded away from zero. Otherwise along
+a subsequence $b_1\to0$ by the signs of its residues, hence
+$d_1\to0$ and $c_1\to Q$. At each node $R\wedge S=0$ and the
+$C_*$ column gives $c_1 R=-w_j d_1 S$ there. Thus $R(w_j)\to0$.
+In a further limit of $R,S,A$ we would have $R=E\rho$ for a
+constant covector $\rho$. Since $r=\lfloor a/2\rfloor\ge1$,
+$R(A)=0$ implies that $\rho$ vanishes on every coefficient of
+$A$, contradicting $R(A_*)=E$. This proves the lower bound.
+Equation \eqref{eq:four} now gives \eqref{eq:smallc} by the same
+partial fraction estimate as before.
+\end{proof}
+
+\subsection{Bounds at the last scale}
+
+We can now return to the nodes of $E$. In $\OO$, \eqref{eq:smallc}
+gives $b_1\to Q$ by \eqref{eq:columns}. At the nodes, for all
+sufficiently late members,
+\[
+   d_1(w_j)^2\le {\rm const.}\,|c_1(w_j)|,\qquad
+   S(w_j)=\frac{d_1(w_j)}{b_1(w_j)}R(w_j).
+\]
+These follow from \eqref{eq:residues} and $R\wedge S=0$ at the nodes.
+In $\MM,\NN$, \eqref{eq:smallb} gives $c_1\to Q$ and
+\[
+   d_1(w_j)^2\le {\rm const.}\,|b_1(w_j)|,\qquad
+   S(w_j)=-\frac{d_1(w_j)}{c_1(w_j)}R(w_j).
+\]
+Since $H'=\ell-y<\ell$, interpolation of $S$ in either case gives
+$\norm S^2=O(\norm S/|\gamma|)$. Combining this with $S(B_*)=E$
+and \eqref{eq:rowbounds} yields
+\begin{equation}\label{eq:sharp}
+          \norm S\asymp |\gamma|^{-1},\qquad \norm B\asymp|\gamma| .
+\end{equation}
+Here the ratios are bounded above and below by positive constants.
+In particular $\gamma J_0$ is bounded by \eqref{eq:reduced}.
+Evaluating the second equation of \eqref{eq:reduced} at the nodes
+now bounds $W_1$ there and hence everywhere in coefficient norm,
+since $\deg W_1<\ell$.

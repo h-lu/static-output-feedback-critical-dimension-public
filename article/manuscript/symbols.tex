@@ -1,0 +1,266 @@
+\section{Parity and the two endpoint evaluations}\label{sec:symbols}
+
+We begin the proof of Proposition~\ref{prop:exclude}. The isometry
+of $U$ controls the left side of \eqref{eq:wedge}. To control the
+generating rows we scale their two parities separately. The first
+use of positivity will show that both normalized evaluations in
+\eqref{eq:U} survive the reflection limit.
+
+\subsection{The alternating forms at reflection}
+
+Write $x=\ell-H$, $y=\ell-H'$ for the deficits in the grades of
+$R,S$ in \eqref{eq:variation}. From \eqref{eq:Ugrades} and
+\eqref{eq:choices},
+\begin{equation}\label{eq:xygrades}
+\begin{array}{c|cc|cc}
+   &x&y&\Delta_F&\Delta_G\\ \hline
+ \OO&(b-a)/2&(b-a)/2+1& b-a& b-a\\
+ \MM&\lceil(b-a)/2\rceil&\lfloor(b-a)/2\rfloor+1&b-a&b-a+1\\
+ \NN&\lfloor(a-b)/2\rfloor&\lceil(a-b)/2\rceil&a-b-1&a-b
+\end{array}
+\end{equation}
+Thus $x\ge0$, $y\ge1$, and $y=x+1$ for even $h$, $y=x$ for odd
+$h$. In all cases
+\begin{equation}\label{eq:common}
+ \begin{gathered}
+ \Delta_F=x+y-1,\quad \Delta_G=x+y-\lambda,\quad
+ h=2\ell+1-x-y,\\
+ j_0=2\ell-2x-2y,\qquad w_0=j_0-1+\lambda .
+ \end{gathered}
+\end{equation}
+Since $w_0<2\ell=\deg_v E(v^2)$ and $E(v^2),v^\lambda Q(v^2)$
+are coprime, the map $(D_1,D_2)\mapsto E D_1+v^\lambda QD_2$
+is injective in grades $j_0,w_0$. Its least singular value stays
+positive for nearby targets. By \eqref{eq:wedge} both forms are
+therefore bounded through the first two limits.
+
+At the second limit the left side of \eqref{eq:wedge} is even.
+Use subscripts $0,1$ after a comma for the even and odd parts as
+in \eqref{eq:variation}, removing the factor $v$ from the odd part.
+At the first limit, for fixed $\gamma$, we have
+\begin{equation}\label{eq:smallparts}
+            \mathcal M_{J,1}=O_\gamma(|\delta|),\qquad
+            \mathcal M_{W,1-\lambda}=O_\gamma(|\delta|).
+\end{equation}
+Indeed $J,W$ differ from $E,v^\lambda Q$ by $O_\gamma(|\delta|)$.
+Taking the odd part divided by $v$ gives
+$E\mathcal M_{J,1}+Q\mathcal M_{W,1-\lambda}=O_\gamma(|\delta|)$ by
+\eqref{eq:variation}. This linear map on the two parts is injective
+since the second part has grade below $\ell$.
+
+Let $J_0,W_0$ be the second limits of $\mathcal M_{J,0},\mathcal M_{W,\lambda}$,
+and $J_1,W_1$ those of the parts in \eqref{eq:smallparts} divided
+by $\delta$. Expanding \eqref{eq:wedge} with \eqref{eq:gamma} gives
+\begin{equation}\label{eq:twoforms}
+ \begin{split}
+  -2R\wedge S&=E J_0+w^\lambda Q W_0,\\
+  \wedgeform&=E J_1+Q W_1+\gamma K J_0+
+            \gamma(\dot W v^\lambda W_0)_{\opar},
+ \end{split}
+\end{equation}
+where $\dot W=\partial_c W(v;0)$. No derivatives of the frame or
+of the two forms are taken.
+
+\subsection{Evaluation by polynomials in the shift}
+
+Write $f=2r+\eta$, $g=2s+\iota$, with $\eta,\iota\in\{0,1\}$.
+Before either limit, use the independent row scales in \eqref{eq:U}
+to write
+\begin{equation}\label{eq:normalization}
+ \begin{aligned}
+ F&=\delta^{-r}\big(X_\epar+\delta^{1-\eta} vX_\opar\big),\\
+ G&=\delta^{-s-\iota}\big(Z_\epar+\delta^\iota vZ_\opar\big).
+ \end{aligned}
+\end{equation}
+Here $X_\epar,X_\opar,Z_\epar,Z_\opar$ are polynomial rows in $w$,
+with $\norm{(X_\epar,X_\opar)}=\norm{(Z_\epar,Z_\opar)}=1$.
+For each of the four rows $Y=A,B,C,D$ defined below we will use
+the derivatives up to a specified order $n_Y$. Write
+$Y_*=Y^{(n_Y)}$ for the derivative at this endpoint. The parity
+$\pi$ refers to the original exponents in $v$.
+\begin{equation}\label{eq:rows}
+\begin{array}{c|cc|c|c|c}
+ &\text{even length}&\text{odd length}& n_Y&2n_Y+\pi&
+                 \text{grade in }w\text{ less }2n_Y\\ \hline
+ A&2^r X_\epar&-2^{r+1}X_\opar&r&f&x\\
+ B&2^{r+1}X_\opar&2^{r+1}X_\epar&r-1+\eta&f-1&y\\
+ C&2^s Z_\epar&-2^{s+1}Z_\opar&s&g&x\\
+ D&2^s Z_\opar&2^s Z_\epar&s+\iota&g+1&y-1-\lambda
+\end{array}
+\end{equation}
+The relevant length is $f$ for $A,B$, $g$ for $C,D$. The last
+column follows by subtracting $2n_Y$ from
+$\lfloor(d_F-\pi)/2\rfloor$ or $\lfloor(d_G-\pi)/2\rfloor$.
+For example the first entry is $\lfloor(\Delta_F+\eta)/2\rfloor=x$
+by \eqref{eq:xygrades}. In the mixed cases $\eta=1$ in $\MM$
+and $\eta=\iota$ in $\NN$. In particular for $p=3$ in $\NN$
+we have $x=y=(a-1)/2$, $r=s=0$, and
+$(n_A,n_B,n_C,n_D)=(0,0,0,1)$.
+
+For a polynomial $p(z)=\sum a_j z^j$ the row $\sum a_j F_j$
+has coefficient $p(q^k)$ times the original one at $v^k$.
+Call $p$ its symbol. For $\deg p\le f$ the value under $U$
+is $a_f U(F_f)$, with the analogous rule for $G$.
+
+\begin{lemma}\label{lem:endpoints}
+In \eqref{eq:normalization} the factors $\alpha,\beta$ are bounded.
+At the second limit $R,S$ vanish separately on all derivatives of
+each row of \eqref{eq:rows} below its endpoint, and
+\begin{equation}\label{eq:endpoints}
+   U(A_*)=\alpha E,\qquad U(B_*)=v\alpha E,\qquad
+   U(C_*+vD_*)=\beta v^\lambda Q .
+\end{equation}
+\end{lemma}
+
+\begin{proof}
+Put $\psi_j=(z^2-1)^j$ temporarily. For a row with prefactor
+$\delta^{-d_0}$ cancel the prefactor by multiplying the symbol
+by $\delta^{d_0}$. We use
+\begin{equation}\label{eq:actions}
+ \frac{q^{2k}-1}{\delta}\to k,\qquad
+ \frac{q^k-1}{\delta}\to k/2\ \ (k\text{ even}),\qquad
+ q^k-1\to-2\ \ (k\text{ odd}).
+\end{equation}
+On parity $\pi$, multiplication by $k^j$ on the coefficient at
+$v^k$ acts on the row in $w$ by $(2w\partial_w+\pi)^j$.
+Its highest derivative has factor $2^j w^j$. An index range
+with negative upper end is empty throughout.
+
+For equally scaled parities use $\psi_j,z\psi_j$ divided by $\delta^j$
+after cancellation of the prefactor. The signs at the two parities
+separate the derivatives of order $j$ modulo lower ones. For a
+row with the extra $\delta$ on its odd part, use $\psi_j/\delta^j$
+and $(z-1)^2\psi_j/\delta^{j+1}$ after the same cancellation. The
+first gives just the even part in the limit, the second four
+times the odd part, each with the action of $k^j$. For pairs of
+equal scale both symbols have degree below the list length when
+$j<r$ on $F$ or $j<s$ on $G$. For unequal scales the first symbol
+is allowed through $r-1$ on $F$ and $s$ on $G$, the second through
+$r-2$ on $F$ and $s-1$ on $G$. For each allowed order these
+symbols give rows annihilated by $U$. Modulo lower derivatives
+we obtain the single parity derivative times a nonzero monomial
+in $v$. Its contractions by both $R$ and $S$ vanish by separation
+of parities. This proves the lower vanishings by induction.
+
+At the endpoints the following symbols act directly on
+\eqref{eq:normalization}, without any additional factors. Their
+limits modulo those lower derivatives follow from \eqref{eq:actions}.
+\begin{equation}\label{eq:tops}
+\begin{array}{c|c|c}
+   &\text{symbol}&\text{limiting row}\\ \hline
+ F,\ \eta=0&\psi_r,\ (z-1)^2\psi_{r-1}&v^f A_*,\ v^{f-1}B_*\\
+ F,\ \eta=1&\psi_r,\ z\psi_r&
+     v^{f-1}(B_*-vA_*)/2,\ v^{f-1}(B_*+vA_*)/2\\
+ G,\ \iota=0&\psi_s&v^g(C_*+vD_*)\\
+ G,\ \iota=1&(z-1)\psi_s&v^g(C_*+vD_*)
+\end{array}
+\end{equation}
+For example the even coefficients in the last line have action
+$k^{s+1}/2$, and the odd coefficients have action $-2k^s$ after
+the scalings. All the displayed rows stay bounded before passage
+to the limit. The monic symbols of full length give bounded
+$\alpha,\beta$ by \eqref{eq:U} and the nonzero limits of the
+targets. For odd $f$ the first symbol in its line has degree $f-1$,
+so has zero contraction. This gives \eqref{eq:endpoints} in all cases.
+\end{proof}
+
+\subsection{Nonvanishing of the two factors}\label{sec:induction}
+
+For $Y$ any of $A,B,C,D$, \eqref{eq:cost} and \eqref{eq:common}
+give the following bounds on testing the forms on $Y_*,Y_*'$.
+The entries are grades in $v$ less $2\ell$, before extracting
+the parity parts.
+\begin{equation}\label{eq:testdegrees}
+ \begin{array}{c|rr}
+    &\MJ&\MW\\\hline
+ A&-3&-6+\lambda\\
+ B&-1&-4+\lambda\\
+ C&-3-2\lambda&-2-\lambda\\
+ D&-5-2\lambda&-4-\lambda
+ \end{array}
+\end{equation}
+For example $C$ uses $2n_C+\pi=g$ with $g$ or $g-1$ previous
+rows from $G$, so the increments are $2\Delta_G-3$ and
+$2\Delta_G-1$. Each further differentiation of both test rows
+decreases both bounds by four. These bounds pass to
+\eqref{eq:twoforms}, including after division by $\delta$,
+since the test rows are polynomials in $w$ and can be used
+before taking limits.
+
+For the \emph{derivative induction} let $T=Y^{(j)}$ with $j\ge n_Y$.
+If $R,S$ vanish on this row,
+then $J_0(T,T')=W_0(T,T')=0$. Indeed the first equation of
+\eqref{eq:twoforms} gives a relation between the coprime polynomials
+$E,w^\lambda Q$, and the grade of $W_0(T,T')$ is below $\ell$
+by \eqref{eq:testdegrees}. In the second equation both displacement
+terms now vanish. The grade of $W_1(T,T')$ is at most $\ell-2$,
+so \eqref{eq:weights} and \eqref{eq:square} give
+\[
+                \mom{R(T')^2-wS(T')^2}=0 .
+\]
+Suppose $R,S$ annihilate all derivatives of $Y$ through order $j$.
+Then $R(T'),S(T')$ have grade at most $\ell-1$ by \eqref{eq:rows}
+and \eqref{eq:factorial}, since $H+y-2\le\ell-1$. Since the weights
+are positive and the nodes negative, both contractions vanish at
+every node and hence identically by interpolation. Starting at the
+endpoint and using the isometry of $U$, we conclude that a row
+annihilated through its endpoint by both $R,S$ must be zero.
+
+If $\alpha=0$ in \eqref{eq:endpoints}, this argument gives
+$A=B=0$, contrary to the first unit norm in
+\eqref{eq:normalization}. Thus $\alpha\ne0$.
+
+We next show that $W_0=0$. Take on $F$ the monic symbol
+\begin{equation}\label{eq:shifted}
+   p_f^+(z)=
+     \begin{cases}
+       z(z-1)(z^2-1)^{r-1}& f=2r,\\
+       z(z^2-1)^r& f=2r+1 .
+     \end{cases}
+\end{equation}
+It has zero constant term and gives a bounded row by
+\eqref{eq:actions}. The row belongs to the span of $F_1,\ldots,F_f$,
+so $\MW$ vanishes on it. Its limiting contraction with $U$ is
+$v^f\alpha E\ne0$. Now $v^\lambda W_0$ wedges to zero with
+$U(-v)$, by \eqref{eq:wedge} and the defining lists. Since the
+form has definite parity, it wedges to zero with $U(v)$ as well.
+For the limiting row $Y$ we thus have
+$0=(U\wedge v^\lambda W_0)(Y,\cdot,\cdot)=v^{f+\lambda}\alpha E W_0$.
+Consequently $W_0=0$, and \eqref{eq:twoforms} becomes
+\begin{equation}\label{eq:reduced}
+       J_0=-2R\wedge S/E,\qquad
+       \wedgeform=E J_1+Q W_1+\gamma K J_0 .
+\end{equation}
+
+For the second factor put $\mathcal U(Y)=(R(Y),S(Y))\tp$.
+Separating parities in \eqref{eq:endpoints} gives polynomials
+$b_1,c_1,d_1$ with
+\begin{equation}\label{eq:columns}
+ \begin{array}{c|cc|c}
+   &\mathcal U(C_*)\tp&\mathcal U(D_*)\tp&\\ \hline
+ \OO&(-w d_1,c_1)&(b_1,d_1)& b_1+c_1=\beta Q\\
+ \MM,\NN&(c_1,-d_1)&(d_1,b_1)&c_1+w b_1=\beta Q
+ \end{array}
+\end{equation}
+Their respective grades are $\ell-1,\ell-1,\ell-2$ in $\OO$
+and $\ell-1,\ell,\ell-1$ in $\MM,\NN$ by \eqref{eq:factorial}
+and \eqref{eq:rows}. For $d_1$ in the mixed cases take the smaller
+of $H+y-1$ and $H'+x$.
+
+The two columns in \eqref{eq:columns} have determinant zero at each
+node of $E$ by \eqref{eq:reduced}. If $\beta=0$, substitution of the
+last column of the table gives $b_1=d_1=0$ there since $w_j<0$.
+Their grades imply identical vanishing, and then $c_1=0$ as well.
+The induction applied to $C,D$ contradicts the other unit norm
+in \eqref{eq:normalization}. We have proved $\alpha\beta\ne0$.
+
+Henceforth divide the actual rows $F,G$ by $\alpha,\beta$,
+respectively, compensating in $\sigma$ to keep $U$ unchanged.
+The scaled rows of \eqref{eq:rows} still have finite limits for
+each fixed $\gamma$, since the two factors have nonzero limits.
+The forms in \eqref{eq:wedge} are unchanged. We now have
+$\alpha=\beta=1$ throughout, and in particular
+\begin{equation}\label{eq:AB}
+    R(A_*)=S(B_*)=E,\qquad S(A_*)=R(B_*)=0,\qquad
+    J_0(A_*,\cdot)=-2S,\quad J_0(B_*,\cdot)=2R .
+\end{equation}

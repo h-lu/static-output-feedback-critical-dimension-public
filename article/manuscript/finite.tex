@@ -1,13 +1,14 @@
 \section{Degrees in the finite limit}\label{sec:finite}
 
-Equation~\eqref{eq:limitfinite} contains an even factor $u_\infty(t)u_\infty(-t)$.
-We use its nonnegativity on the imaginary axis and its divisibility
-properties under reflection. Together these restrict both the
-degree of $u_\infty$ and the possible lowest indices in $Y$.
+In \eqref{eq:limitfinite}, nonnegativity of $u_\infty(t)u_\infty(-t)$
+on the imaginary axis and divisibility under reflection restrict
+$\deg u_\infty$ and the lowest indices in $Y$.
 
 \begin{proposition}\label{prop:rigidity}
-For $d=2a$ and $\mu=S_L(3)$, the data in
-\eqref{eq:limitfinite} necessarily satisfy
+Let $d$ be even and $\mu=S_{J_*}(3)$. For the normalized
+iterated limits in \eqref{eq:limitfinite} obtained in
+Section~\ref{sec:normalized-limits} with the restrictions
+\eqref{eq:indices}--\eqref{eq:degD}, we have
 \begin{equation}\label{eq:rigidity}
   \ell\ \text{even},\qquad \delta=0,\qquad
   \deg u_\infty=R_*,\qquad \deg W_0=j .
@@ -19,7 +20,7 @@ $\widehat S_{p_0/2}$.
 \subsection{Moment and divisibility bounds}
 
 For the proof write $c_*=3$. Integrate in $v$ against
-$\sqrt{4-(v+c_*)^2}\ud v/(2\pi)$ on $(-5,-1)$, averaging equally
+$\sqrt{4-(v+c_*)^2}\dd v/(2\pi)$ on $(-5,-1)$, averaging equally
 over $t=\pm\ii\sqrt{-v}$. Denote this integral by $\meet{\cdot}$.
 By \eqref{eq:Chebyshev}, $\meet{t^k\widehat S_i}$ vanishes for
 $k<2i$ and equals one for $k=2i$. Thus for $t\widehat S_i$ with
@@ -153,7 +154,7 @@ $x(c_*-x)$ is increasing on $[0,1]$ and the recurrence gives
         =1-1/S_{J+1}(c_*)^2 .
 \]
 Here $S_{J+1}(c_*)^2-c_* S_J(c_*)S_{J+1}(c_*)+S_J(c_*)^2=1$
-by induction. Since $J+1\le L$ and $\mu=S_L(c_*)\ge S_{J+1}(c_*)$,
+by induction. Since $J+1\le J_*$ and $\mu=S_{J_*}(c_*)\ge S_{J+1}(c_*)$,
 the term $X^3/\mu^2$ is strictly smaller than $1/S_{J+1}(c_*)^2$,
 a contradiction.
 

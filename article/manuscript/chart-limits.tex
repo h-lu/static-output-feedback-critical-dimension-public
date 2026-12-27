@@ -9,7 +9,7 @@
   \node[band,minimum height=14mm] at (76,7)
     {\textbf{Suppose the construction fails for all admissible choices.}\\
      As $s\downarrow0$ at fixed $\rho$ and $\lambda\ne-1$, we obtain
-     \eqref{eq:scalar}--\eqref{eq:residues}.};
+     \eqref{eq:scalar}--\eqref{eq:pair-residues}.};
   \draw[flow] (35.5,14)--(35.5,20);
   \draw[flow] (116.5,14)--(116.5,20);
   \node[chartbox] (finite) at (35.5,27.5)
@@ -17,19 +17,19 @@
      $D\mid u u_\lambda W_0/\lambda-\beta Y$};
   \node[chartbox] (reversed) at (116.5,27.5)
     {\textbf{Reciprocal coordinate $x=1/t$}\quad \eqref{eq:infinitychart}\\
-     $\bar D\mid\lambda^{s_0-1-2M}\Pi(x)\Pi(x/\lambda)\bar W_0-\beta\bar Y$\\
+     $\bar D\mid\lambda^{s_0-1-2d_D}\Pi(x)\Pi(x/\lambda)\bar W_0-\beta\bar Y$\\
      For $x\ne0$ we use \eqref{eq:finitechart}.};
   \draw[flow] (finite.south)--(35.5,41);
   \draw[flow] (reversed.south)--(116.5,41);
   \node[band,minimum height=14mm] at (76,48)
     {\textbf{$\lambda\to-1$ at fixed $\rho$}\quad
-     Subsequence limits of $\lambda^M u/\mathcal N$, $\Pi/\mathcal N$,
-     $\beta/\mathcal N^2$ and $1/\mathcal N$ by \eqref{eq:bounds}\\
+     Subsequence limits of $\lambda^{d_D} u/\mathcal N$, $\Pi/\mathcal N$,
+     $\beta/\mathcal N^2$ and $1/\mathcal N$ by \eqref{eq:pair-bounds}\\
      At this stage the limit of $1/\mathcal N$ could be zero.};
   \draw[flow] (35.5,55)--(35.5,62);
   \node[chartbox,minimum height=19mm] (degree) at (35.5,71.5)
     {\textbf{$\rho\downarrow0$ along a subsequence}\\
-     In \eqref{eq:limitfinite}, $\deg u_\infty=R_*$ by Proposition~\ref{prop:rigidity}.\\
+     $\deg u_\infty=R_*$ in \eqref{eq:limitfinite} by Proposition~\ref{prop:rigidity}.\\
      Thus $b_{g+1}/\mathcal N$ has a nonzero limit.};
   \node[chartbox,minimum height=19mm] (restore) at (116.5,71.5)
     {\textbf{Return to the fixed-$\rho$ limits}\\
@@ -50,6 +50,6 @@
      at these arguments gives \eqref{eq:separation}.\\
      The odd part of \eqref{eq:oddbasis} then contradicts \eqref{eq:alternant}.};
 \end{tikzpicture}
-\caption{Order of limits for Theorem~\ref{thm:reflection}. Here $\lambda=-1$ refers to the limiting equations.}
+\caption{Finite and reciprocal equations in the proof of Proposition~\ref{thm:reflection}.}
 \label{fig:charts}
 \end{figure}

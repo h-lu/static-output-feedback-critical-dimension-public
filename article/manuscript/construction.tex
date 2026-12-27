@@ -1,0 +1,134 @@
+\section{Two lists of finite differences}\label{sec:construction}
+
+We turn to $m,p\ge3$ with at least one count odd. Our aim is to
+deduce two simultaneous limits of determinants from a failure of
+\eqref{eq:missing}. We may take $p$ odd and write
+\begin{equation}\label{eq:dimensions}
+ m=2a+e\ge3,\qquad p=2b+1\ge3,\qquad e\in\{0,1\},\qquad
+ mp=2L+e .
+\end{equation}
+Here $a,b\ge1$, and $a\ge2$ if $e=0$. Put $D=a+b$. Since
+$\dim(\V_D\oplus\V_{D-1+e})=N$, a frame in the monomial bases
+consists of two polynomial rows $F,G$ of length $m$ whose paired
+columns are independent over $\R$.
+
+We develop this reduction for all of \eqref{eq:dimensions},
+extending the dilation about zero in \cite{Luhigh} to an arbitrary
+nearby center. We will exclude the resulting simultaneous limits
+in the three dilation cases of Table~\ref{tab:cases}.
+
+\subsection{The determinant on the double cover}
+
+The relation $u=t-t^{-1}$ will allow us to compare two evaluations
+of a determinant over $\field$. We use an affine dilation in $u$
+with real center $c$ and multiplier $\theta<0$, $\theta\ne-1$.
+Set
+\[
+ v=u-c,\qquad \phi(u)=c+\theta v,\qquad
+           \Delta F=\frac{F(\phi(u))-F(u)}{v}.
+\]
+On $v^j$, $\Delta$ acts by $(\theta^j-1)v^{j-1}$ for $j>0$ and
+annihilates constants. The coefficients outside the differences in
+the construction depend on $u$ itself.
+
+\begin{construction}\label{con:main}
+For $\eps>0$ put $\mathsf A_i=\eps^i\Delta^i F$,
+$\mathsf B_i=\eps^i\Delta^i G$,
+$i\ge0$. With $u=t-t^{-1}$ define
+\begin{equation}\label{eq:response}
+ \resp(F,G)=t^{L-a}
+ \det_{0\le i<m}\left(\mathsf A_i+(-1)^i
+       \left(t \mathsf B_{m-1-i}+u\sum_{j=1}^{\lfloor i/2\rfloor}
+                                      \mathsf B_{m-1-i+2j}\right)\right).
+\end{equation}
+The displayed rows in order define linear maps on the paired columns.
+Their values on the ambient basis form the $m$ by $N$ Laurent matrix
+$V$ in \eqref{eq:missing}, with $k=L-a$.
+\end{construction}
+
+For $m=4$ the rows are
+\[
+ \mathsf A_0+t\mathsf B_3,\quad \mathsf A_1-t\mathsf B_2,\quad
+ \mathsf A_2+t\mathsf B_1+u\mathsf B_3,\quad
+ \mathsf A_3-t\mathsf B_0-u\mathsf B_2 .
+\]
+The even increments in the $\mathsf B$ indices give the odd subdiagonals
+in the factorization of Lemma~\ref{lem:cofactor}.
+
+In the minor calculations $k$ counts rows from the first list.
+Call a choice of $m$ rows a \emph{prefix} if it uses the initial
+segments of lengths $k,m-k$, respectively.
+Write $\eta$ for the sum of the indices chosen less
+$\binom{k}{2}+\binom{m-k}{2}$. We shall use minors on the full lists,
+including indices beyond those in \eqref{eq:response}.
+
+\begin{lemma}\label{lem:grades}
+For any $m$ rows from the two full lists, with $k=a+x$ from
+the first, the corresponding minor has grade in $u$ at most
+\begin{equation}\label{eq:grade}
+                     L+(1+e)x-2x^2-\eta .
+\end{equation}
+In particular $\resp(F,G)\in\V_{mp}$ in the variable $t$. Only the
+prefix $k=a$ without corrections can contribute at $t^{mp}$.
+\end{lemma}
+
+\begin{proof}
+The exponents of $v$ chosen from the coefficients of each original
+row must be distinct by alternation. Their total is at most
+\[
+       kD+(m-k)(D-1+e)-\binom{k}{2}-\binom{m-k}{2}.
+\]
+Subtracting the sum of the difference orders gives \eqref{eq:grade}.
+A term with $r$ corrections in \eqref{eq:response} has $\eta\ge2r$,
+since the second-list indices were distinct before the increments. The
+multiplier, up to sign, is $t^{L+e-x-r}u^r$. By \eqref{eq:grade}
+all its Laurent exponents after multiplication by the minor lie in
+\[
+           [(2x-e)(x-1),\ mp-x(2x-e)-2r].
+\]
+The left endpoint is nonnegative for integral $x$. The upper bound
+at $mp$ requires $x=r=\eta=0$.
+\end{proof}
+
+\subsection{The two polynomial lines}
+
+In the rest of Sections~\ref{sec:construction}--\ref{sec:quad}
+we indicate a shift of the argument by a subscript, as in
+$F_j=F(\phi^j(u))=F(c+\theta^j v)$. For $k+l=m$ let
+\begin{equation}\label{eq:prefix}
+ D_{k,l}=v^{-\binom{k}{2}-\binom{l}{2}}
+      \det(F_0,\ldots,F_{k-1},G_0,\ldots,G_{l-1}).
+\end{equation}
+This is a polynomial by distinctness of the coefficient indices.
+The corresponding prefix minor in the difference lists equals
+$\eps^{\binom{k}{2}+\binom{l}{2}}
+ \theta^{-\binom{k}{3}-\binom{l}{3}} D_{k,l}$.
+Indeed $v^j\Delta^j F$ is a constant combination of $F_0,\ldots,F_j$
+with coefficient $\theta^{-\binom j2}$ on $F_j$, by induction.
+
+Define
+\begin{equation}\label{eq:recurrence}
+        P_{-1}=0,\qquad P_0=1,\qquad P_{j+1}=uP_j+P_{j-1}.
+\end{equation}
+Then $t^j=P_j+t^{-1}P_{j-1}$ for $j\ge0$. The two functions $1,t$
+are independent over $\field$ since $u^2+4$ is not a square.
+
+We use the following necessary condition for failure of
+\eqref{eq:missing}. The two scalar factors may vary independently,
+but both determinants must come from the same frame.
+
+\begin{proposition}\label{prop:reduction}
+For $(\theta,c)$ sufficiently close to $(-1,0)$ with $\theta\ne-1$,
+fix these parameters. Suppose that for a sequence $\eps\downarrow0$
+there are real frames with $\resp(F,G)\in\R t^{mp}$, allowing the
+zero polynomial. Put $f=a$, $g=a+e-1$. On a subsequence there are
+nonzero real scalars $\alpha,\beta$, depending on the frame, with
+\begin{equation}\label{eq:adj}
+        \alpha^{-1}D_{f+1,g}\longrightarrow P_{L-1}(u),\qquad
+        \beta^{-1}D_{f,g+1}\longrightarrow P_L(u).
+\end{equation}
+\end{proposition}
+
+To prove the proposition we retain all the minors on the two lists
+at one common scale, since minors outside \eqref{eq:adj} may have
+comparable size.

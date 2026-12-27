@@ -1,0 +1,186 @@
+\section{Bounds independent of the displacement ratio}\label{sec:bounds}
+
+We now compare the second limits for different finite values of
+$\gamma$. The isometry of $U$ is uniform. For the four rows
+the normalization \eqref{eq:AB} is at present only a statement
+about contractions. To bound the rows themselves we use the
+linear weight $P$ from \eqref{eq:weights}.
+
+\subsection{Residues and weighted tests}
+
+First $b_1,c_1,d_1$ in \eqref{eq:columns} are uniformly bounded.
+At the nodes of $E$ let $\beta_j,\chi_j,\eta_j$ be the residues
+of $b_1/E,c_1/E,d_1/E$, respectively. The vanishing determinant
+and the last column of \eqref{eq:columns} give
+\begin{equation}\label{eq:residues}
+ \begin{array}{c|cc|c}
+  \OO &\beta_j\chi_j=-w_j\eta_j^2&
+     \beta_j+\chi_j=p_j&\beta_j,\chi_j\ge0\\
+  \MM,\NN&\beta_j\chi_j=-\eta_j^2&
+     \chi_j+w_j\beta_j=p_j&-\beta_j,\chi_j\ge0 .
+ \end{array}
+\end{equation}
+The signs follow from $p_j>0$ and $w_j<0$. Hence all residues
+are bounded. Interpolation gives bounds for $b_1,d_1$, and
+\eqref{eq:columns} then bounds $c_1$.
+
+For a derivative $T$ of one of the four rows, at or beyond its
+endpoint, we have
+\begin{equation}\label{eq:weighted}
+     \mom{P\wedgeform(T,T')}=0
+     \quad\text{if}\quad
+     \deg J_0(T,T')\le\ell-2,\quad\deg W_1(T,T')\le\ell-3 .
+\end{equation}
+In fact \eqref{eq:reduced} at the nodes and \eqref{eq:kappa} give
+the same integral as $Q(PW_1+\kappa\gamma J_0)(T,T')$, which
+vanishes by interpolation. By \eqref{eq:testdegrees} the bounds
+hold for $A,D$ from the endpoint on, and for $B,C$ above the
+endpoint. For $B_*$ we instead have
+\begin{equation}\label{eq:Btest}
+   \mom{\wedgeform(B_*,B_*')}=2\gamma\mom{K R(B_*')}
+\end{equation}
+by \eqref{eq:AB} and $\deg W_1(B_*,B_*')\le\ell-2$. For $C_*$
+the only contribution to the weighted integral is
+$([w]P)[w^{\ell-2}]W_1(C_*,C_*')$.
+
+\subsection{The coefficient at the limiting grade}
+
+We need an estimate linear in the norm of $C$. In type $\OO$ a
+factor from the odd part of $U$ will also be needed.
+Since $C_*,C_*'$ are polynomials in $w=v^2$, their insertion
+commutes with parity extraction. Thus \eqref{eq:boundary-explicit}
+uses only $\mathcal M_{W,1-\lambda}/\delta$, bounded after the
+first limit by \eqref{eq:smallparts} for fixed $\gamma$.
+
+\begin{lemma}\label{lem:boundary}
+With a constant depending only on the dimensions,
+\begin{equation}\label{eq:Cbound}
+ \big|[w^{\ell-2}]W_1(C_*,C_*')\big|
+               \le {\rm const.}\,\norm C\,\norm S^\lambda .
+\end{equation}
+\end{lemma}
+
+\begin{proof}
+Use the actual frames of \eqref{eq:U} after normalization to
+$\alpha=\beta=1$. The coefficient is the limit of
+$[v^{L-4}]\MW(C_*,C_*')/\delta$.
+Indeed for $\OO$ we take the even part, for $\MM,\NN$ the
+odd part divided by $v$. The full grade bound is $L-3$ by
+\eqref{eq:testdegrees}, so the sum of the selected coefficient
+indices must be one below the maximum.
+
+Let $j=d_G-g$, and let $g_k$ denote the coefficient at $v^k$ of
+the actual $G$. The maximizing sets of indices on $F,G$ are
+\[
+ I=\{d_F-f+1,\ldots,d_F\},\qquad
+ \{j\}\cup J^+,\quad J^+=\{j+1,\ldots,d_G\}.
+\]
+Exactly one lowest index decreases by one. If it is on $F$, compare
+the resulting coefficient determinant with $[v^{h-1}]U(g_j)$.
+Here lowering an index on $G$ would repeat $g_j$. If it is on $G$,
+compare with $[v^h]U(g_{j-1})$.
+
+More explicitly, set $J_\omega=\{j-\omega\}\cup J^+$ for $\omega=0,1$ and write
+$V_q(J^+)$ for the Vandermonde on the $q^k$, $k\in J^+$ in
+increasing index order. Let $T_q(J_\omega)$ have columns indexed by
+$k\in J_\omega$ and first $g-1$ rows $q^{rk}$, $1\le r<g$.
+Its last two rows for $r=s,s+1$ are
+\[
+           \boldsymbol 1_{k\equiv\iota\ (2)}
+                \prod_{t=0}^{r-1}(\lfloor k/2\rfloor-t) .
+\]
+The coefficients of $C$ are $a_0\delta^s g_k$ on this parity,
+where $a_0=2^s(-2)^\iota$. Multilinear expansion gives
+\begin{equation}\label{eq:boundary-explicit}
+\begin{split}
+ [v^{L-4}]\frac{\MW(C_*,C_*')}{\delta}
+  ={}&(-1)^g q^{-\nu}a_0^2\delta^{2s-1}\\
+  &{}\times\sum_{\omega=0}^1 q^{\sum I-1+\omega}
+    \frac{\det T_q(J_\omega)}{V_q(J^+)}[v^{h-1+\omega}]U(g_{j-\omega}).
+\end{split}
+\end{equation}
+The first-list shifts increase by one from $U$ to $\MW$, accounting
+for the power with $\sum I$. Moving the appended coefficient past
+the $g$ other $G$ rows gives $(-1)^g$. In particular the comparison
+does not divide by a minor of the frame.
+
+In expanding $\det T_q$ along its last two rows we omit two indices
+of parity $\iota$ from $J_\omega$. A Vandermonde has order at $q=-1$
+equal to the number of pairs of equal parity. The differences of
+orders from the denominator in \eqref{eq:boundary-explicit} are
+\begin{equation}\label{eq:orders}
+ \begin{array}{cc|cc}
+   \iota& j\bmod2 &\omega=0&\omega=1\\\hline
+   0&0&1-s&3-s\\
+   0&1&3-s&1-s\\
+   1&1&1-s&4-s
+ \end{array}
+\end{equation}
+when both indices can be chosen. If fewer than two indices of
+the required parity are available, the determinant is zero.
+Indeed $J^+$ has $s+\iota(j\bmod2)$
+even indices. Add $j-\omega$ and remove the two indicated indices, then
+sum the binomial coefficients of order two of the two parity counts.
+Odd $g$ implies odd $j$ by \eqref{eq:choices}.
+For $g=1$ we have $J^+=\{a+1\}$ in type $\NN$ and $\iota=1$.
+Neither choice of $J_\omega$ contains two odd indices, so both terms
+vanish before division by $\delta$.
+
+For the entries $1-s$ the coefficient $g_{j-\omega}$ is of parity
+$\iota$, hence bounded by a constant times $|\delta|^{-s}\norm C$.
+The factor $\delta^{2s-1}$ thus suffices. Every other entry leaves
+a positive power even with the scale $\delta^{-s-1}$ on the
+other parity. These terms tend to zero for each fixed $\gamma$.
+In $\OO$, $j=b$ has the parity of $g=a$. Thus only $\omega=0$
+can contribute and $h$ is even, so
+$[v^{h-1}]U$ is a coefficient of $S$. In the mixed cases all
+coefficients of $U$ are bounded by isometry. This proves
+\eqref{eq:Cbound}.
+\end{proof}
+
+\subsection{From contractions to bounds for the rows}
+
+We apply the derivative induction of Section~\ref{sec:induction}
+to normalized rows even if their unscaled coefficients diverge.
+The vanishing sums for \eqref{eq:square} follow by dividing
+\eqref{eq:weighted}--\eqref{eq:Cbound} by the squared row norm
+and passing to the limit. All constants in what follows may depend
+on $m,p$.
+
+\begin{lemma}\label{lem:rowbounds}
+The second limits satisfy
+\begin{equation}\label{eq:rowbounds}
+ \begin{gathered}
+     \norm A+\norm C+\norm D=O(1),\qquad
+                        \norm B=O(1+|\gamma|),\\
+     \norm C=O(\norm S)\quad(\OO),\qquad
+     \norm D=O(\norm S)\quad(\MM,\NN).
+ \end{gathered}
+\end{equation}
+\end{lemma}
+
+\begin{proof}
+Suppose first that $A$ or $D$ is unbounded. Divide the row by its
+norm and take limits of the unit row and the isometry. By
+\eqref{eq:AB}, \eqref{eq:columns} and the residue bounds, both
+covectors vanish on the limiting row through its endpoint.
+Equation \eqref{eq:weighted}, divided by the squared norm, gives
+a positively weighted sum of the squares in \eqref{eq:square}. As in the
+induction after \eqref{eq:testdegrees}, \eqref{eq:factorial}
+gives vanishing on the next derivative, and then on every
+coefficient. This contradicts the unit norm. The same proof applies
+to $C$ since the exceptional term in \eqref{eq:Cbound} divided by
+$\norm C^2$ tends to zero. If $\norm B/(1+|\gamma|)$ is unbounded,
+\eqref{eq:Btest} divided by $\norm B^2$ has right side tending to
+zero, and \eqref{eq:weighted} applies from the next order on. This
+proves the first line of \eqref{eq:rowbounds}.
+
+For the second line suppose the asserted ratio diverges. Then
+$S\to0$. On the unit row the $S$ contraction at the endpoint
+tends to zero directly. The $R$ contraction also tends to zero,
+since $d_1$ in \eqref{eq:columns} is up to sign the $S$ contraction
+of the other bounded row at its endpoint. In $\OO$ the quotient
+of \eqref{eq:Cbound} by $\norm C^2$ tends to zero by the extra
+factor $\norm S$. Thus the same induction gives a contradiction
+in both cases.
+\end{proof}

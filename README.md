@@ -1,130 +1,127 @@
-# Real static output-feedback stabilizability at the critical dimension
+# A classification of generic stabilizability by real static output feedback at the critical dimension
 
-### Two- and three-channel classifications and even channel pairs
+**Haibo Lu** · Shanghai Institute of Technology · 28 December 2026
 
-**Haibo Lu** · Shanghai Institute of Technology, Shanghai, China · 27 December 2026
+[Read the complete paper (PDF, 56 pages)](paper.pdf) · [LaTeX source](article/manuscript/main.tex) · [Source archive with build script](article-source.zip) · [Exact manuscript source](article-source.tar.gz) · [Checksums](SHA256SUMS)
 
-[Read the paper (PDF, 38 pages)](paper.pdf) · [LaTeX source](article/manuscript/main.tex) · [Source archive](article-source.zip) · [Checksums](SHA256SUMS)
+**Complete classification.** At the critical dimension, stabilizability by real static output feedback is dense **if and only if** the Grassmannian Plücker degree is odd. Every even-degree pair admits an open set of plants for which *every* real constant feedback gain leaves a pole to the right of any prescribed positive real margin.
 
-**Published preprint:** [Zenodo DOI 10.5281/zenodo.25679786](https://doi.org/10.5281/zenodo.25679786) · [Hexagon 2612.09199v1](https://hexagonmath.org/2612.09199v1)
+This integrated December 28 version extends and incorporates the [December 27 partial classification](https://github.com/h-lu/static-output-feedback-critical-dimension-public/tree/6c3d94ecd9fd3074e88f536f73673cdd730b368d), previously published at [Zenodo DOI 10.5281/zenodo.25679786](https://doi.org/10.5281/zenodo.25679786) and [Hexagon 2612.09199v1](https://hexagonmath.org/2612.09199v1).
 
-**Main result.** We classify density of real static-output-feedback stabilizability at the critical dimension whenever the smaller channel count is at most three, and prove failure of density whenever both channel counts are even. Every negative case has a robust instability obstruction that holds for all real gains, however large.
+## The problem and its significance
 
-## The original problem
-
-Consider a real continuous-time linear plant with $p$ inputs, $m$ outputs and $n=mp$ states:
+Consider real continuous-time linear plants with $p$ inputs, $m$ outputs, and $n=mp$ states:
 
 $$
-\dot{x}=Ax+Bu,\qquad y=Cx,\qquad u=Ky.
+\dot x=Ax+Bu,\qquad y=Cx,\qquad u=Ky.
 $$
 
-Here $A\in\mathbb{R}^{n\times n}$, $B\in\mathbb{R}^{n\times p}$, $C\in\mathbb{R}^{m\times n}$ and $K\in\mathbb{R}^{p\times m}$. The closed-loop state matrix is $A+BKC$. Its spectral abscissa is
+Here $A\in\mathbb{R}^{n\times n}$, $B\in\mathbb{R}^{n\times p}$, $C\in\mathbb{R}^{m\times n}$, and $K\in\mathbb{R}^{p\times m}$. Let
 
 $$
-\alpha(L)=\max_{\lambda\in\sigma(L)}\mathrm{Re}\lambda .
+\begin{aligned}
+\alpha(L)&=\max_{\lambda\in\sigma(L)}\mathrm{Re}\,\lambda,\\
+\mathcal P_{m,p}&=\mathbb{R}^{n\times n}\times\mathbb{R}^{n\times p}\times\mathbb{R}^{m\times n},\\
+S_{m,p}&=\lbrace(A,B,C)\in\mathcal P_{m,p}:\exists K,\ \alpha(A+BKC)\lt 0\rbrace.
+\end{aligned}
 $$
 
-A plant is stabilizable by real static output feedback if some constant real gain makes $\alpha(A+BKC)\lt 0$. Write
-
-$$
-\mathcal{P}_{m,p}=\mathbb{R}^{n\times n}\times\mathbb{R}^{n\times p}\times\mathbb{R}^{m\times n},
-$$
-
-$$
-\mathcal{S}_{m,p}=\lbrace (A,B,C)\in\mathcal{P}_{m,p}:\exists K\in\mathbb{R}^{p\times m},\ \alpha(A+BKC)\lt 0\rbrace .
-$$
-
-[Eremenko's problem](https://www.math.purdue.edu/~eremenko/uns1.html) asks for which input/output counts this open set is **dense** in the Euclidean plant space. The dimension $n=mp$ is critical because the number of scalar gain parameters equals the number of coefficients of a monic characteristic polynomial of degree $n$. Complex generic pole assignment has a classical enumerative answer, but real stabilization is different: failure to assign some polynomial need not rule out assignment of a stable one.
+[Eremenko's problem](https://www.math.purdue.edu/~eremenko/dvi/gpolep.pdf) asks when this set is dense in the real plant space. The dimension $n=mp$ is critical because the number of feedback-gain entries equals the number of free coefficients in a monic characteristic polynomial of degree $n$. Brockett and Byrnes gave the classical complex pole-assignment degree; over the reals failure of pole assignment does not alone establish failure of stabilization. Ferudun's [Problem 6.1](https://doi.org/10.5281/zenodo.23127063) asks whether density is exactly determined by the parity of this degree. The paper answers that question affirmatively for all positive integer channel counts.
 
 ## Main theorem (Theorem 1.1)
 
-Put $s=\min(m,p)$, $q=\max(m,p)$, and $n=mp$.
+Define the Plücker degree of the complex Grassmannian $\mathrm{Gr}(m,\mathbb C^{m+p})$:
 
-**Positive cases.** If $s=1$, or $s=2$ and $q+1$ is a power of two, there exists a single dense open subset $G\subset\mathcal{P}_{m,p}$ such that
+$$
+d(m,p)=(mp)!\prod_{i=0}^{m-1}\frac{i!}{(p+i)!}.
+$$
+
+Then
+
+$$
+\boxed{\overline{S_{m,p}}=\mathcal P_{m,p}\quad\Longleftrightarrow\quad d(m,p)\text{ is odd}.}
+$$
+
+Equivalently, with $s=\min(m,p)$ and $q=\max(m,p)$:
+
+| Channel counts (up to exchange) | Are stabilizable plants dense? |
+|---|---|
+| $s=1$ | Yes |
+| $s=2$, $q=2^j-1$ for an integer $j\ge 2$ | Yes |
+| All other pairs | No |
+
+**Odd degree: universal real pole assignment on a single dense open set.** There is a dense open set $G\subset\mathcal P_{m,p}$ such that
 
 $$
 \begin{gathered}
 \forall(A,B,C)\in G,\quad
-\forall h(t)\in\mathbb{R}[t]\text{ monic of degree }n,\\
-\exists K\in\mathbb{R}^{p\times m}:
-\quad \det(tI_n-A-BKC)=h(t).
+\forall h(t)\in\mathbb R[t]\text{ monic of degree }n,\\
+\exists K\in\mathbb R^{p\times m}:\qquad
+\det(tI_n-A-BKC)=h(t).
 \end{gathered}
 $$
 
-In particular, $\mathcal{S}_{m,p}$ is dense. These positive cases are classical.
+These positive cases are classical.
 
-**Negative cases.** Suppose $s=3$, or both $m$ and $p$ are even, or $s=2$ with $q+1$ not a power of two. Then
+**Even degree: robust failure of stabilization, with arbitrary margin.**
 
 $$
 \begin{gathered}
-\forall M\gt 0,\quad \exists\,U\subset\mathcal{P}_{m,p}\text{ nonempty and open}:\\
-\forall(A,B,C)\in U,\quad
-\forall K\in\mathbb{R}^{p\times m},\qquad \alpha(A+BKC)\gt M.
+\forall M\gt 0,\quad
+\exists\ \mathcal U\subset\mathcal P_{m,p}\text{ nonempty and open}:\\
+\forall(A,B,C)\in\mathcal U,\quad
+\forall K\in\mathbb R^{p\times m},\qquad
+\alpha(A+BKC)\gt M.
 \end{gathered}
 $$
 
-Thus $\mathcal{S}_{m,p}$ is not dense. The obstruction persists on an open neighborhood and has an arbitrarily prescribed positive instability margin. It does not restrict the norm of the feedback gain.
+Thus the negative result covers every real constant gain, with no norm bound. The open set may depend on $M$. Stable open sets also exist; the classification is about density, not whether any plant at all can be stabilized.
 
-| Channel counts (up to transposition) | Density of stabilizable plants |
-| --- | --- |
-| One channel on either side | Yes |
-| Smaller count 2; larger count plus 1 is a power of 2 | Yes |
-| Smaller count 2; larger count plus 1 is not a power of 2 | No |
-| Smaller count 3 (all larger counts at least 3) | No |
-| Both counts even | No |
+For example, $(m,p)=(3,4)$ gives $n=12$ and is part of a complete negative family; $(2,7)$ is positive; $(5,6)$ is negative despite its odd sum of channel counts. The theorem concerns $n=mp$, not arbitrary state dimensions, dynamic controllers, or time-varying gains.
 
-The case of three inputs and four outputs (or the reverse) therefore belongs to an entire negative family, rather than being an isolated dimension-twelve example. The remaining classification problem concerns pairs with both counts at least four and at least one odd.
+## Grassmannian consequence (Corollary 1.2)
 
-## What is new relative to previous results?
-
-The paper explicitly distinguishes the established positive cases and earlier counterexamples from the additional negative families (and their transposes):
+Given a real polynomial matrix $V(t)$ of size $m\times(m+p)$ with maximal minors of greatest common divisor one and maximum degree $n$, put
 
 $$
-\begin{gathered}
-(2,p),\qquad p\ge9,\ p\text{ odd},\ p+1\text{ not a power of two},\\
-(3,p),\qquad p\ge5,\\
-(2a,2b),\qquad a,b\ge3.
-\end{gathered}
+F_X(t)=\det(V(t)X),\qquad X\in\mathbb R^{(m+p)\times m},\quad \operatorname{rank}X=m.
 $$
 
-This gives the complete two-channel and three-channel classifications and the both-even obstruction. The result addresses density of real **stabilizability**, not merely non-surjectivity of the real pole-placement map.
-
-## How the proof works
-
-The generic complex pole-placement degree is the Plücker degree of the Grassmannian:
+If the Plücker degree is odd, every such $V$ with no real base point realizes every nonzero real polynomial of degree at most $n$ up to nonzero scale. If it is even, there is such a $V$ with **no complex base point** for which
 
 $$
-d(m,p)=(mp)!\frac{\prod_{i=0}^{m-1}i!}{\prod_{i=0}^{m-1}(p+i)!}.
+F_X(t)\notin\mathbb R t^n\qquad\text{for every real full-rank frame }X.
 $$
 
-Its oddness gives the classical positive cases. For the negative cases, the key is to construct polynomial determinant maps on real Grassmannians. For a polynomial matrix $V(z)$ and each real full-rank frame $X$ representing an $m$-plane in $\mathbb{R}^{m+p}$, the proof achieves an exclusion of the form
+This settles both real and complex base-point versions of Eremenko's polynomial-matrix criterion. The excluded line contains zero, which is essential for controlling sequences of gains escaping to the boundary of the compactified gain chart.
 
-$$
-\det(V(z)X)\notin\mathbb{R} z^n .
-$$
+## How the complete proof works
 
-The excluded line includes the zero polynomial. Consequently the compactified proof controls real gain subspaces approaching the boundary, not only finite gains. The state-space realization and compactness argument yield a robust eigenvalue bound; translating the state matrix supplies the prescribed instability margin.
+1. The classical parity criterion gives the positive cases. The plant-level negative assertion reduces to the determinant exclusion above.
+2. For two channels, alternating-determinant descent reduces the problem to polynomials in a squared variable. For two even counts, realification and an incidence dimension count control the largest complex subspace of a real plane.
+3. For the other higher-channel residue pairs, a dilation on the double cover $u=t-t^{-1}$ reduces the problem to two adjacent determinants, differing in one row. Reflection, normalized exterior identities, a moving dilation center, two vanishing moments and a further coefficient at infinity yield contradictions via positive-weight sums of squares. This is the new step completing previously unresolved residue families.
+4. For three channels with the larger count congruent to three modulo four, finite and reciprocal charts control roots escaping to infinity; the paper gives the detailed divisibility and root-separation argument (Figure 1).
+5. A compactness and state-space realization argument translates the determinant exclusion into the robust instability margin for every gain. Appendix A gives rational witnesses and open boxes for the even-degree cases.
 
-The constructions use alternating-determinant descent for two channels, a realification and quotient-bundle dimension argument for even counts, and four-point cofactor/moment identities or a near-reflection perturbation for three channels. In the latter, both finite and reciprocal charts are needed to control roots escaping to infinity.
+![Figure 1 of the complete paper: finite and reciprocal equations for Proposition 16.1](figures/proof-roadmap.png)
 
-![Figure 1 of the paper: proof roadmap showing determinant exclusions, Grassmannian realization and the instability conclusion](figures/proof-roadmap.png)
+Table 1 of the paper assigns a proof to every channel pair. The integrated manuscript presents the prior partial results and the missing high-channel families together, with a self-contained proof.
 
 ## Research background
 
-- A. Eremenko, [problem note on stabilization by static output feedback](https://www.math.purdue.edu/~eremenko/dvi/gpolep.pdf).
-- R. W. Brockett and C. I. Byrnes, [Multivariable Nyquist criteria, root loci, and pole placement: a geometric viewpoint](https://doi.org/10.1109/TAC.1981.1102571).
+- A. Eremenko, [Stabilizability by static output feedback](https://www.math.purdue.edu/~eremenko/dvi/gpolep.pdf) and [open-problem list](https://www.math.purdue.edu/~eremenko/uns1.html).
+- R. W. Brockett and C. I. Byrnes, [Multivariable Nyquist criteria, root loci, and pole placement](https://doi.org/10.1109/TAC.1981.1102571).
 - C. I. Byrnes and B. D. O. Anderson, [Output feedback and generic stabilizability](https://doi.org/10.1137/0322024).
+- J. Rosenthal and F. Sottile, [Some remarks on real and complex output feedback](https://doi.org/10.1016/S0167-6911(97)00122-9), Conjecture 2.5.
 - A. Eremenko and A. Gabrielov, [Pole placement by static output feedback for generic linear systems](https://doi.org/10.1137/S0363012901391913).
-- A. Ferudun, [Open sets of linear systems with critical dimension that are not stabilizable by static output feedback](https://doi.org/10.5281/zenodo.23127063).
+- A. Ferudun, [Open sets of linear systems with n = mp that are not stabilizable by static output feedback](https://doi.org/10.5281/zenodo.23127063), Problem 6.1.
 - Z. Hao, [Failure of static output feedback stabilization in dimension twelve with three inputs and four outputs](https://arxiv.org/abs/2612.25952).
 
-The paper gives the precise prior-result comparison and references, including the classical parity criterion and the other earlier special cases.
+The paper distinguishes the classical positive cases, the previous negative examples and families, the earlier partial classification, and the new complete classification.
 
 ## Reproduce the manuscript
 
-The archived source contains the complete LaTeX article, bibliography, both vector diagrams, exact rational construction parameters (Appendix B), and a three-pass build script. No external artwork or data are necessary.
-
-On a machine with the TeX Live packages specified in [the source build guide](article/README.md):
+The source contains the complete article, bibliography, TikZ figure, classification table and rational construction parameters. The [build guide](article/README.md) describes the LaTeX environment.
 
 ~~~sh
 sha256sum -c SHA256SUMS
@@ -133,10 +130,10 @@ sha256sum -c checks/SOURCE.sha256
 sh build.sh
 ~~~
 
-The reference TeX Live 2025 build produces the exact published PDF in `article/build/main.pdf`. The frozen manuscript was independently rebuilt byte for byte. The accompanying [checksums](SHA256SUMS) apply to the released files; different TeX/font versions can change PDF bytes even when the source is unchanged.
+The final manuscript was independently reviewed and its source and PDF checked. The reference PDF is in `paper.pdf`; different TeX and font versions may affect byte reproducibility.
 
 ## Citation and license
 
-Haibo Lu (2026). *Real static output-feedback stabilizability at the critical dimension: Two- and three-channel classifications and even channel pairs.*
+Haibo Lu (2026). *A classification of generic stabilizability by real static output feedback at the critical dimension*. Complete integrated version, 28 December 2026.
 
 The manuscript, LaTeX source and original scholarly figures are available under [CC BY 4.0](https://creativecommons.org/licenses/by/4.0/). The paper includes its AI use disclosure.
