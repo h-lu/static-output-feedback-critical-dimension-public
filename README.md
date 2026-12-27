@@ -4,7 +4,7 @@
 
 [Read the complete paper (PDF, 56 pages)](paper.pdf) · [LaTeX source](article/manuscript/main.tex) · [Source archive with build script](article-source.zip) · [Exact manuscript source](article-source.tar.gz) · [Checksums](SHA256SUMS)
 
-**Published complete preprint:** [Zenodo DOI 10.5281/zenodo.25698264 (version 2.0)](https://doi.org/10.5281/zenodo.25698264).
+**Published complete preprint:** [Zenodo DOI 10.5281/zenodo.25698264 (version 2.0)](https://doi.org/10.5281/zenodo.25698264) · [Hexagon 2612.09199v2](https://hexagonmath.org/2612.09199v2).
 
 **Complete classification.** At the critical dimension, stabilizability by real static output feedback is dense **if and only if** the Grassmannian Plücker degree is odd. Every even-degree pair admits an open set of plants for which *every* real constant feedback gain leaves a pole to the right of any prescribed positive real margin.
 
