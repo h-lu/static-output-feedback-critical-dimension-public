@@ -1,6 +1,6 @@
-# Real static output feedback at the critical dimension
+# Real static output-feedback stabilizability at the critical dimension
 
-### Two and three channels and pairs of even channel counts
+### Two- and three-channel classifications and even channel pairs
 
 **Haibo Lu** · Shanghai Institute of Technology, Shanghai, China · 27 December 2026
 
@@ -135,6 +135,6 @@ The reference TeX Live 2025 build produces the exact published PDF in `article/b
 
 ## Citation and license
 
-Haibo Lu (2026). *Real static output feedback at the critical dimension: Two and three channels and pairs of even channel counts.*
+Haibo Lu (2026). *Real static output-feedback stabilizability at the critical dimension: Two- and three-channel classifications and even channel pairs.*
 
 The manuscript, LaTeX source and original scholarly figures are available under [CC BY 4.0](https://creativecommons.org/licenses/by/4.0/). The paper includes its AI use disclosure.
