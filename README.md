@@ -86,7 +86,7 @@ For example, $(m,p)=(3,4)$ gives $n=12$ and is part of a complete negative famil
 Given a real polynomial matrix $V(t)$ of size $m\times(m+p)$ with maximal minors of greatest common divisor one and maximum degree $n$, put
 
 $$
-F_X(t)=\det(V(t)X),\qquad X\in\mathbb R^{(m+p)\times m},\quad \operatorname{rank}X=m.
+F_X(t)=\det(V(t)X),\qquad X\in\mathbb{R}^{(m+p)\times m},\quad \mathrm{rank}(X)=m.
 $$
 
 If the Plücker degree is odd, every such $V$ with no real base point realizes every nonzero real polynomial of degree at most $n$ up to nonzero scale. If it is even, there is such a $V$ with **no complex base point** for which
