@@ -22,7 +22,7 @@ Here $A\in\mathbb{R}^{n\times n}$, $B\in\mathbb{R}^{n\times p}$, $C\in\mathbb{R}
 
 $$
 \begin{aligned}
-\alpha(L)&=\max_{\lambda\in\sigma(L)}\mathrm{Re}\,\lambda,\\
+\alpha(L)&=\max_{\lambda\in\sigma(L)}\mathrm{Re}(\lambda),\\
 \mathcal P_{m,p}&=\mathbb{R}^{n\times n}\times\mathbb{R}^{n\times p}\times\mathbb{R}^{m\times n},\\
 S_{m,p}&=\lbrace(A,B,C)\in\mathcal P_{m,p}:\exists K,\ \alpha(A+BKC)\lt 0\rbrace.
 \end{aligned}
