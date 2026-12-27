@@ -6,6 +6,8 @@
 
 [Read the paper (PDF, 38 pages)](paper.pdf) · [LaTeX source](article/manuscript/main.tex) · [Source archive](article-source.zip) · [Checksums](SHA256SUMS)
 
+**Published preprint:** [Zenodo DOI 10.5281/zenodo.25679786](https://doi.org/10.5281/zenodo.25679786) · [Hexagon 2612.09199v1](https://hexagonmath.org/2612.09199v1)
+
 **Main result.** We classify density of real static-output-feedback stabilizability at the critical dimension whenever the smaller channel count is at most three, and prove failure of density whenever both channel counts are even. Every negative case has a robust instability obstruction that holds for all real gains, however large.
 
 ## The original problem
