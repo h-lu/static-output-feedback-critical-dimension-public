@@ -1,0 +1,252 @@
+\section{Polynomial determinants and unbounded gains}\label{sec:transfer}
+
+We use the special pole placement problem of Byrnes and Anderson
+\cite{BA} in Eremenko's polynomial formulation \cite[p.~3]{Ere}.
+There one considers an $m\times N$ polynomial matrix $V$ whose maximal
+minors have greatest common divisor one and maximum degree $n$. The
+criterion equates generic stabilizability to the condition that \emph{every}
+nondegenerate such $V$ admits a real frame $X$ with
+$\det(VX)=c z^n$, $c\ne0$. To pass from the stacked determinant in
+\cite{Ere} to this convention, take $X$ to be a basis of the kernel
+of the last $p$ rows and extend it to a basis of $\R^N$. The two
+determinants differ by a nonzero constant.
+
+Nondegeneracy excludes frames $X$ with $\det(VX)\equiv0$.
+The note does not specify the field of these frames
+\cite[Remark~2.4]{Fer}. Testing all complex frames is the stronger
+convention. Our sufficient condition concerns only real frames.
+On each such frame we exclude the zero polynomial as well as all
+nonzero multiples of $z^n$, as in \cite[Proposition~2.3]{Fer}.
+
+For $(3,4)$, Hao also uses reversal and translation of the state
+matrix \cite[\S\S3--4]{Hao}. His argument includes limits of gain
+graphs represented by frames with a singular upper block.
+We give a direct proof in state space so that the treatment of
+unbounded gains is explicit.
+
+\begin{definition}
+A real $m\times N$ polynomial matrix $V(z)$\label{def:exclude} with entries of degree at
+most $p$ \emph{excludes the target line} if
+\begin{equation}\label{eq:missing}
+       \det(V(z)X)\notin\R z^n
+       \qquad\text{for every real frame }X.
+\end{equation}
+A real or complex frame with identically zero determinant represents
+a base point over the corresponding field.
+\end{definition}
+
+For a plant $\Sigma$ and a frame $X=\binom HJ$, where $H$ has $m$ rows
+and $J$ has $p$ rows, put
+\begin{equation}\label{eq:extended}
+ f_{\Sigma,X}(s)=
+ \det\begin{pmatrix}sI_n-A&-BJ\\-C&H\end{pmatrix}.
+\end{equation}
+Expansion in the last $m$ columns expresses each coefficient as a linear
+form in the Plücker coordinates of $X$. The coefficient of $s^n$ is
+$\det H$. If $H$ is invertible, then
+\begin{equation}\label{eq:affine}
+ f_{\Sigma,X}(s)=\det H\cdot
+             \det(sI_n-A-BJH^{-1}C).
+\end{equation}
+Every gain occurs for $H=I_m$, $J=K$. Changing the basis of the
+frame multiplies the polynomial by a nonzero constant.
+
+We will need a realization that respects \eqref{eq:extended} also on
+the boundary $\det H=0$.
+
+\begin{lemma}\label{lem:realize}
+Suppose $W(s)$ is real of size $m\times N$ with entries of degree at
+most $p$ and leading coefficient $[I_m\ 0]$ at degree $p$. There is a
+real plant $\Sigma$ with $f_{\Sigma,X}=\det(WX)$ for all frames $X$.
+\end{lemma}
+
+\begin{proof}
+Write $W=[D\ {-P}]$, where
+\[
+ D=s^p I_m+\sum_{j=0}^{p-1} D_j s^j,\qquad
+ P=\sum_{j=0}^{p-1}P_j s^j.
+\]
+In $p$ block rows of size $m$, take the first block column of $A$
+to be the stack of $-D_{p-1},\ldots,-D_0$. Put $I_m$ on the block
+superdiagonal and zero in all remaining positions. Take $B$ to be the
+stack of $P_{p-1},\ldots,P_0$ and $C=[I_m\ 0\ \cdots\ 0]$.
+
+For a gain $K$ the first $p-1$ rows of block equations for
+$sI_n-A-BKC$ give
+\[
+ x_{j+1}=s x_j+(D_{p-j}-P_{p-j}K)x_1\qquad(1\leq j<p).
+\]
+Elimination with the constant pivots $-I_m$ leaves
+$(D-PK)x_1=0$ in the last row. Both determinants are monic, so the
+constant factor from elimination is one. This also holds directly for
+$p=1$. Formula~\eqref{eq:affine} now gives the assertion for invertible
+$H$, and both sides are polynomial in the entries of $X$.
+\end{proof}
+
+A degree bound on minors often suffices to apply
+Definition~\ref{def:exclude}. The following observation also allows
+normalization at a real point.
+
+\begin{lemma}\label{lem:reduce}
+Suppose a real polynomial matrix of size $m\times N$ has no real base
+point and all its maximal minors have degree at most $mp$. By polynomial
+row operations of constant nonzero determinant one can make all row degrees
+equal to $p$ with independent leading row vectors. The resulting matrix
+has rank $m$ at every real argument.
+\end{lemma}
+
+\begin{proof}
+If the leading row vectors are dependent, choose a row of maximal degree
+among those with nonzero coefficient in a dependence. Replace this row
+by the combination in the dependence, multiplying each of the other
+rows in it by the power of the variable needed to equalize degrees.
+This decreases the sum of row degrees. A zero row cannot occur since
+some maximal minor is nonzero. At termination, independent leading row
+vectors give a maximal minor whose degree equals the sum of row degrees.
+
+A row of degree $<p$ has at most $p$ coefficient vectors. Their common
+kernel contains an $m$-plane, contrary to the hypothesis. Hence each
+degree is at least $p$, so all are equal to $p$. If the matrix loses
+rank at a real argument, a nontrivial constant real row combination
+vanishes there. Its $p+1$ coefficient vectors are dependent and again
+have an $m$-plane in their common kernel.
+\end{proof}
+
+We next prove the open-set conclusion, with a spectral margin chosen
+before the plant is constructed.
+
+\begin{proposition}\label{prop:transfer}
+If \eqref{eq:missing} holds, then for every $M>0$ there is a nonempty
+open set of plants in $\calP_{m,p}$ with $\alpha(A+BKC)>M$ for every
+real $K$.
+\end{proposition}
+
+\begin{proof}
+By Lemma~\ref{lem:reduce} the matrix $V(0)$ has rank $m$. Choose a
+constant invertible real matrix $S$ with $V(0)S=[I_m\ 0]$. Apply
+Lemma~\ref{lem:realize} to $W(s)=s^p V(1/s)S$ and denote the resulting
+plant by $\Sigma_0$. For every real frame $X$,
+\[
+    f_{\Sigma_0,X}(s)=s^n\det(V(1/s)SX)
+\]
+is nonconstant by \eqref{eq:missing}.
+
+On the compact set of real frames with $X\tpose X=I_m$, the Euclidean
+norm of the vector of positive-degree coefficients therefore has a positive
+minimum. By continuity, on a neighborhood of $\Sigma_0$ the same norm
+has a uniform positive lower bound $c$, and the absolute constant term
+has a uniform finite upper bound $L$. These bounds hold for all the
+orthonormal frames. Choose $R>0$ with
+$L((1+1/R)^n-1)<c$. If a polynomial in this family has no zero in
+$|s|\leq R$, write it as $f(0)\prod_j(1-s/s_j)$. The sum of absolute
+values of its positive-degree coefficients is at most
+$L((1+1/R)^n-1)$, a contradiction.
+
+For each $K$ we may orthonormalize $\binom{I_m}K$ without changing
+the roots. Thus every closed loop has an eigenvalue in the disk, with
+the same $R$ throughout the neighborhood. Translating the $A$ component
+by $(R+M+1)I_n$ gives the required open set.
+\end{proof}
+
+For the positive result, the essential input is odd
+complex degree. The argument also clarifies why one has density
+simultaneously for all targets.
+
+\begin{proposition}\label{prop:positive}
+If $d(m,p)$ is odd, there is a dense open subset of $\calP_{m,p}$ on
+which every real monic polynomial of degree $n$ is assignable by a real
+gain.
+\end{proposition}
+
+\begin{proof}
+The complex plants for which $f_{\Sigma,X}\equiv0$ for some complex
+frame form a Zariski closed set. Indeed the incidence is defined by
+the coefficients of \eqref{eq:extended} on the product of the plant
+space and the projective Grassmannian. Projection along a projective
+variety is closed.
+
+To see that this exceptional set is proper, consider the $m$ rows
+of derivatives of orders $0,\ldots,m-1$ on polynomials of degree $<N$,
+expressed on the monomial basis. The determinant on any complex frame
+is a Wronskian. In a basis with strictly increasing degrees
+$d_1<\cdots<d_m$, its leading coefficient is the product of the
+leading coefficients times $\prod_{i<j}(d_j-d_i)$. This follows by
+evaluating the monic falling factorials of degrees $0,\ldots,m-1$ on
+the $d_j$. The degree is $\sum_j d_j-\binom m2\leq mp$. Apply
+Lemma~\ref{lem:reduce} and a constant invertible column transformation
+to normalize the leading coefficient. Lemma~\ref{lem:realize} now
+gives a real plant outside the exceptional set. Its complement on
+the real locus is Euclidean open and dense.
+
+For such a real plant, fix a real monic target $T$ of degree $n$.
+The condition $f_{\Sigma,X}\in\R T$ on real frames amounts to $n$
+linear equations in the Plücker coordinates. By
+Lemma~\ref{lem:degree} in Appendix~\ref{sec:degree}, general real
+linear equations of this number have an odd number of complex
+solutions. Conjugation gives a real plane, and compactness of the
+real Grassmannian gives a real plane for the prescribed equations by
+approximation. The determinant is nonzero as a polynomial. Since $T$
+is monic of degree $n$, we have $\det H\ne0$, and
+\eqref{eq:affine} supplies the gain.
+\end{proof}
+
+In particular one can prescribe $(s+1)^n$. Proposition~\ref{prop:positive}
+and Lemma~\ref{lem:parity} prove Theorem~\ref{thm:main}(1). In proving
+the second assertion we may interchange the channel counts. The
+homeomorphism
+\[
+  (A,B,C)\longmapsto(A\tpose,C\tpose,B\tpose)
+\]
+takes closed loops to their transposes when $K$ is replaced by $K\tpose$.
+
+We will also use rational matrices and complementary frames in the
+three-output case. The hypotheses in the next statement refer to
+all maximal minors, including those that vanish identically.
+
+\begin{corollary}\label{cor:polynomial}
+The conclusion of Proposition~\ref{prop:transfer} holds for either
+ordering of the channel counts in each of the following situations.
+\begin{enumerate}
+\item The maximal minors of a real rational $m\times N$ matrix $R(t)$
+are polynomials of degree at most $n$, and $\det(R(t)X)$ is
+nonconstant for every real $m$-frame $X$.
+\item A real $N\times p$ polynomial matrix $K(t)$ has entries of
+degree at most $m$. For some $\sigma\in\R$, every real $m$-frame $X$
+satisfies $\det[X\ K(t)]\notin\R(t-\sigma)^n$, where this line
+consists of all real scalar multiples of $(t-\sigma)^n$.
+\end{enumerate}
+\end{corollary}
+
+\begin{proof}
+\textbf{(1)}
+Let $L$ be the intersection of the rational row span of $R$ with
+$\R[t]^N$. This is a free module of rank $m$. Its quotient in
+$\R[t]^N$ is torsion-free by the definition of $L$, hence free.
+Therefore any basis of $L$ extends to a polynomial basis of
+$\R[t]^N$. The maximal minors of the resulting row basis matrix $V$
+of $L$ have gcd one, by expansion of the determinant of the extended
+basis. The minors of $R$ are the corresponding minors of $V$
+multiplied by a common rational factor. This factor is polynomial
+by coprimeness. In particular $V$ has no real base point. By
+Lemma~\ref{lem:reduce} its maximum minor degree is at least $mp$.
+The factor is thus constant and the reduced matrix has row degrees
+$p$. A constant column transformation gives the leading coefficient
+$[I_m\ 0]$. The determinant remains nonconstant on all real frames,
+so Lemma~\ref{lem:realize} and the uniform disk bound in the proof
+of Proposition~\ref{prop:transfer} apply directly.
+
+\noindent\textbf{(2)}
+Given a real $p$-frame $Y$, take $X$ to be a basis of $\ker Y\tpose$.
+Expansion after an invertible constant change of coordinates gives
+$\det[X\ K(t)]$ equal to a nonzero constant times $\det(Y\tpose K(t))$.
+Hence $K(z+\sigma)\tpose$ satisfies \eqref{eq:missing} with the
+counts exchanged. Proposition~\ref{prop:transfer} and transposition
+give both conclusions.
+\end{proof}
+
+Figure~\ref{fig:roadmap} summarizes the proof. Even when $\norm K\to\infty$,
+the orthonormal frames of the graphs of $K$ have convergent subsequences.
+Their limits are covered by the same coefficient bounds in
+Proposition~\ref{prop:transfer}.
+
+\input{roadmap}

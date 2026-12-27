@@ -1,0 +1,221 @@
+\section{Realification for arbitrary even channel counts}\label{sec:incidence}
+
+With both counts even we identify the ambient real space and the
+range of our matrix with complex spaces. We prove \eqref{eq:missing}
+for almost all complex polynomial matrices viewed in these real coordinates.
+The proof extends Ferudun's realification argument
+\cite[\S\S4--5]{Fer} to all possible dimensions of the complex
+subspace contained in the test plane.
+
+Let $a,b\geq1$ and $d=2b$. For a complex polynomial matrix
+$Z=Z_1+iZ_2$ with $Z_1,Z_2$ real, write
+\[
+        Z_{\R}=\begin{pmatrix}Z_1&-Z_2\\ Z_2&Z_1\end{pmatrix}.
+\]
+This is a construction on coefficients. We regard the variable as
+real under conjugation, so the conjugate polynomial has conjugate
+coefficients.
+
+\begin{theorem}\label{thm:realify}
+Outside a semialgebraic subset of smaller real dimension in the space
+of complex $a\times(a+b)$ polynomial matrices $Z$ of degree at most $d$,
+the real matrix $Z_\R$ satisfies \eqref{eq:missing} for
+$(m,p)=(2a,2b)$.
+\end{theorem}
+
+\subsection{Determinants of sections on the projective line}
+
+We count conditions on square matrices whose rows may have unequal
+degrees. Homogenization in these degrees records zeros at infinity.
+We use $\OO(e)$ for the line bundle on $\PP^1$ whose sections for
+$e\geq0$ are binary forms of degree $e$. Write $x_+=\max(x,0)$.
+The dimensions of its cohomology groups are
+\[
+ h^0(\OO(e))=(e+1)_+,\qquad h^1(\OO(e))=(-e-1)_+ .
+\]
+These formulas follow on the two affine charts by counting monomials,
+with the Laurent monomials of exponents strictly between $e$ and $0$
+representing the first cohomology.
+
+We recall briefly the splitting argument used in the count. For a
+vector bundle $E$ on $\PP^1$ choose the largest $k$ with a nonzero
+map $\OO(k)\to E$. Such integers exist and are bounded above by clearing
+the poles of a rational section of $E$ and of a rational basis of
+$E^*$, respectively. A zero of the chosen map would give, by removing
+its zero divisor, a subline of larger degree. The quotient is therefore
+a bundle. By induction it is a sum of $\OO(l_j)$. After twisting by
+$-k-1$ every section of the quotient lifts since $H^1(\OO(-1))=0$.
+Maximality of $k$ gives $l_j\leq k$, so the inclusions of all summands
+lift by $H^1(\OO(k-l_j))=0$, proving the splitting. We use here the
+description of line bundles by degree on $\PP^1$, which follows by
+moving any divisor to infinity using rational functions.
+
+For a vector bundle on this curve the saturation of a subsheaf is the subbundle
+with the same generic fibre and torsion-free quotient. Locally it is
+the intersection of the generic fibre with the free module of the
+ambient bundle. A bundle spanned by sections at a generic point has
+nonnegative summand degrees, since every map $\OO\to\OO(l)$ is zero
+for $l<0$.
+
+The next count treats the nonzero and zero polynomials separately.
+Dimensions in this subsection are complex dimensions. The same lower
+bounds on codimension hold over the reals for split bundles, by passing
+to the real loci of sets defined over $\R$.
+
+\begin{lemma}\label{lem:sections}
+Let $E=\bigoplus_{i=1}^r\OO(e_i)$ with $r\geq1$, $e_i\geq0$ and
+$e=\sum_i e_i$. Put $e_*=\min_i e_i$. In $H^0(E)^r$ consider the
+determinant of the $r$ sections as a section of $\OO(e)$.
+\begin{enumerate}
+\item The locus of nonzero determinants with all zeros at a specified
+point has codimension at least $e$.
+\item The locus of identically zero determinants has codimension at least
+\[
+            e+1-\sum_i(e_i-e_*-1)_+ .
+\]
+\end{enumerate}
+\end{lemma}
+
+\begin{proof}
+\textbf{(1)}
+The image of $\OO^r\to E$ is a copy of $\OO^r$ with quotient of
+length $e$ supported at the specified point. By a composition series
+of this quotient, the image occurs at the end of a chain of $e$
+successive kernels of nonzero maps to the residue field of that point.
+Each kernel is locally free, and each choice amounts to a hyperplane
+in a fibre of dimension $r$. This gives at most $e(r-1)$ parameters.
+An ordered basis of the final trivial bundle costs $r^2$ more.
+Subtracting from $r(e+r)$ proves the bound.
+
+\noindent\textbf{(2)}
+It suffices to count matrices of rank $r-1$ over the rational function
+field. Indeed at a smaller rank one can choose a column redundant at
+the generic point and add to it a small scalar multiple of a section
+outside the generic span. Such a section exists by global generation.
+Iterating gives the lower ranks in the closure.
+
+Let $F$ be the saturation of the image at rank $r-1$. It has
+nonnegative summand degrees. The quotient is a line bundle $\OO(h)$
+with $e_*\leq h\leq e$, and the map on sections to $H^0(\OO(h))$
+is surjective since $H^1(F)=0$. Thus a fixed quotient imposes
+$r(h+1)$ independent conditions. The quotient map up to scalar costs
+at most $\sum_i(h-e_i+1)_+-1$ parameters. Subtracting gives
+\[
+ r(h+1)-\sum_i(h-e_i+1)_++1
+       =e+1-\sum_i(e_i-h-1)_+ .
+\]
+The asserted estimate follows from $h\geq e_*$.
+\end{proof}
+
+\subsection{Counting the intermediate complex subspaces}
+
+We apply Lemma~\ref{lem:sections} after separating the complex part
+of a real plane. The quotient by its image can have summands of widely
+different degrees. We count the cost of that splitting before estimating
+the residual determinant.
+
+\begin{proof}[Proof of Theorem~\ref{thm:realify}]
+We use the usual dimension rules for algebraic and semialgebraic sets.
+In particular a family over a base of dimension $d_0$ with fibres of
+dimension at most $d_1$ has dimension at most $d_0+d_1$. If every
+nonempty fibre has dimension at least $d_2$, the image has dimension
+at most the dimension of the family minus $d_2$. All maps of split
+bundles below are given by homogeneous polynomial matrices. The degree
+ranges are finite, so conditions on their ranks, determinants and
+factorizations give constructible or semialgebraic sets by elimination.
+
+We divide the incidence calculation into four steps.
+
+\paragraph{Step 1. Complex planes.}
+For each complex $a$-plane the restriction of $Z$ consists of $a$
+arbitrary sections of $\OO(d)^a$. By Lemma~\ref{lem:sections}, the
+complex codimension for the determinant to belong to $\C z^{ad}$,
+including zero, is at least $ad=2ab$. The complex Grassmannian of these
+planes has dimension $ab$. Thus outside a lower-dimensional set, no
+such plane exists. On the same complement, the generic rank of $Z$
+on every complex $j$-plane with $j\leq a$ is $j$, by extension to
+an $a$-plane.
+
+Fix a real $2a$-plane $X\subset\C^{a+b}$ and set
+\[
+ U=X\cap iX,\qquad j=\dim_\C U,\qquad q=a-j .
+\]
+When $q=0$ the real determinant is, up to a constant, the product of
+the complex determinant and its coefficient conjugate. By Step~1 the product
+cannot belong to the target line in that case. Suppose $q>0$. Choose a
+complex basis of $U$ and $2q$ vectors in $X$ inducing a real basis
+modulo $U$. The combined list is complex independent. Indeed the image
+of $X$ in the quotient by $U$ has zero intersection with its multiple
+by $i$. In these directions the matrix $Z$ gives $j$ arbitrary complex
+columns $A$ and $2q$ further arbitrary complex columns $T$ in $\OO(d)^a$.
+
+\paragraph{Step 2. The cost of the splitting.}
+Let $S$ be the saturation of the image of $A$ and $t=\deg S$.
+In the sequence
+\[
+ 0\longrightarrow S\longrightarrow \OO(d)^a
+    \longrightarrow Q\longrightarrow0
+\]
+write $Q=\bigoplus_{i=1}^q\OO(f_i)$. The bundle $S$ has nonnegative
+summand degrees, and $Q(-d)$ is generated by sections. Thus
+\[
+ 0\leq t\leq jd,\qquad f_i\geq d,\qquad \sum_i f_i=ad-t .
+\]
+For this splitting type put
+\[
+                H=\sum_{i,k=1}^q(f_i-f_k-1)_+ .
+\]
+The dimension of $\Aut Q$ is $q^2+H$, by summing
+$(f_i-f_k+1)_+$ over the ordered pairs. Surjective maps onto $Q$
+with a given kernel differ by such automorphisms. Hence the possible
+kernels cost at most $a(q+jd-t)-(q^2+H)$ complex parameters.
+In a fixed kernel the $j$ sections cost $j(j+t)$ parameters.
+The complex codimension in $A$ is therefore at least
+\begin{equation}\label{eq:splitting}
+     aj(d+1)-a(q+jd-t)+q^2+H-j(j+t)=qt+H.
+\end{equation}
+This count also holds at $j=0$ with $S=0$.
+
+\paragraph{Step 3. The residual determinant.}
+Since $H^1(S)=0$, projection of the columns $T$ gives arbitrary
+sections of $Q$. Over the reals this means $2q$ free real sections
+of a split bundle whose degrees are the $f_i$ each repeated twice.
+Indeed a complex splitting and its inverse give real polynomial maps
+on the two lists of real and imaginary coefficients.
+
+Use the real basis of $U$ consisting of its complex basis vectors and
+their multiples by $i$. By taking determinants in the exact sequence
+of Step~2 the real determinant on $X$ is, up to a nonzero constant,
+\[
+             \det_S(A)\,\overline{\det_S(A)}
+                  \det_{Q_\R}(T\bmod S).
+\]
+One can also see the factorization in a local frame adapted to $S$,
+where the matrix is block triangular. After homogenization the three
+factors are forms of degrees $t$, $t$ and $e=2(ad-t)$, respectively.
+The first two are nonzero by Step~1.
+
+For a nonzero multiple of $z^{2ad}$ the last determinant must have
+all zeros at zero. For an identically zero product the last determinant
+must vanish identically. Lemma~\ref{lem:sections} gives respective real
+codimensions at least $e$ and $e+1-2H$, since
+$\sum_i(f_i-\min_k f_k-1)_+\leq H$. Adding twice
+\eqref{eq:splitting} gives the respective lower bounds
+\[
+         2ad+2(q-1)t+2H,\qquad 2ad+2(q-1)t+1 .
+\]
+In particular each fixed real plane costs at least $2ad$ real
+conditions.
+
+\paragraph{Step 4. Projection to the matrices.}
+The real Grassmannian has dimension $4ab=2ad$. Thus the incidence of
+pairs $(Z,X)$ with $q>0$ and determinant in the target line has
+dimension at most that of the real parameter space of $Z$.
+For fixed $Z$, the determinant condition is unchanged by
+$X\mapsto e^{i\theta}X$, because $Z$ is complex linear and scalar
+rotation on its target has real determinant one. The orbit has
+dimension one since $X$ is not complex. Every nonempty fibre over $Z$
+therefore has dimension at least one. Its image in the parameter space
+has strictly smaller dimension. Including the exceptions from Step~1
+proves the theorem.
+\end{proof}

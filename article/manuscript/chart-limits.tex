@@ -1,0 +1,55 @@
+\begin{figure}[!htb]
+\centering
+\begin{tikzpicture}[
+    x=1mm,y=-1mm, font=\small, inner sep=0pt, outer sep=0pt,
+    flow/.style={-{Stealth[length=2mm,width=1.6mm]},line width=.6pt},
+    chartbox/.style={align=center,minimum width=71mm,minimum height=15mm,
+                 draw=black!60,line width=.45pt},
+    band/.style={align=center,minimum width=152mm,fill=black!7}]
+  \node[band,minimum height=14mm] at (76,7)
+    {\textbf{Suppose the construction fails for all admissible choices.}\\
+     As $s\downarrow0$ at fixed $\rho$ and $\lambda\ne-1$, we obtain
+     \eqref{eq:scalar}--\eqref{eq:residues}.};
+  \draw[flow] (35.5,14)--(35.5,20);
+  \draw[flow] (116.5,14)--(116.5,20);
+  \node[chartbox] (finite) at (35.5,27.5)
+    {\textbf{Finite coordinate $t$}\quad \eqref{eq:finitechart}\\
+     $D\mid u u_\lambda W_0/\lambda-\beta Y$};
+  \node[chartbox] (reversed) at (116.5,27.5)
+    {\textbf{Reciprocal coordinate $x=1/t$}\quad \eqref{eq:infinitychart}\\
+     $\bar D\mid\lambda^{s_0-1-2M}\Pi(x)\Pi(x/\lambda)\bar W_0-\beta\bar Y$\\
+     For $x\ne0$ we use \eqref{eq:finitechart}.};
+  \draw[flow] (finite.south)--(35.5,41);
+  \draw[flow] (reversed.south)--(116.5,41);
+  \node[band,minimum height=14mm] at (76,48)
+    {\textbf{$\lambda\to-1$ at fixed $\rho$}\quad
+     Subsequence limits of $\lambda^M u/\mathcal N$, $\Pi/\mathcal N$,
+     $\beta/\mathcal N^2$ and $1/\mathcal N$ by \eqref{eq:bounds}\\
+     At this stage the limit of $1/\mathcal N$ could be zero.};
+  \draw[flow] (35.5,55)--(35.5,62);
+  \node[chartbox,minimum height=19mm] (degree) at (35.5,71.5)
+    {\textbf{$\rho\downarrow0$ along a subsequence}\\
+     In \eqref{eq:limitfinite}, $\deg u_\infty=R_*$ by Proposition~\ref{prop:rigidity}.\\
+     Thus $b_{g+1}/\mathcal N$ has a nonzero limit.};
+  \node[chartbox,minimum height=19mm] (restore) at (116.5,71.5)
+    {\textbf{Return to the fixed-$\rho$ limits}\\
+     The limit of $1/\mathcal N$ is positive for small $\rho$\\
+     on this subsequence. We recover \eqref{eq:exactscale}.};
+  \draw[flow] (degree.east)--(restore.west);
+  \draw[flow] (restore.south)--(116.5,88);
+  \node[band,minimum height=16mm] at (76,96)
+    {\textbf{Unscaled \eqref{eq:infinitychart} at $\lambda=-1$}\quad
+     $\bar D$ and $\Pi$ still depend on $\rho$.\\
+     With $\Mcal$ as in Section~\ref{sec:exceptional}, the $2\ell+2$ bounded roots
+     $z_i^\pm$ of $\bar D(\rho x)$ tend to $\pm\alpha_i$,\\
+     simple zeros of the limiting product $\Pi_*(x)\Pi_*(-x)$ in \eqref{eq:prodsharp}.};
+  \draw[flow] (76,104)--(76,110);
+  \node[align=center] at (76,119)
+    {$z_i^+\longrightarrow\alpha_i\longleftarrow -z_i^-\quad$ in $\C$\\
+     The divided difference of $\Pi_\rho(x)\Pi_\rho(-x)$ from \eqref{eq:scaledPi}
+     at these arguments gives \eqref{eq:separation}.\\
+     The odd part of \eqref{eq:oddbasis} then contradicts \eqref{eq:alternant}.};
+\end{tikzpicture}
+\caption{Order of limits for Theorem~\ref{thm:reflection}. Here $\lambda=-1$ refers to the limiting equations.}
+\label{fig:charts}
+\end{figure}

@@ -1,0 +1,171 @@
+\section{Density and the complex degree}\label{sec:intro}
+
+Eremenko asks for which numbers of inputs and outputs a generic real
+system at the critical dimension can be stabilized by static output
+feedback \cite[pp.~2--4]{Ere}. We classify the cases in which one of the two counts is at most three.
+We also give a negative answer whenever both counts are even.
+
+Let $m,p\geq 1$ and $n=mp$. A plant $\Sigma=(A,B,C)$ in
+\[
+ \calP_{m,p}=\R^{n\times n}\times\R^{n\times p}\times\R^{m\times n}
+\]
+has equations $\dot x=Ax+Bu$, $y=Cx$. With $u=Ky$ the state matrix is
+$A+BKC$. Write $\alpha(M)$ for the largest real part of an eigenvalue
+of a square matrix $M$. We ask whether the set
+\[
+ \calS_{m,p}=\{\Sigma\in\calP_{m,p}:
+       \alpha(A+BKC)<0\text{ for some }K\in\R^{p\times m}\}
+\]
+is dense in the Euclidean topology. This set is open, since a successful
+gain still works after a sufficiently small change of the plant.
+
+The positive cases in the following theorem are classical. We include
+them to state the classification in these ranges and specify the ambient
+space for both conclusions.
+
+\begin{theorem}\label{thm:main}
+For positive integers $m,p$ put $s=\min(m,p)$ and $q=\max(m,p)$.
+\begin{enumerate}
+\item If $s=1$, or if $s=2$ and $q+1$ is a power of two, there is a
+dense open subset of $\calP_{m,p}$ on which every real monic polynomial
+of degree $n$ is the characteristic polynomial of $A+BKC$ for some
+real $K$.
+\item Suppose $s=3$, or $m,p$ are both even, or $s=2$ and $q+1$
+is not a power of two. For every $M>0$ there is a nonempty
+open set $U\subset\calP_{m,p}$ such that
+\[
+    \alpha(A+BKC)>M
+    \quad\text{for every }\Sigma\in U
+    \text{ and every }K\in\R^{p\times m}.
+\]
+\end{enumerate}
+\end{theorem}
+
+In the critical dimension the number of scalar parameters of the gain
+equals the number of coefficients of a monic characteristic polynomial.
+For complex data the generic count of gains is the Plücker degree of the
+Grassmannian of $m$-planes in $\C^{m+p}$ \cite{BB,RS},
+\begin{equation}\label{eq:degree}
+ d(m,p)=(mp)!\,\frac{\prod_{i=0}^{m-1} i!}
+                       {\prod_{i=0}^{m-1}(p+i)!}.
+\end{equation}
+For generic real plants, odd degree gives a real gain for every real
+monic target of degree $n$ by conjugation and compactness.
+Berstein's parity criterion \cite{Ber}, as stated in
+\cite[Proposition~1.5]{RS}, gives exactly the cases of
+Theorem~\ref{thm:main}(1).
+
+The question of whether this parity test also characterizes density
+outside these ranges is open. Ferudun asks about equivalence with oddness of
+$d(m,p)$ \cite[Problem~6.1]{Fer}. A related conjecture of Rosenthal and
+Sottile \cite[Conjecture~2.5]{RS} concerns generic surjectivity of the
+real pole placement map. Willems and Hesselink proved that generic
+surjectivity fails at $(2,2)$, and Rosenthal and Sottile proved the
+same for $(2,4)$ \cite[Proposition~1.7 and Example~2.4]{RS}.
+Eremenko and Gabrielov proved nonsurjectivity on a nonempty open set
+of plants for two outputs and an even number of inputs \cite{EGcounter}
+and, more generally, when both counts are even \cite[Theorem~1.1]{EGpole}.
+A nonsurjective pole placement map may still attain a stable polynomial.
+To rule out stabilization we use a particular missing polynomial and
+a condition on limiting gain subspaces.
+
+There is a further distinction between odd degree and odd $m+p$.
+The latter implies surjectivity on a nonempty open set of plants by
+the signed degree of a real Wronski map
+\cite[Theorem~1 and Corollary~10]{EGdegree}. Such a set can coexist
+with the open set in Theorem~\ref{thm:main}(2). The statement about
+generic stabilization on p.~306 of \cite{EGpole} with an odd channel
+sum would contradict, for example, the case $(2,5)$ in \cite{Fer}.
+The corresponding passage in the preprint \cite[p.~3]{EGpre} uses
+odd degree.
+
+Byrnes and Anderson verified Molander's result that $\calS_{2,2}$
+is not dense \cite{BA,Fer}. Ferudun proved failure at
+$(2,4),(2,5),(3,3)$ and in the families $(2,2b)$ and $(4,2b)$
+\cite[Theorems~1.1--1.3]{Fer}. Hao proved failure at $(3,4)$, with a
+uniform positive spectral margin throughout an open neighborhood
+\cite[Theorem~1]{Hao}. Each result includes exchange of inputs and
+outputs. The additional cases in Theorem~\ref{thm:main}(2) are
+\[
+ \begin{gathered}
+ (2,p),\qquad p\geq 9\text{ odd},\quad p+1\text{ not a power of two},\\
+ (3,p),\qquad p\geq5,\qquad (2a,2b),\qquad a,b\geq3,
+ \end{gathered}
+\]
+and their transposes.
+The computational complexity of stabilization for a specified rational
+plant, studied by Liu \cite{Liu}, is a different question from density
+for fixed dimensions.
+
+
+\subsection{The constructions}
+
+In the negative cases we seek a polynomial matrix whose determinant on
+every real plane avoids the line of multiples of a prescribed power of
+a linear polynomial, including the zero multiple. At a limiting value
+of the parameters many determinants may vanish identically. Most of
+the work for three outputs is to exclude solutions approaching such
+planes as we vary the parameters.
+
+For two outputs we use an operator on real polynomials. Initially
+the alternating determinant is even. If it vanishes, we may cancel
+a common factor of the two polynomials and express both quotients
+in the squared variable. We adapt the descent used by Kim in
+complex phase retrieval \cite[\S\S4--5]{Kim}. The perturbation has
+to accommodate every common factor that can occur in subsequent
+steps. We therefore prove an assertion for sums of alternating
+determinants.
+
+For even channel counts we extend Ferudun's realification argument.
+A real plane in a complex vector space can contain a complex subspace
+of intermediate dimension. We estimate the dimension of the set
+of matrices with a given splitting of the associated quotient bundle
+on the projective line. This compensates for the loss of conditions
+on the determinant when the summands of the bundle have unequal degrees.
+
+For three outputs we use two constructions. In the first we evaluate
+three polynomials at the four points over a common value of
+$z^2+z^{-2}$. The four determinants obtained by omitting one point
+are cofactors. Perturbing the evaluations and using the cofactor
+identity gives a vector of moments with a prescribed sign after a
+suitable scalar product. This contradicts orthogonality. When
+$p\equiv2\pmod4$, the available moments leave a possible equality.
+We move the prescribed root, and a further moment of the changed
+equation excludes this case.
+
+For $p\equiv3\pmod4$ we start with two polynomial rows $F(t),G(t)$
+and take a linear combination of their values at $\lambda t$ for a third
+row, with $\lambda$ close to $-1$. We prescribe two determinants
+using consecutive orthogonal polynomials. The moment argument now
+excludes every solution with $F\times G\ne0$. To treat $F\times G=0$
+we perturb the rows by rational functions whose poles cancel in the
+maximal minors. A hypothetical solution would give two polynomial
+divisibilities, one in $t$ and the other in $1/t$. The second retains
+information about roots escaping to infinity. It gives a rate of
+separation of opposite roots which is incompatible with the first
+divisibility.
+
+\paragraph{Organization.}
+Figure~\ref{fig:roadmap} shows how the constructions enter the realization
+and compactness arguments of Section~\ref{sec:transfer}.
+Sections~\ref{sec:two} and~\ref{sec:incidence} prove the
+two-output and even-count exclusions. Sections~\ref{sec:four}
+and~\ref{sec:four-limits} deal with three outputs in the first three
+residue classes. For the remaining class, Section~\ref{sec:reflection}
+constructs the perturbation and Section~\ref{sec:charts} derives the
+two divisibilities. Sections~\ref{sec:finite} and~\ref{sec:roots}
+treat bounded arguments and roots at infinity. Appendix~\ref{sec:degree}
+gives the degree and parity calculations for the positive result.
+Appendix~\ref{sec:effective} specifies rational parameters for all
+the negative constructions.
+
+\paragraph{Conventions and notation.}
+We write $N=m+p$. The Grassmannian $\Gr(m,N)$ parametrizes $m$-planes
+over the indicated field. A frame is an $N\times m$ matrix of rank $m$
+whose columns span the plane. Its Pl\"ucker coordinates are the maximal
+minors in increasing row order. We use zero-based indices for
+coefficients and derivative orders. The space $P_j$ consists of real
+polynomials of degree at most $j$, with $P_j=0$ if $j<0$. We use
+Euclidean norms of coefficient lists. In dimension three we identify
+rows and columns for dot and cross products and use their bilinear
+extensions over fields of functions. Transpose is denoted by $\mathsf T$.

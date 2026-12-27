@@ -1,0 +1,139 @@
+\section{Two outputs and descent through the squaring map}\label{sec:two}
+
+We construct a matrix satisfying \eqref{eq:missing} for $m=2$ whenever
+$p+1$ is not a power of two. The proof allows a more general target
+before translation. To explain the recurrence, put $u=x^2$ and write
+\[
+ F(x)=F_{\rm e}(u)+x F_{\rm o}(u).
+\]
+If the second row of a two-row matrix takes $F$ to $F_{\rm o}(x^2)$
+and the first row evaluates $F(x)$, every determinant is even.
+A zero determinant for an independent pair $f,g$ says precisely that $f/g$ is
+unchanged by $x\mapsto-x$. After cancelling the common factor, we
+can descend to $u$. This step is related to the polynomial
+factorization and doubling argument for phase retrieval in
+\cite[\S\S4--5]{Kim}.
+
+The common factor enters the determinant of a perturbed second row.
+To retain it in the induction, we will allow an arbitrary tuple of
+factors. For a linear operator $L$ on polynomials write
+\[
+       [f,g]_L=f\,Lg-g\,Lf.
+\]
+
+\begin{lemma}\label{lem:two}
+Let $d\geq3$ be an integer that is not a power of two, and let
+$T\in P_{2d-2}$ have degree $2d-2$ with all roots strictly negative
+and real. Fix an integer $\ell\geq1$. There is a linear map
+$L:P_d\to P_{d-1}$ with $L1=0$ and
+$\deg L(x^j)=j-1$ for $1\leq j\leq d$ such that
+\begin{equation}\label{eq:tuple}
+        \sum_{i=1}^{\ell}[h_i f,h_i g]_L\notin\R T
+\end{equation}
+for every $1\leq k\leq d$, every independent pair $f,g\in P_k$,
+and every nonzero tuple $(h_i)_{i=1}^{\ell}\in P_{d-k}^{\,\ell}$.
+\end{lemma}
+
+\begin{proof}
+We use induction on $d$. For odd $d$ we use an ordinary
+derivative in the perturbation. For even $d$ it uses the assertion at $d/2$
+with twice as many factors.
+
+\paragraph{The operator.}
+The odd part $T_{\rm o}$ has degree $d-2$ and all its roots are real
+and strictly negative. In fact, up to a constant multiple
+$T(x)=\prod_{j=1}^{2d-2}(x+b_j)$ with $b_j>0$. For $t>0$ the sum
+\[
+              \sum_{j=1}^{2d-2}\arctan(t/b_j)
+\]
+increases strictly from $0$ to $(d-1)\pi$. Each of the $d-2$
+intermediate multiples of $\pi$ gives a distinct zero $-t^2$ of
+$T_{\rm o}$ since $\operatorname{Im} T(it)=t T_{\rm o}(-t^2)$.
+This accounts for the full degree bound, even for repeated roots of $T$.
+
+Set $r=\lfloor d/2\rfloor$. If $d$ is odd, take $M=d/du$ on $P_r$.
+If $d$ is even, then $r$ is not a power of two and $d-2=2r-2$.
+Use the inductive operator $M$ for $(r,T_{\rm o},2\ell)$. With a
+parameter $\epsilon>0$ define
+\begin{equation}\label{eq:operator}
+       L_\epsilon F=F_{\rm o}(u)
+          +\epsilon\bigl(x(MF_{\rm e})(u)+(MF_{\rm o})(u)\bigr).
+\end{equation}
+The first term gives the leading coefficient for every odd monomial,
+and the term with $xM$ does so for every positive even monomial.
+For example, at $d=3$ the images of $1,x,x^2,x^3$ are
+$0,1,\epsilon x,x^2+\epsilon$.
+
+\paragraph{The limiting even part.}
+Suppose \eqref{eq:tuple} fails along a sequence $\epsilon\downarrow0$.
+We can fix $k$ along a subsequence. Replacing $f,g$ by an orthonormal
+basis of their span multiplies the sum by a nonzero scalar. We can
+also normalize the tuple to have norm one. Passing to limits, we
+obtain an independent pair $f,g$ and a nonzero tuple $(h_i)$.
+We use these symbols for the limits only.
+
+For arbitrary arguments the sum at $\epsilon=0$ is even, so the limit
+must be zero since $T_{\rm o}\ne0$. By multiplication of the even
+and odd parts, this limit is
+\begin{equation}\label{eq:fact}
+ \left(\sum_i h_i(x)h_i(-x)\right)
+ ( f_{\rm e}(u)g_{\rm o}(u)-g_{\rm e}(u)f_{\rm o}(u)).
+\end{equation}
+The first factor is nonzero. If $v$ is the least order at zero of a
+nonzero $h_i$, its coefficient at $x^{2v}$ is $(-1)^v$ times a
+nonzero sum of squares. Hence $f(x)g(-x)=g(x)f(-x)$. Let $a$ be
+a real greatest common divisor of $f,g$. The coprime quotients divide
+their respective reflections and therefore each has a definite parity.
+They have the same parity by the identity, and cannot both be odd.
+Consequently
+\[
+       f=a F(u),\qquad g=a G(u)
+\]
+with $F,G$ independent. Put $s=\max(\deg F,\deg G)$. Then $s\geq1$
+and $\deg(h_i a)\leq d-2s$. In particular, writing
+\[
+       h_i(x)a(x)=B_i(u)+x C_i(u)
+\]
+gives $B_i,C_i\in P_{r-s}$, with at least one nonzero.
+
+\paragraph{The odd part after division by $\epsilon$.}
+For every element of the sequence the odd coefficient polynomial of
+the sum divided by $\epsilon$ belongs to $\R T_{\rm o}$. By
+\eqref{eq:operator} the term independent of $\epsilon$ contributes
+nothing to this odd part for \emph{any} arguments. The quotient is
+thus continuous in the input coefficients down to $\epsilon=0$.
+At the limit the even and odd coefficient polynomials of $h_i f$
+are $B_i F$ and $C_i F$, respectively, and likewise for $g$.
+Multiplying out gives
+\begin{equation}\label{eq:twice}
+  \sum_i\bigl([B_i F,B_i G]_M+[C_i F,C_i G]_M\bigr)
+           \in\R T_{\rm o}.
+\end{equation}
+For even $d$ this contradicts the inductive assertion. For odd $d$ the
+left hand side is
+\[
+     \left(\sum_i(B_i^2+C_i^2)\right)(F G'-G F').
+\]
+It is nonzero, since $F/G$ is nonconstant in characteristic zero.
+Its degree is at most $2(r-s)+2s-2=d-3$, whereas
+$\deg T_{\rm o}=d-2$. This also contradicts \eqref{eq:twice}.
+Thus every sufficiently small $\epsilon>0$ works.
+\end{proof}
+
+We now realize the alternating determinant as a matrix of the required
+row degrees.
+
+\begin{proposition}\label{prop:two}
+If $p+1$ is not a power of two, a real $2\times(p+2)$ matrix of
+polynomials of degree at most $p$ excludes the target line.
+\end{proposition}
+
+\begin{proof}
+Take $d=p+1$, $T=(1+x)^{2d-2}$, $\ell=1$, $k=d$ and $h_1=1$ in
+Lemma~\ref{lem:two}. The rows $F\mapsto F(x)$ and $F\mapsto LF(x)$
+on the monomial basis of $P_d$ give the determinant $[f,g]_L$.
+If $c$ is the leading coefficient of $L(x^d)$, subtract $x/c$ times
+the second row from the first. The coefficient of $x^d$ vanishes and
+both rows have degree at most $d-1=p$. The determinant is unchanged.
+Substitution $x=z-1$ gives \eqref{eq:missing}.
+\end{proof}

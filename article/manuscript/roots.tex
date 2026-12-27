@@ -1,0 +1,223 @@
+\section{Separation of opposite roots at infinity}\label{sec:roots}
+
+Since $\deg u_\infty=R_*$ by Proposition~\ref{prop:rigidity}, we can return to
+\eqref{eq:infinitychart} after the first limit, at $\lambda=-1$.
+The polynomials in these estimates can still depend on $\rho$,
+as indicated in Figure~\ref{fig:charts}.
+We have \eqref{eq:exactscale}, and $b_{g+1}/\mathcal N$ tends to a
+nonzero number. Write
+\[
+                      \Delta=2\ell+2,\qquad 2J=p_0 .
+\]
+By \eqref{eq:degD} and \eqref{eq:rigidity} the limit of $\bar D$
+has a zero of multiplicity $\Delta$ at zero, while $\bar W_0(0)$
+has a nonzero limit. We will locate the $\Delta$ roots tending to
+zero and compare the separations within pairs of opposite roots.
+
+\subsection{Rescaling the roots}
+
+Every such root $z$ satisfies $|z|=O(\rho)$. Suppose instead that
+$|z|/\rho\to\infty$ along a subsequence. For $x=z,-z$ we have
+$\mathcal H(x)=0$, and the points $x_i$ have absolute values $o(|x|)$.
+Expanding the fractions in \eqref{eq:reversal} to order $g$ and
+using \eqref{eq:bounds} gives
+\[
+ \frac{x^{g+1}\Pi(x)}{\mathcal N}
+ =\frac{x^{g+1}\pi(x)}{\mathcal N}
+ +\sum_{k=0}^g x^{g-k}\frac{b_{k+1}+O(\rho^{K_0})}{\mathcal N}
+ +O\!\left(\frac{\rho^{g+1}\mathcal T_\rho}{|x|\mathcal N}\right).
+\]
+At both arguments this tends to the nonzero limit of
+$b_{g+1}/\mathcal N$. Yet \eqref{eq:infinitychart} at $z$ gives
+$\Pi(z)\Pi(-z)=O(\mathcal N^2)$ since $\bar W_0(z)$ stays away
+from zero. This contradiction proves the bound.
+
+After passage to subsequences let
+\[
+ C^\sharp=\lim\frac{\bar C(\rho x)}{\norm{\bar C(\rho x)}},\quad
+ D^\sharp=\lim\frac{\bar D(\rho x)}{\norm{\bar D(\rho x)}},\quad
+ \mathcal H^\sharp=C^\sharp D^\sharp(x)D^\sharp(-x).
+\]
+Then $\mathcal H(\rho x)/\mathcal T_\rho\to\mathcal H^\sharp$.
+Also $\deg D^\sharp=\Delta$. Indeed the normalizing denominator
+is bounded below by a positive multiple of $\rho^\Delta$, so
+all higher coefficients vanish in the limit. The $\Delta$ roots
+stay bounded after scaling by $1/\rho$. Their limits are roots
+of $D^\sharp$ counted with multiplicity, by continuity of roots.
+
+For two more restrictions on the coefficients put
+\[
+ E^\#=x^r E(1/x),\qquad Q^\#=x^{r-2}Q(1/x),\qquad
+ h^\#=x^\ell h(-1/x).
+\]
+By \eqref{eq:bezout} and \eqref{eq:pairlim}, $ED+BY=h(-t)$.
+Reversal gives
+\begin{equation}\label{eq:triangular}
+ \bar D(x)=(\mu-x^3Q^\#/E^\#)\bar Y(x)+x^{2r+1}h^\#(x)/E^\#(x).
+\end{equation}
+The factor of $\bar Y$ is a unit at zero. Now $M-1$ is even
+and the possible odd terms in $Y$ are $T_i$ with $i=p_0+3,p_0+5,
+\ldots,M-2$, by \eqref{eq:indicesY}. Thus the odd part of $\bar Y$
+is in the span of $\ell$ fixed odd polynomials with initial terms
+$x,x^3,\ldots,x^{2\ell-1}$. It follows that
+\begin{equation}\label{eq:missingpower}
+       [x^{\Delta-1}]D^\sharp=0,\qquad \lim h^\#(0)\ne0 .
+\end{equation}
+For the first assertion, the coefficient of degree $\Delta-1$ in
+$\bar Y$ is a fixed linear combination of earlier coefficients.
+By the triangular relation \eqref{eq:triangular}, the same holds
+for $\bar D$ since $2r+1>\Delta$. After scaling and normalization
+such a linear combination has limit zero in degree $\Delta-1$.
+For the second assertion, the limiting $Y$ is a nonzero multiple
+of $\widehat S_J$. Its coefficient at that index in
+$Q h(-t)-E k(-t)$ can only come from the top term of $h(-t)$
+times $Q$, as it takes $\ell/2$ downward steps in the recurrence
+from $\widehat S_{L-1}$ to $\widehat S_J$. This includes $\ell=0$.
+
+Next, pass to a limit of $\mathcal N/(\rho^g\mathcal T_\rho)$,
+positive and finite by \eqref{eq:exactscale}. In \eqref{eq:bounds}
+divide the equation for $b_{k+1}$ by $\rho^k\mathcal T_\rho$.
+The resulting limits give
+\begin{equation}\label{eq:sharpMoments}
+ \Mcal(x^k\mathcal H^\sharp)=0\quad (0\le k<g),\qquad
+ \Mcal(x^g\mathcal H^\sharp)\ne0 .
+\end{equation}
+Equation~\eqref{eq:positiveM} with $q=C^\sharp D^\sharp$ now
+implies $\deg C^\sharp=g$, since testing $\mathcal H^\sharp$ with
+$C^\sharp(-x)$ gives a strictly positive value.
+
+By \eqref{eq:reversal} we have coefficient convergence
+\begin{equation}\label{eq:scaledPi}
+ \Pi_\rho(x):=\frac{\rho\,\Pi(\rho x)}{\mathcal T_\rho}
+ \ \longrightarrow\
+ \Pi_*(x):=\Mcal_y\!\left(\frac{\mathcal H^\sharp(y)-\mathcal H^\sharp(x)}{x-y}\right).
+\end{equation}
+Indeed $\rho\norm{\pi}/\mathcal T_\rho=O(\rho^{g+1})$. Scaling
+\eqref{eq:infinitychart} and passing to the limit gives
+\begin{equation}\label{eq:prodsharp}
+                    D^\sharp\mid\Pi_*(x)\Pi_*(-x)
+\end{equation}
+since $\rho^2\beta/\mathcal T_\rho^2=O(\rho^{2g+2})$ and the
+limit of $\bar W_0(0)$ is nonzero.
+
+\subsection{The exceptional sets of functionals}\label{sec:exceptional}
+
+A single zero of $\Pi_*$ can account for two opposite roots of
+$D^\sharp$ in \eqref{eq:prodsharp}. We show that for general
+$\Mcal$ this is the only possibility and all those roots are simple.
+For this argument we work over $\C$ and take $C^\sharp,D^\sharp$
+monic by rescaling. This leaves the zero conditions in
+\eqref{eq:missingpower}, \eqref{eq:sharpMoments} and
+\eqref{eq:prodsharp} unchanged.
+
+For a fixed monic divisor $U$ of $\mathcal H^\sharp$ of degree $h$,
+the vanishing moments in \eqref{eq:sharpMoments} together with
+$U\mid\Pi_*$ impose $g+h$ independent linear conditions on $\Mcal$
+when $C^\sharp,D^\sharp$ are fixed. Indeed modulo $U(x)$ the
+polynomial inside $\Mcal_y$ in \eqref{eq:scaledPi} equals
+\[
+     \frac{\mathcal H^\sharp(y)}{U(y)}
+                    \frac{U(y)-U(x)}{x-y}.
+\]
+After taking out the common nonzero factor
+$\mathcal H^\sharp(y)/U(y)$, the $h$ coefficients in $x$ give a
+triangular basis of degrees zero through $h-1$ in $y$. The other
+$g$ conditions use $U(y)y^k$ for $0\le k<g$ after the same
+factor is removed. All the original tests have degree below $40d$.
+
+Group the nonzero roots of $D^\sharp$ up to sign, writing
+$\alpha_1,\ldots,\alpha_q$ for representatives and $a_i,b_i$
+for the multiplicities at $\alpha_i,-\alpha_i$, respectively.
+One multiplicity may be zero. Let $a_0$ be the multiplicity at zero.
+By \eqref{eq:prodsharp} a common monic divisor $U$ of
+$D^\sharp(x)D^\sharp(-x)$ and $\Pi_*$ can be chosen of degree
+\[
+          h=\lceil a_0/2\rceil+\sum_i\max(a_i,b_i)\ge q .
+\]
+Indeed the combined multiplicity at the two signs in $\Pi_*$
+is at least $\max(a_i,b_i)$, and at zero twice the multiplicity
+in $\Pi_*$ is at least $a_0$. For fixed multiplicity data and a
+choice of the allocation to $U$, there are at most $g+q$ parameters,
+the coefficients of $C^\sharp$ and the representatives, subject to
+\[
+                  \sum_i(a_i-b_i)\alpha_i=0
+\]
+by \eqref{eq:missingpower}.
+
+If $h>q$ or some $a_i\ne b_i$, the parameters have dimension strictly
+less than $g+h$. Thus these conditions hold only in a proper algebraic
+subset of the space of functionals. More explicitly, on a chart of
+a nonzero maximal minor of the linear conditions, solve for $g+h$
+of the moment coordinates in terms of the parameters and remaining
+coordinates. The Zariski closure of the image has dimension at most
+the sum of these free dimensions, strictly less than $40d+1$.
+There are only finitely many charts, multiplicities and allocations.
+
+Consequently outside a finite union of proper algebraic subsets all
+roots of $D^\sharp$ are simple nonzero pairs $\pm\alpha_i$, with
+$q=\ell+1$. Also the product in \eqref{eq:prodsharp} vanishes simply
+at these roots. Otherwise one could increase $h$ by one, since
+$D^\sharp(x)D^\sharp(-x)$ contains both roots of a pair twice.
+Finally we may require
+\begin{equation}\label{eq:alternant}
+       \det\big[(1,\alpha_i^2,\ldots,\alpha_i^{2\ell-2},
+                        \alpha_i^{2r})_{i=1}^{\ell+1}\big]\ne0 ,
+\end{equation}
+with only the final column when $\ell=0$. This determinant is a
+nonzero polynomial because its expansion has distinct monomials.
+Its vanishing would reduce the parameter dimension by at least
+one in the remaining case $h=q$. This finishes the specification
+of $\Mcal$ for all finitely many degree data. No finite union of
+these proper complex algebraic sets can contain the nonempty real
+open set in \eqref{eq:positiveM}.
+
+\subsection{The order of separation}
+
+For each $i$ let $z_i^+,z_i^-$ be the roots of $\bar D(\rho x)$
+tending to $\alpha_i,-\alpha_i$. At each such root $z$,
+\eqref{eq:triangular} gives $\bar Y(\rho z)=O(\rho^{2r+1})$.
+By \eqref{eq:infinitychart} at $\lambda=-1$,
+\[
+             \Pi_\rho(z)\Pi_\rho(-z)=O(\rho^{2g+2+2r+1}).
+\]
+The polynomial on the left is even, and its limit has a simple
+zero at $\alpha_i$. Its divided difference between $z_i^+$ and
+$-z_i^-$ tends to a nonzero number, using the derivative for
+coincident arguments. Therefore
+\begin{equation}\label{eq:separation}
+                  z_i^++z_i^-=O(\rho^{2g+2+2r+1}).
+\end{equation}
+
+Dividing \eqref{eq:triangular} by the unit multiplying $\bar Y$
+shows that
+\begin{equation}\label{eq:oddbasis}
+ \bar Y(\rho x)+(\rho x)^{2r+1}
+      \frac{h^\#(\rho x)}{\mu E^\#(\rho x)-(\rho x)^3Q^\#(\rho x)}
+\end{equation}
+vanishes at both roots. Its derivative is uniformly bounded on each
+fixed complex disk for small $\rho$. By \eqref{eq:separation}, its
+odd part at $z_i^+$ is $o(\rho^{2r+1})$. The second summand divided
+by $\rho^{2r+1}$ tends to $H_0x^{2r+1}$ with
+$H_0=\lim h^\#(0)/\mu\ne0$ by \eqref{eq:missingpower}.
+
+For the odd part of $\bar Y(\rho x)$, use the $\ell$ polynomials
+preceding \eqref{eq:missingpower}, scaled to initial coefficient
+one after the substitution. They tend to $x,x^3,\ldots,x^{2\ell-1}$.
+Their evaluations at any $\ell$ of the $z_i^+$ give an invertible
+limiting matrix by the Vandermonde determinant in the distinct
+nonzero squares. Hence the coefficients of the odd part in this
+scaled basis are $O(\rho^{2r+1})$. Dividing by $\rho^{2r+1}$ and
+passing to a limit gives a linear combination of
+$x,x^3,\ldots,x^{2\ell-1}$ agreeing with $-H_0x^{2r+1}$ at all
+$\ell+1$ points $\alpha_i$. Dividing each equation by $\alpha_i$
+contradicts \eqref{eq:alternant}. For $\ell=0$ the first summand
+in \eqref{eq:oddbasis} has zero odd part and the contradiction is
+immediate.
+
+This proves Theorem~\ref{thm:reflection}. Indeed, after the choices
+of $\mu$ and $\Mcal$, failure for all small $\rho$, all sufficiently
+close admissible $\lambda$ and all small positive $s$ would give
+exactly the successive limits just excluded. Thus some choice in
+Construction~\ref{con:residues} excludes every constant, including
+zero. For $a=1$ one necessarily has $b=2$, $\ell=g=j=0$ and
+$\Delta=2$, so the argument covers this endpoint as well.

@@ -1,0 +1,264 @@
+\section{Perturbing a pair of reflected rows}\label{sec:reflection}
+
+For the last residue class we identify the space of input columns
+with two polynomial spaces of equal dimension. Evaluation near a
+reflection will first restrict the possible base points to pairs of
+proportional polynomial rows. We then perturb the evaluations at
+finitely many poles. Although the rows acquire poles, all maximal
+minors remain polynomial.
+
+\begin{theorem}\label{thm:reflection}
+For $a\ge1$ and $p=4a-1$ there is a real rational matrix $R(t)$ of
+size $3\times(p+3)$ with polynomial maximal minors of degrees at most
+$3p$ such that $\det(R(t)X)$ is nonconstant for every real three-frame
+$X$.
+\end{theorem}
+
+Put
+\[
+ d=2a,\qquad r=3d-2,\qquad L=3a-1,\qquad
+ p=2d-1,\qquad n=3p=2r+1 .
+\]
+A frame in $P_d\oplus P_d$ consists of a pair $F,G$ of rows of
+three polynomials, with the three columns of the stacked coefficient
+matrix independent. For a function $f$ of $t$ put $f_\lambda(t)=f(\lambda t)$.
+We take $\lambda$ real and negative, close to $-1$ but distinct from it.
+Use $v=t^2$ and the polynomials of \eqref{eq:Chebyshev}, writing
+$\widehat S_i=S_i(v+3)$. Set
+\begin{equation}\label{eq:data}
+ E=\widehat S_L,\quad Q=\widehat S_{L-1},\quad
+ A=-\widehat S_{L-2}+\mu t Q,\quad B=Q-\mu t E .
+\end{equation}
+Take $\mu=S_L(3)$. This choice will be used in Section~\ref{sec:finite}.
+By the recurrence,
+\begin{equation}\label{eq:bezout}
+ AE+BQ=Q^2-\widehat S_{L-2}E=1.
+\end{equation}
+The degrees of $E,Q,B$ are $r,r-2,r+1$, respectively.
+Since $A,B$ are coprime and $\deg B>r$, the map
+$(Y_1,Y_2)\mapsto AY_1+BY_2$ from $P_r^2$ to $P_n$ is injective,
+hence bijective by dimension.
+
+\subsection{A normal vector near reflection}
+
+For $H=F\times G$ we have $H\cdot F_\lambda/t,H\cdot G_\lambda/t\in P_r$.
+The determinants vanish at zero before division by $t$, and the
+coefficient of degree $3d$ vanishes by a repeated row. If the image
+of this pair under the bijection is constant, the pair must be
+$c(E,Q)$. The vector triple product then gives
+\[
+          H\times H_\lambda/t=c(QF_\lambda-EG_\lambda).
+\]
+We need the following version in which the normal may arise as a
+limit after rescaling.
+
+\begin{lemma}\label{lem:normal}
+For $\lambda\ne-1$ sufficiently close to $-1$, no real frame
+$F,G$, nonzero $U\in P_{2d}^3$ and $\kappa\in\R$ satisfy
+\begin{equation}\label{eq:normal}
+ U\cdot F=U\cdot G=0,\qquad
+ U\times U_\lambda/t=\kappa(Q F_\lambda-E G_\lambda).
+\end{equation}
+\end{lemma}
+
+\begin{proof}
+Suppose there are solutions along $\lambda\to-1$. A constant right
+basis change of the frame and the inverse transpose change of $U$
+preserve the equations after adjusting $\kappa$. We may use
+orthonormal coefficient frames and normalize $U$ separately to norm
+one. The map $(F,G)\mapsto Q F_\lambda-E G_\lambda$ is injective even
+at $-1$, by \eqref{eq:bezout} and $\deg E>d$. Thus $\kappa$ is bounded.
+Pass to coefficient limits, with the same notation for limiting rows
+when there is no ambiguity.
+
+Write $U=I(v)+tJ(v)$ and $F=F_e(v)+tF_o(v)$, and decompose $G$
+in the same way. In the limit each of $F_e,F_o,G_e,G_o$ is
+perpendicular to both $I$ and $J$. Indeed, if the limit of
+$\kappa$ is nonzero, the left side of the second equation in
+\eqref{eq:normal} becomes even. By injectivity the odd parts of $F,G$
+vanish, so we can separate the first two identities by parity.
+If $\kappa\to0$, then $I\times J=0$ in the limit. Over $\R(v)$
+the nonzero one of these rows spans both, and perpendicularity
+follows again by separation of the even and odd parts.
+
+Before passage to the limit put $q=\lambda^2$. The odd part of
+$U\times U_\lambda/t$, divided by $t$, equals
+\[
+ \frac{I(v)\times I(qv)+\lambda v J(v)\times J(qv)}{v}.
+\]
+By \eqref{eq:normal} it is orthogonal componentwise to $P_{2a-2}$
+for the translate of $\scm$ to $-5<v<-1$. Indeed
+$\deg_v F_o,\deg_v G_o\le a-1$ and $(2a-2)+(a-1)<L-1$.
+Both cross products vanish at $q=1$ for each choice of coefficients.
+Dividing by $q-1$ and taking limits therefore gives
+\begin{equation}\label{eq:normalmoment}
+          I\times I'-vJ\times J'\ \perp\ P_{2a-2},
+\end{equation}
+where the derivatives are in $v$.
+
+For a row $D$ of degree at most $a$ perpendicular to $I,J$,
+the test $D\times D'$ has degree at most $2a-2$. The integrand
+in \eqref{eq:normalmoment} is then
+\[
+           (I\cdot D')^2-v(J\cdot D')^2.
+\]
+Here we differentiated $I\cdot D=J\cdot D=0$. Since $v<0$, the
+two scalar products vanish identically. Iterating with derivatives
+of $D$ and starting with its highest nonzero derivative shows
+perpendicularity of $I,J$ to every coefficient vector of $D$.
+The coefficient vectors of $F_e,F_o,G_e,G_o$ span $\R^3$,
+contrary to the normalization of $U$.
+\end{proof}
+
+\subsection{The deformation and its polynomial minors}
+
+Fix $\lambda$ as in Lemma~\ref{lem:normal}. If $F\times G=0$,
+the undeformed determinant vanishes. To control such frames choose
+at least $8d$ distinct positive real nodes $z_i$ with nonzero real
+weights $\xi_i$. Their precise choice will be made in
+Section~\ref{sec:charts}. Write $\omega=(A,B)$ and
+$\omega^\perp=(B,-A)\tpose$.
+
+\begin{construction}\label{con:residues}
+For small real $s$ define the two-row operator $\mathcal R$
+on $P_d\oplus P_d$ by the equations
+\begin{equation}\label{eq:resdef}
+ \mathcal R(t)=\binom{F(t)}{G(t)}
+     -s\sum_i\frac{\xi_i}{t-z_i}
+        \omega^\perp(z_i/\lambda)\,\omega(z_i)\mathcal R(\lambda z_i).
+\end{equation}
+Here and below, formulas on $F,G$ give the action column by column.
+Take for $R(t)$ the three rows of the stack
+\[
+       \begin{pmatrix}\mathcal R(t)\\ \omega(t)\mathcal R(\lambda t)/t\end{pmatrix}.
+\]
+\end{construction}
+
+The equations obtained by evaluating at all $\lambda z_i$ form a real
+linear system with identity matrix at $s=0$, since the evaluation
+points avoid the poles. Hence the operators in \eqref{eq:resdef}
+exist uniquely and are analytic in $s$ near zero. Denote the two
+rows of $\mathcal R$ on a frame by $R_1,R_2$ and put
+\begin{equation}\label{eq:response}
+   H=R_1\times R_2,\qquad
+   \mathbf Y=\mathcal R_\lambda H\tpose/t,\qquad
+   \det(R(t)X)=\omega\mathbf Y .
+\end{equation}
+At $t=0$ the numerator of $\mathbf Y$ vanishes, and at infinity
+$\mathbf Y=O(t^r)$ by the leading row cancellation used before
+Lemma~\ref{lem:normal}. At $z_i$ both residue rows of $\mathcal R$
+are proportional to $\ell_i=\omega(z_i)\mathcal R(\lambda z_i)$.
+Thus $H$ has at most a simple pole, with residue perpendicular to
+$\ell_i$. At $z_i/\lambda$ the residue of $\mathcal R_\lambda$
+is the product of $\omega^\perp(z_i/\lambda)$ and a row,
+and left multiplication by $\omega$ cancels the pole. Consequently
+$\omega\mathbf Y$ is a polynomial of degree at most $2r+1=n$.
+This applies in particular to all maximal minors.
+
+\subsection{The scale of a possible solution}
+
+Suppose there are orthonormal frames with $\omega\mathbf Y=c$ constant
+along a sequence $s\downarrow0$. The scalar $c$ may vary and may be
+zero. Pass to a limiting frame. By Lemma~\ref{lem:normal} and the
+bijection after \eqref{eq:bezout} the limit satisfies $F\times G=0$.
+By cancelling common factors we can write it as
+\begin{equation}\label{eq:hkp}
+ (F,G)=(hP,kP),\qquad b=\deg P\ge2,\quad \ell=d-b,\quad
+ h,k\in P_\ell .
+\end{equation}
+Here $P$ is a primitive polynomial row with three independent
+entries, and $h,k$ are not both zero. Define
+\begin{equation}\label{eq:pairlim}
+ \begin{aligned}
+ V&=P\times P_\lambda/t,&
+ W&=\det(P,P_\lambda,P_{\lambda^2})/t^3,\\
+ D&=A h_\lambda+B k_\lambda,& Y&=Q h_\lambda-E k_\lambda .
+ \end{aligned}
+\end{equation}
+In particular $D,Y$ are nonzero by coprimeness and the degree bounds.
+The three independent entries of $P$ have a basis with distinct
+lowest degrees. The leading determinant at zero in this basis contains
+the Vandermonde of the corresponding powers of $\lambda$. These
+powers are distinct since $\lambda<0$ and $\lambda\ne-1$. Thus $W$
+and $V$ are nonzero. The sum of three distinct lowest degrees is at
+least three, and using a basis of distinct highest degrees gives
+$\deg W\le3b-6$. Similarly $\deg V\le2b-2$.
+
+The following identities retain the first nonzero terms of the normal
+and the next order of the scalar determinant.
+
+\begin{lemma}\label{lem:scalar}
+There exist real rational functions $w,Z$ and a real scalar $\beta$
+such that
+\begin{equation}\label{eq:scalar}
+   U=wV\ne0,\qquad ww_\lambda W/\lambda=\beta Y-ZD .
+\end{equation}
+The only possible finite poles of $U$ are simple poles at the $z_i$,
+and $U=O(t^{2d})$ at infinity. The function $Z$ tends to zero at
+infinity and has at most simple poles at $z_i,z_i/\lambda$.
+The residues are
+\begin{equation}\label{eq:residues}
+\begin{aligned}
+ \res_{z_i}U&=\xi_i z_i D(z_i)D(z_i/\lambda)V(z_i),\\
+ \res_{z_i}Z&=-\xi_i D(z_i/\lambda)\,U(\lambda z_i)\cdot P(z_i)/z_i,\\
+ \res_{z_i/\lambda}Z&=-\xi_i D(z_i)\,U(z_i/\lambda)\cdot P(\lambda z_i)/z_i .
+\end{aligned}
+\end{equation}
+\end{lemma}
+
+\begin{proof}
+All coefficient estimates for rational functions use fixed common
+denominators and bounded numerator degrees. Let $\tau$ be the
+coefficient norm of $H$ after multiplication by $\prod_i(t-z_i)$.
+It tends to zero. Denoting by $\mathcal R_i^*$ the regular part at
+$z_i$, we obtain
+\[
+ \res_{z_i}H=-s\xi_i\ell_i\times[\omega(z_i/\lambda)\mathcal R_i^*].
+\]
+After division by $s$ the limit is the first right side of
+\eqref{eq:residues}. At least one of these vectors is nonzero,
+since the nonzero triple $tD(t)D(t/\lambda)V(t)$ has degree at most
+$1+2(r+1+\ell)+2b-2=8d-3$. Hence $\tau\ge c_0s$ for some $c_0>0$.
+
+By \eqref{eq:bezout} and $\omega\mathbf Y=c$ write
+\[
+        \mathbf Y=c(E,Q)\tpose+\omega^\perp Z_s .
+\]
+Coprimeness of $A,B$ excludes poles of $Z_s$ outside the two lists,
+and $\deg B=r+1$ gives $Z_s=O(1/t)$ at infinity. Direct substitution
+in \eqref{eq:response} gives
+\begin{equation}\label{eq:Zs}
+\begin{aligned}
+ \res_{z_i}Z_s&=-s\xi_i H(\lambda z_i)\cdot
+                 [\omega(z_i/\lambda)\mathcal R_i^*]/z_i,\\
+ \res_{z_i/\lambda}Z_s&=-s\xi_i H(z_i/\lambda)\cdot\ell_i/z_i .
+\end{aligned}
+\end{equation}
+Indeed for any row $T$ we have
+$\mathcal R(\lambda z_i)(\ell_i\times T)\tpose
+ =\omega^\perp(z_i)(H(\lambda z_i)\cdot T)$.
+At the other pole the residue factor $1/\lambda$ from changing the
+argument combines with $1/t$ to give $1/z_i$. Thus $Z_s=O(s\tau)$.
+
+The vector triple product now gives
+\begin{equation}\label{eq:rationalcross}
+ H\times H_\lambda/t
+   =c[Q(R_1)_\lambda-E(R_2)_\lambda]-Z_s\,\omega\mathcal R_\lambda .
+\end{equation}
+The coefficient of $c$ tends to $YP_\lambda\ne0$. Consequently
+$c=O(\tau^2)$, since $s=O(\tau)$. If $\tau/s$ tends to infinity
+along a subsequence, the residues of $H/\tau$ tend to zero. Its
+nonzero limit along a further subsequence is then polynomial of
+degree at most $2d$. This limit is perpendicular to $F,G$ in
+\eqref{eq:hkp}. Dividing \eqref{eq:rationalcross} by $\tau^2$ gives
+\eqref{eq:normal} in the limit, contradicting Lemma~\ref{lem:normal}.
+
+Hence $\tau$ is bounded above and below by positive multiples of $s$.
+Pass to limits $H/s\to U\ne0$, $c/s^2\to\beta$, $Z_s/s^2\to Z$.
+The residue calculations give \eqref{eq:residues}. We have
+$\mathcal R H\tpose=0$ and $\mathbf Y=O(s^2)$, so $U$ is perpendicular
+to $P$ and $P_\lambda$. It follows that $U=wV$ over $\R(t)$.
+Since $V\times V_\lambda/t=W P_\lambda/\lambda$, division of
+\eqref{eq:rationalcross} by $s^2$ and cancellation of $P_\lambda$
+give \eqref{eq:scalar}.
+\end{proof}

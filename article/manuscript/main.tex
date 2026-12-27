@@ -1,0 +1,89 @@
+\newcommand{\DoNotLoadEpstopdf}{}
+\documentclass[11pt,a4paper]{article}
+\ifdefined\pdftrailerid\pdftrailerid{}\fi
+\usepackage[a4paper,hmargin=28mm,vmargin=25mm,ignoreheadfoot,verbose]{geometry}
+\usepackage[T1]{fontenc}
+\usepackage{lmodern}
+\usepackage{amsmath,amssymb,amsthm,mathtools,booktabs}
+\usepackage{microtype}
+\usepackage{xcolor}
+\usepackage{tikz}
+\usetikzlibrary{arrows.meta}
+\definecolor{navy}{RGB}{19,65,107}
+\usepackage[colorlinks=true,linkcolor=navy,citecolor=navy,urlcolor=navy]{hyperref}
+\hypersetup{pdfauthor={Haibo Lu},
+  pdftitle={Real static output feedback at the critical dimension. Two and three channels and pairs of even channel counts}}
+\newtheorem{theorem}{Theorem}[section]
+\newtheorem{proposition}[theorem]{Proposition}
+\newtheorem{lemma}[theorem]{Lemma}
+\newtheorem{corollary}[theorem]{Corollary}
+\theoremstyle{definition}
+\newtheorem{definition}[theorem]{Definition}
+\newtheorem{construction}[theorem]{Construction}
+\newcommand{\R}{\mathbb R}
+\newcommand{\C}{\mathbb C}
+\newcommand{\PP}{\mathbb P}
+\newcommand{\OO}{\mathcal O}
+\newcommand{\calS}{\mathcal S}
+\newcommand{\calP}{\mathcal P}
+\newcommand{\Gr}{\operatorname{Gr}}
+\newcommand{\rank}{\operatorname{rank}}
+\newcommand{\im}{\operatorname{im}}
+\newcommand{\Aut}{\operatorname{Aut}}
+\newcommand{\ord}{\operatorname{ord}}
+\newcommand{\Span}{\operatorname{span}}
+\newcommand{\coeff}[2]{[#1^{#2}]}
+\newcommand{\tpose}{^{\mathsf T}}
+\newcommand{\diag}{\operatorname{diag}}
+\newcommand{\srm}{\operatorname{sgn}}
+\numberwithin{equation}{section}
+\newcommand{\res}{\operatorname{res}}
+\newcommand{\ud}{\,\mathrm{d}}
+\newcommand{\Dcal}{\mathcal D}
+\newcommand{\Mcal}{\mathcal M}
+\newcommand{\Wcal}{\mathcal W}
+\newcommand{\Lcal}{\mathcal L}
+\newcommand{\eps}{\varepsilon}
+\newcommand{\ii}{\mathrm i}
+\newcommand{\scm}{\nu}
+\newcommand{\meet}[1]{\langle #1\rangle}
+\newcommand{\norm}[1]{\lVert #1\rVert}
+\newcommand{\cl}{\operatorname{cl}}
+\title{Real static output feedback at the critical dimension\\
+\large Two and three channels and pairs of even channel counts}
+\author{Haibo Lu\\ \normalsize Shanghai Institute of Technology}
+\date{27 December 2026}
+\begin{document}
+\maketitle
+\begin{abstract}
+For real continuous-time linear systems with $m$ outputs, $p$ inputs and
+$mp$ states, we study density of the plants stabilizable by real static
+output feedback. We prove that for two outputs density holds exactly
+when $p+1$ is a power of two. For three outputs density fails for every
+$p\ge3$. We also prove failure of density whenever both counts are even.
+All conclusions hold with inputs and outputs exchanged. In each negative
+case, given any positive margin, there is a nonempty open set of plants
+for which every real gain leaves an eigenvalue to the right of that
+margin. For three outputs we construct polynomial determinants using
+four points on a rational curve or a perturbation of two polynomial rows
+evaluated near a reflection. Both constructions exclude identically
+vanishing determinants on the entire real Grassmannian.
+\end{abstract}
+\input{introduction}
+\input{transfer}
+\input{two}
+\input{incidence}
+\input{four}
+\input{four-limits}
+\input{reflection}
+\input{reciprocal}
+\input{finite}
+\input{roots}
+\input{conclusion}
+\appendix
+\input{degree}
+\input{effective}
+\section*{Use of artificial intelligence}
+OpenAI Codex (GPT-6.3 Astra) was used extensively to assist in developing and checking mathematical arguments, searching the literature, preparing and revising the manuscript, and preparing and running reproducible computational materials. The mathematical conclusions are based on the arguments presented in the paper. The author takes responsibility for the manuscript.
+\input{references}
+\end{document}

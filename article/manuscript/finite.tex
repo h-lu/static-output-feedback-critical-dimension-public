@@ -1,0 +1,244 @@
+\section{Degrees in the finite limit}\label{sec:finite}
+
+Equation~\eqref{eq:limitfinite} contains an even factor $u_\infty(t)u_\infty(-t)$.
+We use its nonnegativity on the imaginary axis and its divisibility
+properties under reflection. Together these restrict both the
+degree of $u_\infty$ and the possible lowest indices in $Y$.
+
+\begin{proposition}\label{prop:rigidity}
+For $d=2a$ and $\mu=S_L(3)$, the data in
+\eqref{eq:limitfinite} necessarily satisfy
+\begin{equation}\label{eq:rigidity}
+  \ell\ \text{even},\qquad \delta=0,\qquad
+  \deg u_\infty=R_*,\qquad \deg W_0=j .
+\end{equation}
+In particular $Y$ is a nonzero constant multiple of
+$\widehat S_{p_0/2}$.
+\end{proposition}
+
+\subsection{Moment and divisibility bounds}
+
+For the proof write $c_*=3$. Integrate in $v$ against
+$\sqrt{4-(v+c_*)^2}\ud v/(2\pi)$ on $(-5,-1)$, averaging equally
+over $t=\pm\ii\sqrt{-v}$. Denote this integral by $\meet{\cdot}$.
+By \eqref{eq:Chebyshev}, $\meet{t^k\widehat S_i}$ vanishes for
+$k<2i$ and equals one for $k=2i$. Thus for $t\widehat S_i$ with
+$i\ge1$ the corresponding first nonzero moment has index $2i-1$.
+By \eqref{eq:indicesY} the moments of $Y$ vanish below $p_0$,
+and by \eqref{eq:Dlower} those of $D$ vanish below $p_0-2$.
+
+Write $e=R_*-\deg u_\infty$, $e'=j-\deg W_0$ and $G=u_\infty(t)u_\infty(-t)$.
+Multiply \eqref{eq:limitfinite} by $W_0(-t)$ and integrate.
+Since $j=p_0+1-R_*\le p_0-2$,
+\begin{equation}\label{eq:scalarintegral}
+ 0<\meet{|u_\infty W_0|^2}=\meet{\eta(t)W_0(-t)D(t)} .
+\end{equation}
+In particular $\eta\ne0$. The term $\eta D$ has degree strictly
+larger than that of $\beta' Y$ by \eqref{eq:degD}. Comparing degrees
+and using $\deg(\eta W_0)\ge p_0-2$ gives
+\begin{equation}\label{eq:degreeerrors}
+ k:=\deg\eta=R_*-\delta-2e-e',\qquad
+                  \delta+2(e+e')\le3 .
+\end{equation}
+For either parity of $\ell$, write $u_*,W_*,\eta_*$ for the leading
+coefficients of $u_\infty,W_0,\eta$, respectively, in the current normalization.
+
+For a row $a(t)=(a_1(t),a_2(t))$ write
+$[a]=\det\binom{a(t)}{a(-t)}$, an odd polynomial. We will repeatedly
+use
+\begin{equation}\label{eq:reflectiondiv}
+ GW_0=a_1(t)\widehat S_J+a_2(t)\widehat S_{J-1}
+       \quad\Longrightarrow\quad G\mid [a] .
+\end{equation}
+Indeed by reflecting and eliminating one of the two even polynomials
+we find that $G$ divides each of them times $[a]$. They are coprime
+by the recurrence.
+
+If $Y=f(t)\widehat S_J$ with $\deg f\le1$, use
+$a=f(\beta'+\mu t\eta,-\eta)$. Then $[a]$ is nonzero of degree
+$2\deg f+2k+1$ by the term $-2\mu t\eta(t)\eta(-t)$ before
+multiplication by $f(t)f(-t)$. For odd $\ell$ and $\delta\le2$,
+\eqref{eq:indicesY} gives this form with $2J=p_0+1$ and
+$\deg f=\delta-1$. By \eqref{eq:degreeerrors} the determinant degree
+is strictly less than $\deg G=2(R_*-e)$, contradicting
+\eqref{eq:reflectiondiv}. For even $\ell$ and $\delta=0$ the same
+argument with $2J=p_0$ and $f$ constant excludes $e+e'\ge1$.
+When $\ell$ is even the value $\delta=1$ is excluded already by
+\eqref{eq:indicesY}. Thus we need only treat $\delta=2,3$ for even
+$\ell$ and $\delta=3$ for odd $\ell$. In all these cases $e=e'=0$.
+
+For a real monic polynomial $T$ of degree $2J+1$ we will use the bound
+\begin{equation}\label{eq:normminimum}
+ \meet{|T|^2}\ge A_J=\frac{S_{J+1}(c_*)}{S_J(c_*)}
+             >\alpha_*=\frac{c_*+\sqrt{c_*^2-4}}2 .
+\end{equation}
+The squared norm of its odd part is the squared norm of a monic
+polynomial of degree $J$ in $v$ for the weight multiplied by $-v$.
+The minimizer is $(\widehat S_{J+1}-A_J\widehat S_J)/v$. It is
+polynomial because the numerator vanishes at $v=0$, and it is
+orthogonal in the new weight to all lower degrees. Its squared
+norm is $A_J$, by taking its inner product with itself and cancelling
+$v$ in one factor. The strict inequality follows by induction from
+$A_0=c_*$ and $A_i=c_*-1/A_{i-1}$.
+
+\subsection{Even \texorpdfstring{$\ell$}{ell} and a higher term in \texorpdfstring{$Y$}{Y}}
+
+Suppose $\ell$ is even and $\delta=2$ or $3$. With $2J=p_0$ write
+\[
+ Y=f\widehat S_J+q(t)\widehat S_{J+1},\qquad f\in\R,\qquad
+ \deg q=\delta-2 .
+\]
+Here $f\ne0$. Otherwise the moments of $D$ vanish through
+$\deg(\eta W_0)=p_0+1-\delta$, contradicting \eqref{eq:scalarintegral}.
+By the recurrence the rows representing $Y,\Dcal Y$ on
+$(\widehat S_J,\widehat S_{J-1})$ are
+\[
+ y=(f+(v+c_*)q,-q),\qquad z=(q,f).
+\]
+Thus in \eqref{eq:reflectiondiv} we may take
+$a=\beta'y+\eta L_1$ with $L_1=\mu t y-z$.
+The two degrees of $a$ are at most $R_*+1,R_*-1$.
+As $[a]$ is odd and divisible by $G$ of degree $2R_*$, it vanishes
+identically. For constant $q$ we have
+\[
+ [a]=\big(f^2+(v+c_*)fq+q^2\big)[(\beta'+\mu t\eta,-\eta)]\ne0 ,
+\]
+a contradiction.
+
+Let $q=q_0+q_1t$ with $q_1\ne0$. For the determinant add $v+c_*$
+times the second column to the first, an operation unchanged by
+reflection. The transformed rows are
+\[
+          y=(f,-q),\qquad L_1=(\mu tf-q-(v+c_*)f,-\mu tq-f).
+\]
+Now $\ell\ge2$ by $\delta=3\le2\ell+2$, so $k=R_*-3\ge4$.
+The mixed determinants of $y$ with the reflection of $L_1$ have
+degree at most three. If $[L_1]\ne0$, then
+$\eta(t)\eta(-t)[L_1]$ has degree at least $2k+1>k+3$.
+This is incompatible with $[a]=0$.
+
+For a row $L_1=L_e(v)+tL_o(v)$ the identity $[L_1]=0$ is equivalent
+to $\det\binom{L_e}{L_o}=0$. It gives
+\[
+   \mu q_0\big(q_0+(v+c_*)f\big)
+         +(\mu f-q_1)(\mu q_1 v+f)=0 .
+\]
+Comparing the two coefficients, with $\sigma=q_0/q_1$ and
+$z_0=q_1/f$, yields
+\begin{equation}\label{eq:zeven}
+ z_0=\mu+\sigma,\qquad
+ \sigma=0\quad\text{or}\quad 1=\mu z_0(c_*+\sigma z_0).
+\end{equation}
+
+Since $R_*$ is odd and $j$ even, comparison of leading terms in
+\eqref{eq:limitfinite} and integration in \eqref{eq:scalarintegral}
+give
+\[
+       -u_*^2 W_*=\mu q_1\eta_*,\qquad
+       \meet{|u_\infty W_0|^2}=-f\eta_* W_* .
+\]
+Indeed only $-f\widehat S_{J-1}$ in $D$ contributes to the moment
+of index $p_0-2$. Since $\deg(u_\infty W_0)=2J+1$, \eqref{eq:normminimum}
+gives
+\[
+              1/(\mu z_0)=\meet{|u_\infty W_0|^2}/(u_*W_*)^2
+                    \ge A_J>\alpha_*.
+\]
+Put $X=\mu z_0$. We have $0<X\le1/A_J<1$, so $\sigma=0$
+is impossible since it would give $X=\mu^2$. Otherwise
+$1=X(c_*-X)+X^3/\mu^2$ by \eqref{eq:zeven}. The function
+$x(c_*-x)$ is increasing on $[0,1]$ and the recurrence gives
+\[
+ X(c_*-X)\le A_J^{-1}(c_*-A_J^{-1})
+        =1-1/S_{J+1}(c_*)^2 .
+\]
+Here $S_{J+1}(c_*)^2-c_* S_J(c_*)S_{J+1}(c_*)+S_J(c_*)^2=1$
+by induction. Since $J+1\le L$ and $\mu=S_L(c_*)\ge S_{J+1}(c_*)$,
+the term $X^3/\mu^2$ is strictly smaller than $1/S_{J+1}(c_*)^2$,
+a contradiction.
+
+\subsection{The last possibility for odd \texorpdfstring{$\ell$}{ell}}
+
+Suppose $\ell$ is odd and $\delta=3$. Then $2J=p_0+1$ and $j$
+is odd. Rescale $Y,D$ by a common nonzero constant and adjust
+$\beta',\eta$ so that
+\[
+              Y=(F_0-\mu Z_0t)\widehat S_J+\widehat S_{J+1}
+\]
+for real $F_0,Z_0$. Now only the term $\mu Z_0 t\widehat S_{J-1}$
+in $D$ contributes to the moment of index $p_0-2=2J-3$. Hence
+\[
+     \meet{|u_\infty W_0|^2}=-\mu Z_0\eta_* W_*,\qquad
+     -u_*^2 W_*=\mu\eta_* .
+\]
+Thus $Z_0$ is the squared norm of the monic normalization of $u_\infty W_0$,
+of degree $2J$. The polynomial $u_\infty$ has odd degree, so there is a
+real factor $t-t_0$. On the support of the measure,
+$|t-t_0|^2\ge c_*-2=1$. Removing this factor and applying
+\eqref{eq:normminimum} gives
+\begin{equation}\label{eq:Zodd}
+                         Z_0\ge A_{J-1}>\alpha_*>5/2.
+\end{equation}
+
+Write $f=F_0-\mu Z_0t$, $y=(f+v+c_*,-1)$, $z=(1,f)$,
+$L_1=\mu t y-z$. Here $a=\beta'y+\eta L_1$ in
+\eqref{eq:reflectiondiv} has degrees at most $R_*,R_*-2$, and
+again $[a]=0$. For $k=R_*-3=2\ell+2g\ge2$ we have
+\[
+ \frac{[L_1]}{-2t}
+  =\mu\big[(F_0-\mu^2 Z_0(Z_0-1))v+1-Z_0+F_0(F_0+c_*)\big].
+\]
+Since mixed determinants have degree at most three, comparison
+of degree $2k+3$ in $[a]$ gives
+\begin{equation}\label{eq:Fodd}
+ F_0=\mu^2 Z_0(Z_0-1),\qquad
+ K_1:=1-Z_0+F_0(F_0+c_*)>0
+\end{equation}
+for $\mu\ge3$. The term of degree $2k+1$ from
+$\eta(t)\eta(-t)[L_1]$ cannot cancel for $k>2$.
+
+It remains to consider $k=2$. Divide $a$ and both sides of
+\eqref{eq:limitfinite} by $\eta_*$. Write the new row as
+$b_1 y+(t^2+B_1t+C_1)L_1$. In its determinant divided by $-2t$
+the coefficient of $t^4$ is $\mu(K_1+b_1 Z_0)$. After setting this
+to zero the coefficient of $t^2$ is
+$-\mu K_1(B_1^2-\mu B_1-C_1+c_*)$. We get
+\begin{equation}\label{eq:oddsmall}
+       b_1=-K_1/Z_0,\qquad C_1=B_1^2-\mu B_1+c_* .
+\end{equation}
+
+For $v\ge0$, let $\theta=\widehat S_{J-1}/\widehat S_J$.
+By the recurrence $0<\theta<1$. Put $w=Z_0-1$ and
+$T=v+c_*+F_0+w\theta$. The odd part of the rescaled right side
+of \eqref{eq:limitfinite}, divided by $t\widehat S_J$, is
+\begin{equation}\label{eq:strictodd}
+ \mu T(v+N_1)+K_1(B_1+\mu w)/w,\qquad
+                 N_1=B_1^2-\mu(Z_0+1)B_1+c_* .
+\end{equation}
+Indeed $L_{1,2}=\mu w(t-\mu Z_0)$ and
+$L_{1,1}=(v+c_*+F_0)L_{1,2}/w+K_1/w$, giving
+\eqref{eq:strictodd} by \eqref{eq:oddsmall}.
+
+To verify strict positivity, divide by $\mu$ and replace $\theta$
+by either endpoint $h=0,1$. In both cases we obtain a monic quadratic
+in $v$ with linear coefficient at least
+$2c_*+F_0-\mu^2(Z_0+1)^2/4>0$ by \eqref{eq:Zodd} and
+\eqref{eq:Fodd}. Its constant coefficient is
+\[
+\begin{aligned}
+ &(F_0+c_*+hw)B_1^2
+ -\big[\mu(F_0+c_*+h(Z_0+1)w)+1/\mu\big]B_1\\
+ &\hspace{3em} +(F_0+c_*)^2+(hc_*-1)w .
+\end{aligned}
+\]
+The bracket is positive and at most $2\mu(F_0+c_*)$, since
+$(Z_0+1)w\le 7F_0/(5\mu^2)$ and $\mu\ge3$. Minimizing in $B_1$
+therefore gives a lower bound
+$(F_0+c_*)^2-w-\mu^2(F_0+c_*)>0$ by \eqref{eq:Fodd}.
+By linearity in $\theta$, \eqref{eq:strictodd} is positive for
+every $v\ge0$. But the odd part of the rescaled left side, divided
+by $t$, is divisible by the even polynomial $G$, which vanishes
+at $t_0$. This includes $t_0=0$, since the division by $t$ is
+performed on the odd part of $W_0$. We have contradicted
+\eqref{eq:strictodd}, completing the proof of
+Proposition~\ref{prop:rigidity}.

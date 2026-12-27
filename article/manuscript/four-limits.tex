@@ -1,0 +1,433 @@
+\section{Limits of the four evaluation rows}\label{sec:four-limits}
+
+We continue the proof of Theorem~\ref{thm:four}. Let $s=\sqrt\eps$
+in both cases, keeping $\sigma=0$ or $\sigma=s$ as specified.
+We will compare $\eps$ with the size of the two-row minors. The
+trace in \eqref{eq:four-contraction} will be orthogonal to a space
+of low-degree polynomials. We first compute that space and obtain
+bounds which remain valid when all the minors tend to zero.
+
+\subsection{The moments and the sizes of the minors}
+
+We use real polynomial rows in $u=z^2+z^{-2}$ to represent the input
+$f$ in the degree-four extension $\R(z)$ of $\R(u)$. The degree is
+four because $z^2+z^{-2}$ has four distinct generic preimages.
+Equivalently the four substitutions $z,1/z,-z,-1/z$ are distinct
+automorphisms over $\R(u)$ and $D_u$ has degree four.
+
+\paragraph{Case 1. $p=4a$ or $4a+1$.}
+We use the two presentations
+\begin{equation}\label{eq:basis1}
+ f(z)=z^{2a}\sum_{i=0}^3 z^i R_i(u)
+     = z^\eta P(z^2)+z^{1-\eta}Q(z^2),\qquad \eta=p\bmod2 .
+\end{equation}
+The rows $R_i$ have degree at most $a$ except that
+$\deg R_3\le a-1$ when $p=4a$. These bounds give polynomials
+of degree at most $p+2$ in $z$, with the required number of coefficients.
+Independence over $\R(u)$ of $1,z,z^2,z^3$ proves uniqueness.
+Writing $D=2a$, we have $\deg P\le D+1$ and $\deg Q\le D+\eta$.
+By \eqref{eq:L-powers},
+\begin{equation}\label{eq:tr0}
+       L_0=\sum_{i=0}^{D+\eta} ([y^i]Q(y))S_{D-1+i}(u).
+\end{equation}
+Thus $Q\mapsto L_0$ is injective and each component of $L_0$
+is orthogonal to $P_{2a-2}$ for $\scm$ of \eqref{eq:Chebyshev}.
+Put $q=\widetilde q=\norm Q$.
+
+\paragraph{Case 2. $p=4a-2$.}
+Here we take the four rows $P,J,B,C$ given by
+\begin{equation}\label{eq:basis2}
+ f(z)=z^{2a}\big(P(u)+(z^2-z^{-2})J(u)+zB(u)+z^{-1}C(u)\big)
+\end{equation}
+of degrees at most $a,a-1,a-1,a-1$, respectively. The four
+multipliers are independent over $\R(u)$ since
+$z^2-z^{-2}=2z^2-u$ and $z^{-1}=uz-z^3$. The degree and dimension
+check gives a basis as in Case~1.
+Put $q=\norm{(B,C)}$ and $k=3a-2$ in this case. By expanding the
+power in \eqref{eq:four-contraction} and applying \eqref{eq:L-powers}
+we find
+\begin{align}
+ L_s &= L_0+s L^{[1]}+O(s^2 q+s^3),\notag\\
+ L_0 &= S_k B+S_{k-1}C,\qquad
+ L^{[1]}=-3p\big(S_{k-1}P+(S_k-S_{k-2})J\big), \label{eq:trace2}\\
+ L_0+s L^{[1]}&= S_k\widetilde B+S_{k-1}\widetilde C,\qquad
+ \widetilde B=B-6ps J,\quad \widetilde C=C-3ps(P-uJ).    \notag
+\end{align}
+Indeed the linear term uses $-3p z^{p-1}$, and the terms of
+even order involve only $B,C$. The last equality uses the recurrence
+for $S_k$. The map from $(\widetilde B,\widetilde C)$ to this last
+trace is injective on triples of degrees at most $a-1,a$. This follows
+from coprimeness of consecutive $S_i$ and $k>a$. Write
+$\widetilde q=\norm{(\widetilde B,\widetilde C)}$. Each component
+of $L_0+s L^{[1]}$ is orthogonal to $P_{2a-4}$, since $k-1-a=2a-3$.
+
+In both cases let $R$ denote the stack of the four polynomial rows in
+the first presentation, so $R$ in Case~2 has rows $P,J,B,C$.
+The change from $R$ to $F$ is invertible at generic $u$, by the
+Vandermonde and the displayed bases. Let $\delta$ and $\gamma$ be
+the coefficient norms of all the two-row and three-row minors of $R$,
+respectively, and put $d=\max(\delta,\eps)$. All estimates below
+are along subsequences with convergent normalized minors whenever
+the norms are nonzero.
+
+\begin{lemma}\label{lem:size4}
+For a sequence as in \eqref{eq:bad4}, the following estimates hold.
+\begin{align}
+ r^{(0)}&=O(\delta^2),\quad r^{(1)},r^{(2)}=O(\delta),
+       \quad T_1=O(\delta^2),\quad T_2=O(\delta), \label{eq:sizes4}\\
+ \gamma&=O(|c|+\eps d),\qquad
+ |c|=O(s d^{3/2}),\qquad |c|\widetilde q=O(\eps d^2), \label{eq:bound4}\\
+ |c|(s^2q+s^3)&=o(\eps d^2).                                  \label{eq:error4}
+\end{align}
+The bounds on $r^{(i)}$ are at generic fixed $u$. The triple
+$c L_\sigma/(\eps d^2)$ stays bounded in coefficient norm. Its
+limits are orthogonal componentwise to $P_{2a-2}$ in Case~1
+and to $P_{2a-4}$ in Case~2.
+\end{lemma}
+
+\begin{proof}
+The only issue in \eqref{eq:sizes4} is when $\delta\to0$.
+Choose a row $P_*$ of $R$ with nonzero limit and an entry
+nonzero in the limiting row as a function of $u$. At generic $u$
+match this entry to write
+\begin{equation}\label{eq:pivot4}
+                   F_i=h_i P_*+\delta Y_i .
+\end{equation}
+Here the scalar functions $h_i$ and the rows $Y_i$ are bounded
+with all the derivatives used in \eqref{eq:rows4}. Indeed the
+unscaled remainders are two-minors divided by the pivot entry,
+first on $R$ and then after the change of basis. They vanish
+if $\delta=0$, when we take $Y_i=0$.
+
+At least two remainders occur in each three-minor. On the rank-one
+part $h_i P_*$, the first and second variations of the determinant
+in \eqref{eq:quot4} vanish. A change in a single row leaves
+two proportional rows. Two first derivatives and the unchanged
+row span at most $\Span(P_*,P_*')$. This proves the assertions
+about $r^{(i)}$ and $T_2$. For $T_1$, even the linear term
+in the remainder vanishes. Indeed for a variation of the form
+$Y_i=m_i B_0$ the right side of \eqref{eq:theta} has a factor
+$\delta^2$. This identity is algebraic in the values and first
+derivatives and remains valid for dependent rows. We can sum the
+linear terms over three such variations using the coordinate vectors
+as $B_0$. Thus $T_1=O(\delta^2)$.
+
+By \eqref{eq:r}, \eqref{eq:bad4} and \eqref{eq:sizes4} we have
+$\gamma=O(|c|+\eps d)$, using the invertible change of basis
+on the four sheets and interpolation. Also
+\begin{equation}\label{eq:3min}
+                          \gamma=O(\delta\widetilde q).
+\end{equation}
+In Case~1 the part of $R$ of the parity opposite to $p$ consists
+of two rows controlled by $Q$ in \eqref{eq:basis1}, so each
+three-minor uses such a row. In Case~2 replacing $B,C$ by
+$\widetilde B,\widetilde C$ is a triangular operation with determinant
+one and bounded polynomial entries in both directions. The new
+two-minors have norm $O(\delta)$ and each new three-minor contains a
+tilded row. Expansion in that row proves \eqref{eq:3min}.
+
+Conversely, at a fixed interior $u$ the factor of $c$ in each
+$r_j$ from \eqref{eq:bad4} has a nonzero limit. Using
+\eqref{eq:3min} and then \eqref{eq:four-contraction} gives
+\begin{equation}\label{eq:sqest}
+ |c|\le C_1 d(\widetilde q+\eps),\qquad
+ |c|\widetilde q\le C_2(\eps d^2+|c|s^3)
+\end{equation}
+for fixed positive constants $C_1,C_2$. In the second bound we used
+the injective maps in \eqref{eq:tr0} and \eqref{eq:trace2},
+$q\le\widetilde q+O(s)$, and absorbed a term $O(s^2|c|\widetilde q)$.
+Multiplying the first bound by $|c|$ and using the second gives
+$|c|^2=O(s^2d^3+s^2d|c|)$. Since $s^2\le d$, we obtain
+$|c|=O(sd^{3/2})$. Now $|c|s^3/(\eps d^2)=O(s^2/\sqrt d)=O(s)$.
+Equations \eqref{eq:bound4} and \eqref{eq:error4} follow.
+The assertion on the limits follows from the two trace formulas
+and \eqref{eq:four-contraction}.
+\end{proof}
+
+\subsection{When the two-row minors dominate the perturbation}
+
+After taking a subsequence we first consider $\delta/\eps\to\infty$.
+Lemma~\ref{lem:size4} gives $c=o(\delta^2)$ and $\gamma=o(\delta^2)$.
+By \eqref{eq:four-contraction} and \eqref{eq:sizes4} the limit of
+$c L_\sigma/(\eps\delta^2)$ equals that of $T_1/\delta^2$. We will
+show that the latter limit has the form
+\begin{equation}\label{eq:Lnormal}
+                 L=\theta\,v\times v'
+\end{equation}
+where $v$ is a real polynomial triple and $\theta$ has a fixed
+strict sign except at finitely many points of $(-2,2)$.
+Here $v$ annihilates all four limiting rows of $R$, and is
+projectively nonconstant, meaning it is not a function times a
+constant vector.
+
+If $\delta$ has a positive limit, $R$ tends to a matrix of rank
+two over $\R(u)$. We use \eqref{eq:theta} in a rational row
+basis, taking $v$ to be the cross product of two independent rows.
+A change of basis multiplies $v\times v'$ by a square, and
+$\Delta$ has constant sign. This gives \eqref{eq:Lnormal}.
+
+If $\delta\to0$, take limits in \eqref{eq:pivot4}, using the
+corresponding decomposition of $R$. The normalized two-minors
+have a nonzero limit. Hence at least one remainder row in the
+decomposition of $R$ has a nonzero limit independent of $P_*$.
+All such limit remainders have zero pivot entry and are proportional.
+Indeed a determinant on $P_*$ and two remainder rows is a three-minor
+divided by $\delta^2$, hence tends to zero. Thus, in the sheet
+coordinates, the limiting remainder has the form $Y_i=m_i B_0$
+with $h,m$ independent. The constant and linear terms of $T_1$
+in the remainder vanish identically by the proof of
+Lemma~\ref{lem:size4}. The limit of the quadratic term after
+division by $\delta^2$ is obtained from \eqref{eq:theta} with
+$l=h$, $A_0=P_*$ and the limiting $m,B_0$. This gives
+\eqref{eq:Lnormal}, with the same sign conclusion. We may clear
+denominators of the normal and remove its common factors because
+they enter the cross product with its derivative as a square.
+
+In both cases the coefficient vectors of the four limiting rows
+span $\R^3$ by independence of the frame. Thus no nonzero constant
+vector annihilates them all. In particular $v$ is projectively
+nonconstant and $L\ne0$.
+
+The following use of the moments will recur. If $A_0$ is any
+polynomial row of degree at most $b$ with $A_0\cdot v=0$ and
+$L\perp P_{2b-2}$ componentwise, then
+\begin{equation}\label{eq:dertest}
+           L\cdot(A_0\times A_0')=\theta(v\cdot A_0')^2 .
+\end{equation}
+This follows by differentiating the perpendicularity.
+Since $\deg(A_0\times A_0')\le2b-2$ by cancellation of the top
+power, the integral of \eqref{eq:dertest} is zero. Its sign then
+gives $v\cdot A_0'=0$. Iteration shows that every coefficient
+of $A_0$ is perpendicular to $v$, starting with the highest
+derivative. This holds also for constant rows. In Case~1 we can
+take $b=a$ for all four rows. Their coefficients span $\R^3$,
+a contradiction.
+
+\paragraph{The remaining direction in Case 2.}
+We now use $b=a-1$ for the limiting rows $J,B,C$ in
+\eqref{eq:basis2}. Their combined coefficient span has dimension
+at most one since two independent constant vectors perpendicular
+to $v$ would make $v$ projectively constant. If this span is zero,
+the limiting $P$ has three independent entries. We treat this
+possibility and the one-dimensional span together by the following
+degree argument.
+
+A nonzero two-row cross product of $R$ divided by $\delta$ has,
+after a choice of the two rows and a subsequence, a nonzero
+limit in the direction of $v$. Its degree is at most $2a-1$.
+Take $v$ primitive, so its entries have no common nonconstant
+factor. There is a nonzero row $D$ of degree at most $a-1$
+annihilating $v$. Indeed the $3a$ coefficients of $D$ satisfy
+at most $3a-1$ linear equations in $D\cdot v=0$. Applying
+\eqref{eq:dertest} to $D$ gives a nonzero constant vector $E$
+perpendicular to $v$. The limiting $J,B,C$ are multiples of $E$,
+including the possibility that all three vanish.
+
+By an oriented orthonormal change of coordinates we may take
+$E=(0,0,1)$. Write $v=(-g,f_0,0)$ with $f_0,g$ coprime.
+Every row annihilating $v$ has its first two entries a polynomial
+multiple of $(f_0,g)$. In particular the limiting row $P_{\rm lim}$
+has such a nonzero multiple. Hence $\max(\deg f_0,\deg g)\le a$.
+If the maximum were smaller, \eqref{eq:dertest} applied to
+$(f_0,g,0)$ would contradict projective nonconstancy of $v$.
+Consequently the maximum is $a$, and we may normalize the pair
+to be the first two entries of $P_{\rm lim}$. In this normalization
+\begin{equation}\label{eq:EW}
+            L=\ell E,\qquad \ell=\theta W,\qquad
+                       W=f_0g'-gf_0'\ne0 .
+\end{equation}
+
+We return to the varying rows. By \eqref{eq:trace2},
+Lemma~\ref{lem:size4} and injectivity,
+$c(\widetilde B,\widetilde C)/(\eps\delta^2)$ tends to a pair of
+multiples of $E$. But the first two entries of $[u^a]\widetilde C$
+divided by $s$ have nonzero limit, since
+\[
+       [u^a]\widetilde C=-3ps\big([u^a]P-[u^{a-1}]J\big).
+\]
+It follows that
+\begin{equation}\label{eq:C0}
+       \frac{|c|s}{\eps\delta^2}\longrightarrow0,\qquad
+       \frac{c}{\eps\delta^2}(B,C)\longrightarrow(B_0 E,C_0 E)
+\end{equation}
+for scalar $B_0,C_0$ of degree at most $a-1$. Thus
+$\ell=S_k B_0+S_{k-1}C_0$. Since $\deg W\le2a-2$ and
+$\deg(B_0W)<k$, \eqref{eq:EW} implies
+\begin{equation}\label{eq:CW}
+      \int S_{k-1}C_0 W\ud\scm=\int\ell W\ud\scm\ne0 .
+\end{equation}
+
+\paragraph{An additional moment from the moving root.}
+We pair \eqref{eq:four-contraction} with the varying polynomial
+$Z=(P\times C)'$. Its degree is at most $2a-2$. We have
+\begin{equation}\label{eq:TZ}
+            \int L_0\cdot Z\ud\scm=0,\qquad T_1\cdot Z=O(\delta\gamma).
+\end{equation}
+For the first assertion only the term of degree $k-1$ in
+$C\cdot Z$ can contribute by \eqref{eq:trace2}. That coefficient
+is zero since it is proportional to
+$([u^{a-1}]C)\cdot(([u^a]P)\times([u^{a-1}]C))$.
+
+For the second assertion, choose a two-minor with a nonzero limit
+after division by $\delta$. On an interval where this normalized
+minor stays away from zero, keep its two rows and replace the other
+rows of $R$ by their combinations matching the two pivot entries.
+This gives a rank-two matrix $R^*$ differing from $R$ by
+$O(\gamma/\delta)$ with first derivatives, since each difference
+is a three-minor divided by the chosen two-minor. The rows of $R^*$
+are rational and need not satisfy the original degree bounds.
+At each $u$ we compute $T_1^*$ by evaluating the formula for
+$F\tpose r^{(1)}/\Delta$ from \eqref{eq:quot4}--\eqref{eq:rows4}
+on the sheet values for $R^*$ and their first derivatives in $u$.
+Put $Z^*=(P^*\times C^*)'$.
+We have $T_1^*\cdot Z^*=0$ by \eqref{eq:theta}, since
+$P^*\times C^*$ is a scalar multiple of the normal. Also
+$Z=O(\delta)$ and $Z-Z^*=O(\gamma/\delta)$.
+If $\delta$ stays away from zero, we have $T_1-T_1^*=O(\gamma)$
+by the polynomial formula for $T_1$. If $\delta\to0$, both matrices
+are within $O(\delta)$ of the same rank-one matrix, with derivatives,
+by \eqref{eq:pivot4} and $\gamma=o(\delta^2)$. The value and first
+variation of $T_1$ there vanish as proved in Lemma~\ref{lem:size4}.
+Taylor expansion therefore gives
+$T_1-T_1^*=O(\delta\cdot\gamma/\delta)=O(\gamma)$ and
+$T_1^*=O(\delta^2)$. These estimates give the second bound in
+\eqref{eq:TZ} on the interval. We interpolate the original polynomial
+$T_1\cdot Z$ there to obtain the coefficient bound.
+
+Integrate after dividing the scalar product by $\eps s\delta^2$.
+The first term on the right of \eqref{eq:four-contraction} has integral
+of order at most
+\[
+  \frac{\gamma}{s\delta}
+     =O\left(\frac{|c|}{s\delta}+\frac{\eps}{s}\right)=o(1)
+\]
+by \eqref{eq:bound4} and \eqref{eq:C0}. The next two terms have
+orders $O(\eps/s)$ and $O(\eps^2/(s\delta))$. On the left the
+$L_0$ integral vanishes and the remainder after $sL^{[1]}$ contributes
+$O(|c|(s q+s^2)/(\eps\delta))=o(1)$ by \eqref{eq:C0}.
+On the other hand, $cZ/(\eps\delta^2)$ tends to
+$(P_{\rm lim}\times C_0E)'$. This row is perpendicular to $E$
+and its dot product with $P_{\rm lim}$ is $C_0W$.
+Consequently the term $sL^{[1]}$ gives the nonzero limit
+$-3p\int S_{k-1}C_0 W\ud\scm$ by \eqref{eq:CW}.
+This contradiction completes the case $\delta/\eps\to\infty$.
+
+\subsection{When the two-row minors are of order at most \texorpdfstring{$\eps$}{epsilon}}
+
+It remains to consider $\delta=O(\eps)$, allowing $\delta=0$.
+The limiting stack has rank one over $\R(u)$. By
+Lemma~\ref{lem:size4} the triple $c L_\sigma/\eps^3$ has a
+subsequential limit with the stated orthogonality in the appropriate
+case. We compute this limit, or one of its scalar products, using
+\eqref{eq:rows4}.
+
+Choose a row of $R$ with nonzero limit and denote the varying row
+by $P_*$. In Case~2 choose one of $J,B,C$ if any has nonzero limit. The entries of its limit are independent over $\R$,
+since all the limiting rows are proportional over $\R(u)$ and
+the limiting frame has rank three over $\R$. Its Wronskian
+$W_*=\det(P_*,P_*',P_*'')$ thus has nonzero limit as a polynomial,
+by elimination to three distinct degrees. At generic $u$ use this
+basis to write
+\begin{equation}\label{eq:rankone4}
+       F_i=h_i\big(P_*+\eps a_i P_*'+\eps b_i P_*''\big).
+\end{equation}
+The coefficients $h_i$ have generically nonzero limits, since each
+sheet evaluates the same nonzero scalar function multiplying the
+limiting pivot. The coefficients $a_i,b_i$ are bounded on smaller
+intervals by \eqref{eq:pivot4} and $\delta=O(\eps)$. More explicitly
+the coefficients of $P_*',P_*''$ before division by $\eps h_i$
+are ratios with numerators linear in the two-row minors containing
+$P_*$ and denominator $W_*$. Thus we can take limits with derivatives.
+All three lists have the conjugation symmetry of the sheets.
+In the $R$-coordinates the row $P_*$ itself has coefficients
+$(1,0,0)$ in its derivative basis. Hence the limiting columns
+$h$ and $(h_i b_i)_i$ are independent if the second is nonzero.
+
+\paragraph{A nonzero limiting second-derivative component.}
+Suppose first that $(b_i)_i$ has a nonzero limit. In the following
+limit the symbols on the right denote limiting functions.
+We have
+\begin{equation}\label{eq:rank1test}
+ \lim\frac{c L_\sigma\cdot(P_*\times P_*')}{\eps^3}
+       =\frac{W_*^2}{\Delta}\,\Theta\big(h,(h_i b_i)_i\big).
+\end{equation}
+Indeed, $F_j\cdot(P_*\times P_*')=\eps h_j b_j W_*$.
+In \eqref{eq:quot4} the initial determinant after division by
+$\eps^2 W_*\prod_{i\ne j}h_i$ has rows
+$(1,a_i+\alpha_{ji},b_i)$. In the sum with factors
+$(-1)^j b_j$ the terms from the common $a_i$ cancel by a repeated
+column. The pair $ji,ij$ contributes
+$\srm(j,i,k,l)\alpha_{ji}(b_i-b_j)(b_l-b_k)$ for $j<i$ and
+remaining indices $k<l$. Multiplication by $\prod_i h_i$
+now gives \eqref{eq:rank1test} by the computation of
+\eqref{eq:theta}.
+
+The right side of \eqref{eq:rank1test} has a fixed strict sign
+at generic $u$. It agrees there with a polynomial, so its integral
+is nonzero. In Case~1, $\deg(P_*\times P_*')\le 2a-2$ contradicts
+orthogonality. In Case~2 the same argument works for any pivot
+whose limit has degree at most $a-1$. We can use the limiting test
+row because $cL_s/\eps^3$ stays bounded. Thus in
+this branch of Case~2 only $P$ can have nonzero limit, of degree
+exactly $a$. At a fixed generic $u$, \eqref{eq:rankone4} and the
+bounded weights in \eqref{eq:L} give
+$L_s\cdot(P\times P')=O(\eps)$. By \eqref{eq:rank1test}
+we have $|c|\ge c_1\eps^2$ for some $c_1>0$. Now
+\eqref{eq:bound4} implies $\widetilde C=O(\eps)$. As
+$[u^a]\widetilde C=-3ps([u^a]P-[u^{a-1}]J)$, this contradicts
+the degree of the limiting $P$.
+
+\paragraph{A vanishing limiting second-derivative component.}
+Suppose $b_i\to0$ for all $i$. In the varying derivative basis the
+three entries in \eqref{eq:rows4} divided by $h_i$ are
+\[
+ 1+O(\eps),\qquad \eps L_{ji}+O(\eps^2),\qquad
+ \eps b_i+\eps^2(a_i\alpha_{ji}+\alpha_{ji}^2/2+\beta_{ji})+o(\eps^2),
+\]
+with $L_{ji}=a_i+\alpha_{ji}$. Terms of relative order $\eps$
+multiplying the contribution with $\eps b_i$ are $o(\eps^3)$
+in the determinant. At order $\eps^2$ the sum with signs
+$(-1)^j$ of the determinants with rows $(1,L_{ji},b_i)$
+vanishes exactly. The common part is a cofactor identity with
+a repeated column of ones. In the other part the contributions
+of $\alpha_{ji}$ and $\alpha_{ij}$ cancel by symmetry. The
+same identity allows us to add $a_i^2/2$ to the coefficient
+of $\eps^2$ in the third entry. Since the determinants at this
+stage are $o(\eps^2)$, the factors $1+O(\eps)$ in
+\eqref{eq:quot4} and the order-$\eps$ terms of $F_j/h_j$
+change the contraction by $o(\eps^3)$. We conclude from
+\eqref{eq:positive4} that
+\begin{equation}\label{eq:rank1full}
+       \lim\frac{cL_\sigma}{\eps^3}
+          =\frac{\prod_i h_i}{\Delta}\,W_*\,{\cal C}(a)\,P_*
+\end{equation}
+with limiting functions on the right. In particular no rate
+beyond $b_i=o(1)$ is needed.
+
+Write the limiting $P_*=gP_0$ with $P_0$ primitive of degree
+$j$, $2\le j\le a$. Then $W_*=g^3 W_0$ where
+$W_0=\det(P_0,P_0',P_0'')$ has degree at most $3j-6$,
+by a basis of distinct degrees. The polynomial on the right
+of \eqref{eq:rank1full} is $\ell P_0$ with $\ell$ polynomial
+by primitivity. Because $\prod_i h_i=|h_0h_2|^2$, $g^4\ge0$,
+and \eqref{eq:quad4} holds, $\ell$ is nonzero and has at most
+$3j-6$ sign changes on $(-2,2)$.
+
+Let $b=2a-2$ in Case~1 and $b=2a-4$ in Case~2.
+Products of entries of $P_0$ with $P_b$ span $P_{b+j}$.
+Indeed if $b\ge j-1$, choose two real linear combinations
+which are coprime as binary forms of degree $j$. This is possible
+since the entries have no common projective zero, so the second
+combination can avoid every root of the first. The relations
+between their multiples are obtained by multiplying the two
+forms by a common factor of degree $b-j$ with opposite signs
+in reverse order. The dimension of the sum is therefore
+$2(b+1)-\max(b-j+1,0)=b+j+1$. In the remaining case $a=j=2$
+and $b=0$, the independent entries already span $P_2$.
+Hence $\ell\perp P_{b+j}$ by Lemma~\ref{lem:size4}. It must
+have at least $b+j+1$ sign changes, since otherwise the product
+of the corresponding linear factors would give a test with
+nonzero integral. As $b+j+1>3j-6$, this is impossible.
+
+The two alternatives for $\delta/\eps$ exhaust subsequences of
+\eqref{eq:bad4}, including $c=0$. This proves Theorem~\ref{thm:four}.

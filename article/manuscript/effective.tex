@@ -1,0 +1,290 @@
+\section{Rational choices of the parameters}\label{sec:effective}
+
+The exclusions proved above give rational witnesses by openness.
+We give explicit choices, including for the successive limits in
+Theorem~\ref{thm:reflection}. The exponents in the denominators can
+be very large. The formulas specify the matrices without expanding
+these denominators.
+
+\subsection{An integer polynomial detecting the boundary}
+
+Write $\norm{P}_1$ for the sum of absolute values of all coefficients
+of a polynomial, with the parameters included as indeterminates.
+We will bound the degree and coefficient norm of a polynomial
+vanishing at the boundary of the successful parameter set.
+
+\begin{lemma}\label{lem:effective}
+Let $P(\tau,y)$ have integer coefficients with $\tau\in[0,1]^k$ and
+$y\in\R^q$. Assume $P\ge0$ and $P\to\infty$ as $\norm y\to\infty$
+uniformly in $\tau$. Take an integer $t\ge1$ with $\deg_y P\le t$, an even
+$h>t$ and an integer $b\ge0$ with $\norm P_1\le2^b$. Put
+\begin{equation}\label{eq:exponent}
+ \begin{aligned}
+   a_0&=\lceil\log_2 h\rceil,\quad Q_0=(h-1)^q,\quad L_0=q(h-2)+t,\\
+   E_0&=1+Q_0\big(qa_0+1+(L_0+1)(a_0+b)\big).
+ \end{aligned}
+\end{equation}
+There is a nonzero integer polynomial $g(\tau)$ with
+$\norm g_1<2^{E_0}$ and $\deg g\le Q_0(L_0+1)\deg_\tau P$
+vanishing on the relative boundary in the cube of
+$\{\tau:\min_y P(\tau,y)>0\}$.
+\end{lemma}
+
+\begin{proof}
+The minimum $\mu(\tau)$ is continuous by restriction to a compact
+ball. For $\delta>0$ let $\mu_\delta$ be the minimum after adding
+$(\delta/h)\sum_i y_i^h$. By evaluating at an original minimizer
+we obtain $\mu_\delta\to\mu$ pointwise. At the perturbed minimum
+we have
+\[
+      y_i^{h-1}=-\delta^{-1}\partial_{y_i}P,\qquad
+      h\mu_\delta=F:=hP-\sum_i y_i\partial_{y_i}P .
+\]
+For each of the $Q_0$ monomials $u$ with individual exponents less
+than $h-1$, reduce $uF$ using these equations to a linear combination
+of the same monomials. Total degree in $y$ decreases on each
+replacement, so there are at most $L_0$ steps along any branch.
+With $H=2^b$, the bounds $\norm F_1\le hH$ and
+$\norm{\partial_{y_i}P}_1\le tH$ give a bound $B=hH(tH)^{L_0}$
+on the sum of coefficient norms in each row of the resulting
+matrix in $\tau,\delta^{-1}$. Its entries have degree in $\tau$
+at most $(L_0+1)\deg_\tau P$. The monomials at a minimizer give
+a nonzero eigenvector with eigenvalue $h\mu_\delta$.
+
+The characteristic polynomial in $z$ has norm at most
+$Q_0!(1+B)^{Q_0}<2^{E_0}$ and degree in $\tau$ at most
+$Q_0(L_0+1)\deg_\tau P$. Take its coefficient $R(\tau,z)$ at the
+highest power of $\delta^{-1}$. Multiplying the eigenvalue identity
+by the corresponding power of $\delta$ and taking the limit gives
+$R(\tau,h\mu(\tau))=0$. Divide $R$ by its largest common power of
+$z$ and set $z=0$ in the quotient to obtain $g$. The quotient
+vanishes at $h\mu$ wherever $\mu>0$. At a boundary point $\mu=0$,
+so continuity gives $g=0$.
+\end{proof}
+
+For a single parameter with $\mu(\tau)>0$ for sufficiently small
+$\tau>0$, we may take $\tau=2^{-E_0}$. In fact a nonzero root in
+$(0,1]$ of $g$ satisfies $1\le\tau\norm{g}_1$ by removing the
+lowest power and estimating the other terms. There can be no first
+zero of $\mu$ up to this parameter.
+
+For several parameters assume $\deg_\tau P\le b$, so $\deg g\le E_0$.
+We may also need an integer polynomial $F_0\ne0$ to be nonzero,
+with $\deg F_0\le E_0$ and $\norm{F_0}_1\le2^{E_0}$. Take $F_0=1$
+if no additional condition is needed. Consider the region
+\begin{equation}\label{eq:nested}
+  0<\tau_1<2^{-3E_0},\qquad
+  0<\tau_{i+1}<\tau_i^{4E_0}\quad(1\le i<k).
+\end{equation}
+On this connected region, convex in logarithmic coordinates,
+$gF_0$ has no zero. Indeed choose the monomial with nonzero
+coefficient and least exponent vector in lexicographic order
+starting at $\tau_k$. If the first differing exponent for another
+monomial is at index $i>1$, its ratio to the chosen monomial is
+at most $\tau_i/\tau_{i-1}^{2E_0}<2^{-3E_0}$ using the degree bound.
+For $i=1$ the ratio is at most $\tau_1$. The sum of coefficient
+moduli is less than $2^{2E_0}$, whereas the chosen integer coefficient
+has modulus at least one. Thus if the minimum is positive anywhere
+in \eqref{eq:nested}, it is positive throughout. In particular we
+can take
+\begin{equation}\label{eq:layers}
+                        \tau_i=2^{-(8E_0)^i}\qquad (1\le i\le k).
+\end{equation}
+
+\subsection{Two rows, four evaluations and realification}
+
+In each case we give the polynomial $P$ as a sum of squares.
+Norm constraints on all variables ensure the uniform growth in
+Lemma~\ref{lem:effective}. We can use an upper bound on $q$ because
+\eqref{eq:exponent} is increasing in $q$.
+
+\paragraph{Two outputs.}
+Start with the target $T=(1+x)^{2d-2}$ of Proposition~\ref{prop:two}.
+Take successive odd parts as in Lemma~\ref{lem:two} and choose
+parameters starting at the innermost step. Suppose $2^A$ clears
+the coefficients of $M$ in \eqref{eq:operator}, with $A=0$ for
+ordinary differentiation. For each $k$ in that lemma use the
+coefficients of $f,g,h_i$ as variables. Write $D$ for the left
+side of \eqref{eq:tuple}. Sum the squares of the coefficients of
+$T(0)D-D(0)T$ and of the four quantities
+\[
+ \norm f^2-1,\quad \norm g^2-1,\quad
+ \langle f,g\rangle,\quad \sum_i\norm{h_i}^2-1 .
+\]
+Multiply by $2^{2A}$ to obtain an integer polynomial. Since $T(0)\ne0$,
+a zero would give a normalized failure of \eqref{eq:tuple}. Take
+\[
+ \begin{aligned}
+ q&=(\ell+2)(d+1),\qquad t=8,\qquad h=10,\\
+ H&=2^{2A}\left(4(q+1)^2+
+      \big(4\norm{T}_1\ell(d+1)^5\big)^2\right),\qquad
+ b=\lceil\log_2 H\rceil .
+ \end{aligned}
+\]
+Indeed each product $h_i f$ has coefficient norm at most $(d+1)^2$.
+The image of each monomial under $L_\epsilon$ has coefficient norm
+at most $d+1$ by induction, including $\epsilon$ as an indeterminate.
+Thus $\norm D_1\le2\ell(d+1)^5$ and $H$ bounds the norm of the
+integer polynomial. Set $\epsilon=2^{-E_0}$ at this stage. The new
+denominator divides $2^{A+E_0}$.
+
+\paragraph{Four evaluations.}
+For the first row of Table~\ref{tab:targets}, use
+$\tau=\eps$ and $\sigma=0$. For the second row take $\tau=s$,
+$\eps=s^2$ and $\sigma=s$. Sum the squares of the entries of
+$X\tpose X-I_3$ and of the coefficients below degree $3p$ in
+$\det[X\ K_\eps(t+\sigma)]$. By Theorem~\ref{thm:four} the minimum
+is positive for all sufficiently small positive $\tau$. Take
+$q=3N$, $t=6$ as degree bound in the frame, $h=8$ and
+\[
+ b=\left\lceil\log_2\left(9(N+1)^2+
+        \left(2^e N^3\prod_{j=0}^{p-1}(12+32j)\right)^2
+                    \right)\right\rceil ,
+\]
+where $e=0$ or $3p$ in the respective cases.
+The sums of the entry norms in each frame column and in column $j$
+of \eqref{eq:K} are bounded by $N$ and $4+8+32j$ before translation.
+The product bounds the determinant norm, and substitution of $t+s$
+for $t$ costs a factor at most $2^{3p}$. Hence $\tau=2^{-E_0}$
+suffices. For $(3,6)$ this gives $E_0=1471299793319532532324367771$.
+
+\paragraph{Both counts even.}
+Use the real and imaginary coefficients of $Z$ in
+Theorem~\ref{thm:realify} as parameters in any fixed order. Sum
+the squares of the entries of $X\tpose X-I_m$ and of the coefficients
+below degree $n$ of $\det(Z_\R X)$. Take
+\[
+ \begin{aligned}
+ q&=mN,\quad t=2m,\quad h=2m+2,\\
+ H&=m^2(N+1)^2+\big(m!\,(N(p+1))^m\big)^2,\qquad
+ b=2m+\lceil\log_2 H\rceil .
+ \end{aligned}
+\]
+Each entry of $Z_\R X$ has coefficient norm at most $N(p+1)$,
+so $H$ suffices. The degree in the parameters is at most $2m$.
+By Theorem~\ref{thm:realify} every open region of parameters
+contains a successful choice. Thus \eqref{eq:layers} applies.
+
+\subsection{The reflected pair}
+
+For Theorem~\ref{thm:reflection}, a single choice must handle
+the generality of the functional, the order of the three limits
+and invertibility of the system in \eqref{eq:resdef}. We first
+give the full list of parameters. Let $J=40d+2$, $y_i=i$ for
+$1\le i\le J$, and put
+\begin{equation}\label{eq:integerweights}
+ \chi_i^0=(-1)^{J-i}\binom{J-1}{i-1}
+   \sum_{h=1}^{J} 2\operatorname{Re}
+           \prod_{\substack{1\le k\le J\\k\ne i}}(\ii h-k).
+\end{equation}
+By Lagrange interpolation these integers represent $(J-1)!$ times
+the sum of evaluations at $\pm\ii h$ for polynomials of degree
+at most $J-1$. Thus they satisfy \eqref{eq:positiveM}. Use
+\eqref{eq:exponent} and \eqref{eq:layers} with
+\begin{equation}\label{eq:reflectlayers}
+ \begin{gathered}
+ q=3N,\qquad t=6,\qquad h=8,\qquad b=J^{13},\qquad k=J+3,\\
+ \chi_i=\chi_i^0+\tau_i,\qquad
+ \rho=\tau_{J+1},\qquad\lambda=-1+\tau_{J+2},\qquad s=\tau_{J+3}.
+ \end{gathered}
+\end{equation}
+The nodes and residues are then given by \eqref{eq:nodes}, with
+$\mu=S_L(3)$ as in Section~\ref{sec:reflection}.
+
+To prove that these choices suffice we express the frame determinant
+at the integers $v=1,\ldots,n+1$ by polynomial determinants. Write
+$P(t)=\binom{F(t)}{G(t)}$ on a frame. Instead of solving for all
+entries in \eqref{eq:resdef}, solve for the rows
+$\ell_i=\omega(z_i)\mathcal R(\lambda z_i)$.
+With $\ell$ their stack this system is $\mathsf B\ell=\mathsf T$,
+where
+\[
+ \mathsf B_{ij}=\delta_{ij}+
+  s\xi_j\frac{\omega(z_i)\omega^\perp(z_j/\lambda)}
+                       {\lambda z_i-z_j},\qquad
+ \mathsf T_i=\omega(z_i)P(\lambda z_i).
+\]
+Here $\delta_{ij}$ is the Kronecker delta. Define
+\[
+ \mathsf C_{v,j}=s\xi_j
+  \begin{pmatrix}
+    \omega^\perp(z_j/\lambda)/(v-z_j)\\
+    \omega(v)\omega^\perp(z_j/\lambda)/(v(\lambda v-z_j))
+  \end{pmatrix},\qquad
+ \mathsf D_v=\begin{pmatrix}P(v)\\ \omega(v)P(\lambda v)/v\end{pmatrix}.
+\]
+These are the columns of $\mathsf C_v$ and the full block
+$\mathsf D_v$, respectively. Then
+$R(v)X=\mathsf D_v-\mathsf C_v\mathsf B^{-1}\mathsf T$.
+
+A common denominator for all entries is
+\begin{equation}\label{eq:commonDen}
+\begin{split}
+ \Gamma={}&(J!)^{4J}(\rho\lambda)^{4J}
+       \prod_{i,j=1}^{J}(\lambda j-i)\\
+ &{}\cdot\prod_{v=1}^{n+1}\prod_{j=1}^{J}
+               (v\rho j-1)(\lambda v\rho j-1).
+\end{split}
+\end{equation}
+In fact $(\lambda z_i-z_j)^{-1}=\rho ij/(\lambda j-i)$, and
+the other two differences give the factors on the second line.
+The evaluations at $z_i,z_j/\lambda,\lambda z_i$ introduce at
+most $2J$ powers of the denominators $\rho,\lambda$ and integers
+at most $J$ per entry, since $\deg A,\deg B,d<J$ and $n+1<J$.
+Define integer polynomials
+\[
+ \Phi_v=\det\left(\Gamma
+       \begin{pmatrix}\mathsf B&\mathsf T\\
+                       \mathsf C_v&\mathsf D_v\end{pmatrix}\right),
+ \qquad F_0=\Gamma\det(\Gamma\mathsf B).
+\]
+The latter is nonzero as a polynomial since $\mathsf B=I$ at $s=0$.
+At $F_0\ne0$ we have
+$\Phi_v=\Gamma^{J+3}\det(\mathsf B)\det(R(v)X)$.
+Take as the polynomial in Lemma~\ref{lem:effective} the sum of
+squares of entries of $X\tpose X-I_3$ and of
+$\Phi_v-\Phi_1$ for $2\le v\le n+1$. It has frame degree at most
+six since only three columns involve $X$. Its minimum is positive
+exactly when all real frame determinants are nonconstant, on
+$F_0\ne0$. Indeed the $n+1$ evaluations determine a polynomial
+of degree at most $n$.
+
+We check the height bound in \eqref{eq:reflectlayers}. The recurrence
+gives $\norm{\widehat S_i}_1\le5^i$, and each entry of $\omega$
+has norm at most $5^J$. By \eqref{eq:integerweights},
+$|\chi_i^0|\le 2J(4J)^{J-1}<2^{J^2}$. The product of the factor
+norms in \eqref{eq:commonDen}, including $(J!)^{4J}$, is at most
+\[
+           (J!)^{4J}2^{4J}(3J)^{J^2}(2J^2+1)^{2J^2}<2^{J^4}.
+\]
+Every cleared entry has degree and logarithm to base two of its
+nonzero coefficient norm at most $J^5$. To see the latter bound,
+expand the at most two entries of $\omega$ and the frame row in
+each term. After cancellation of denominator factors the remaining
+part of $\Gamma$ has the same norm bound $2^{J^4}$. The other
+factors cost at most
+\[
+         2\cdot 5^{2J}(d+1)(1+2^{J^2})(2J)^{6J}
+\]
+by \eqref{eq:nodes}, the integer evaluations, the numerators of
+the three differences and $\norm{\lambda}_1=2$. Here $\Gamma$
+has degree at most $5J^2+8J$, and at most $6J$ additional powers
+occur per term. Since $J\ge82$, determinant expansion gives
+degree and log norm at most $J^7$ for $F_0$ and each $\Phi_v$.
+Squaring and summing gives both required bounds with $b=J^{13}$.
+
+Finally every region \eqref{eq:nested} for these parameters contains
+a successful choice. For the first $J$ parameters we have an open
+set accumulating at zero. Its image in the space of functionals
+contains open sets arbitrarily close to the positive functional
+in \eqref{eq:integerweights}, since the evaluation map onto the
+dual is surjective. We can thus meet \eqref{eq:positiveM} and
+avoid all exceptional sets of Section~\ref{sec:exceptional} as well as
+the hyperplanes $\chi_i=0$. For these fixed weights the remaining
+inequalities permit $\rho$ arbitrarily small, then $\lambda$
+arbitrarily close to $-1$ from above, then $s$ arbitrarily small.
+For fixed admissible $\rho,\lambda$ the determinant of $\mathsf B$
+is nonzero near $s=0$. Failure throughout this region would therefore
+give the successive limits excluded in Section~\ref{sec:roots}.
+The connectedness argument after \eqref{eq:nested} proves the
+claim for the specific tuple \eqref{eq:reflectlayers}.
