@@ -16,20 +16,20 @@ $$
 \dot{x}=Ax+Bu,\qquad y=Cx,\qquad u=Ky.
 $$
 
-Here $A\in\mathbb R^{n\times n}$, $B\in\mathbb R^{n\times p}$, $C\in\mathbb R^{m\times n}$ and $K\in\mathbb R^{p\times m}$. The closed-loop state matrix is $A+BKC$. Its spectral abscissa is
+Here $A\in\mathbb{R}^{n\times n}$, $B\in\mathbb{R}^{n\times p}$, $C\in\mathbb{R}^{m\times n}$ and $K\in\mathbb{R}^{p\times m}$. The closed-loop state matrix is $A+BKC$. Its spectral abscissa is
 
 $$
-\alpha(L)=\max_{\lambda\in\sigma(L)}\operatorname{Re}\lambda .
+\alpha(L)=\max_{\lambda\in\sigma(L)}\mathrm{Re}\lambda .
 $$
 
-A plant is stabilizable by real static output feedback if some constant real gain makes $\alpha(A+BKC)<0$. Write
+A plant is stabilizable by real static output feedback if some constant real gain makes $\alpha(A+BKC)\lt 0$. Write
 
 $$
-\mathcal P_{m,p}=\mathbb R^{n\times n}\times\mathbb R^{n\times p}\times\mathbb R^{m\times n},
+\mathcal{P}_{m,p}=\mathbb{R}^{n\times n}\times\mathbb{R}^{n\times p}\times\mathbb{R}^{m\times n},
 $$
 
 $$
-\mathcal S_{m,p}=\lbrace (A,B,C)\in\mathcal P_{m,p}:\exists K\in\mathbb R^{p\times m},\ \alpha(A+BKC)<0\rbrace .
+\mathcal{S}_{m,p}=\lbrace (A,B,C)\in\mathcal{P}_{m,p}:\exists K\in\mathbb{R}^{p\times m},\ \alpha(A+BKC)\lt 0\rbrace .
 $$
 
 [Eremenko's problem](https://www.math.purdue.edu/~eremenko/uns1.html) asks for which input/output counts this open set is **dense** in the Euclidean plant space. The dimension $n=mp$ is critical because the number of scalar gain parameters equals the number of coefficients of a monic characteristic polynomial of degree $n$. Complex generic pole assignment has a classical enumerative answer, but real stabilization is different: failure to assign some polynomial need not rule out assignment of a stable one.
@@ -38,30 +38,30 @@ $$
 
 Put $s=\min(m,p)$, $q=\max(m,p)$, and $n=mp$.
 
-**Positive cases.** If $s=1$, or $s=2$ and $q+1$ is a power of two, there exists a single dense open subset $G\subset\mathcal P_{m,p}$ such that
+**Positive cases.** If $s=1$, or $s=2$ and $q+1$ is a power of two, there exists a single dense open subset $G\subset\mathcal{P}_{m,p}$ such that
 
 $$
 \begin{gathered}
 \forall(A,B,C)\in G,\quad
-\forall h(t)\in\mathbb R[t]\text{ monic of degree }n,\\
-\exists K\in\mathbb R^{p\times m}:
+\forall h(t)\in\mathbb{R}[t]\text{ monic of degree }n,\\
+\exists K\in\mathbb{R}^{p\times m}:
 \quad \det(tI_n-A-BKC)=h(t).
 \end{gathered}
 $$
 
-In particular, $\mathcal S_{m,p}$ is dense. These positive cases are classical.
+In particular, $\mathcal{S}_{m,p}$ is dense. These positive cases are classical.
 
 **Negative cases.** Suppose $s=3$, or both $m$ and $p$ are even, or $s=2$ with $q+1$ not a power of two. Then
 
 $$
 \begin{gathered}
-\forall M>0,\quad \exists\,U\subset\mathcal P_{m,p}\text{ nonempty and open}:\\
+\forall M\gt 0,\quad \exists\,U\subset\mathcal{P}_{m,p}\text{ nonempty and open}:\\
 \forall(A,B,C)\in U,\quad
-\forall K\in\mathbb R^{p\times m},\qquad \alpha(A+BKC)>M.
+\forall K\in\mathbb{R}^{p\times m},\qquad \alpha(A+BKC)\gt M.
 \end{gathered}
 $$
 
-Thus $\mathcal S_{m,p}$ is not dense. The obstruction persists on an open neighborhood and has an arbitrarily prescribed positive instability margin. It does not restrict the norm of the feedback gain.
+Thus $\mathcal{S}_{m,p}$ is not dense. The obstruction persists on an open neighborhood and has an arbitrarily prescribed positive instability margin. It does not restrict the norm of the feedback gain.
 
 | Channel counts (up to transposition) | Density of stabilizable plants |
 | --- | --- |
@@ -95,10 +95,10 @@ $$
 d(m,p)=(mp)!\frac{\prod_{i=0}^{m-1}i!}{\prod_{i=0}^{m-1}(p+i)!}.
 $$
 
-Its oddness gives the classical positive cases. For the negative cases, the key is to construct polynomial determinant maps on real Grassmannians. For a polynomial matrix $V(z)$ and each real full-rank frame $X$ representing an $m$-plane in $\mathbb R^{m+p}$, the proof achieves an exclusion of the form
+Its oddness gives the classical positive cases. For the negative cases, the key is to construct polynomial determinant maps on real Grassmannians. For a polynomial matrix $V(z)$ and each real full-rank frame $X$ representing an $m$-plane in $\mathbb{R}^{m+p}$, the proof achieves an exclusion of the form
 
 $$
-\det(V(z)X)\notin\mathbb R z^n .
+\det(V(z)X)\notin\mathbb{R} z^n .
 $$
 
 The excluded line includes the zero polynomial. Consequently the compactified proof controls real gain subspaces approaching the boundary, not only finite gains. The state-space realization and compactness argument yield a robust eigenvalue bound; translating the state matrix supplies the prescribed instability margin.
