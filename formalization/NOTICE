@@ -1,0 +1,4 @@
+Haibo Lu (Shanghai Institute of Technology), 2026.
+Original formalization code: Apache-2.0. Mathlib and all upstream dependencies retain their own licenses.
+AI-assisted development: OpenAI Codex (GPT-6.3 Astra). Pinned Mathlib finite-sum inequalities are imported, not relicensed.
+The paper remains CC BY 4.0 as specified in PAPER-LICENSE.md.

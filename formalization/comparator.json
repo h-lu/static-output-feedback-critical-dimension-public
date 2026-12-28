@@ -1,0 +1,10 @@
+{
+  "challenge_module": "Challenge",
+  "solution_module": "Solution",
+  "theorem_names": [
+    "CriticalFeedback.theorem_1_1",
+    "CriticalFeedback.density_classification",
+    "CriticalFeedback.corollary_1_2"
+  ],
+  "permitted_axioms": ["propext", "Quot.sound", "Classical.choice"]
+}

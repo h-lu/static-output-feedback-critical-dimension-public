@@ -10,6 +10,14 @@
 
 This integrated December 28 version extends and incorporates the [December 27 partial classification](https://github.com/h-lu/static-output-feedback-critical-dimension-public/tree/6c3d94ecd9fd3074e88f536f73673cdd730b368d), previously published at [Zenodo DOI 10.5281/zenodo.25679786](https://doi.org/10.5281/zenodo.25679786) and [Hexagon 2612.09199v1](https://hexagonmath.org/2612.09199v1).
 
+## Lean formalization
+
+[![Lean official verification](https://github.com/h-lu/static-output-feedback-critical-dimension-public/actions/workflows/lean.yml/badge.svg)](https://github.com/h-lu/static-output-feedback-critical-dimension-public/actions/workflows/lean.yml)
+
+All three frozen principal results of the complete V2 have been formally proved and independently checked locally by LeanChecker, Con-Ron and NanoDa. The proofs preserve the full quantifiers and exact types, use only the three standard axioms, and contain no proof placeholders. Of 269 active supporting statements, 223 were individually checked; the remaining 46 are alternative-proof and appendix statements that the principal results do not depend on. This is complete principal-theorem formalization, not individual proof of every auxiliary statement. The official protected CI is pending its first report.
+
+[Formalization project and scope](formalization/README.md) · [Solution.lean](formalization/Solution.lean) · [Comparator targets](formalization/comparator.json) · [License scope](LICENSE-SCOPE.md).
+
 ## The problem and its significance
 
 Consider real continuous-time linear plants with $p$ inputs, $m$ outputs, and $n=mp$ states:

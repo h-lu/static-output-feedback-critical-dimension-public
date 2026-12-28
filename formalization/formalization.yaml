@@ -1,0 +1,52 @@
+version: v0.4
+project:
+  name: A classification of generic stabilizability by real static output feedback at the critical dimension
+  description: >-
+    Full principal classification at critical dimension n=mp for all positive input and output counts:
+    dense real static output-feedback stabilizability exactly at odd Grassmannian Plücker degree,
+    simultaneous arbitrary real pole placement on one dense open set, open negative sets with
+    every constant real feedback gain leaving a pole beyond a prescribed positive margin,
+    and the corresponding polynomial Grassmannian corollary.
+  authors: [Haibo Lu]
+  responsible_maintainers: [Haibo Lu]
+  license: Apache-2.0
+classification:
+  arxiv: [math.OC, eess.SY, math.AG]
+  msc2020: [93D15, 93B55, 14M15]
+sources:
+  - title: A classification of generic stabilizability by real static output feedback at the critical dimension
+    authors: [Haibo Lu]
+    type: paper
+    relationship: formalizes
+    license: CC-BY-4.0
+    location: https://github.com/h-lu/static-output-feedback-critical-dimension-public/blob/45e9bfdc29b831d310b98f6d4b4e2dabe5ce781b/paper.pdf
+    note: Theorem 1.1, its density consequences, and Corollary 1.2 in the 56-page V2.
+status:
+  scope: All three frozen principal statements proved; 223 of 269 active supporting statements independently checked. The remaining 46 alternative-route and appendix statements are not dependencies of the principal proofs.
+  sorry_count: 0
+  sorry_in_definitions: 0
+  axioms: [propext, Quot.sound, Classical.choice]
+  notes: Proof-side status; Challenge.lean contains the comparison-side placeholders.
+  main_results:
+    - {declaration: CriticalFeedback.theorem_1_1, file: Solution.lean, sorry_count: 0, comparator_config: comparator.json}
+    - {declaration: CriticalFeedback.density_classification, file: Solution.lean, sorry_count: 0, comparator_config: comparator.json}
+    - {declaration: CriticalFeedback.corollary_1_2, file: Solution.lean, sorry_count: 0, comparator_config: comparator.json}
+automation:
+  methods:
+    - method: agent
+      framework: OpenAI Codex
+      models: [GPT-6.3 Astra]
+      tool_setup: Lean 4.36.0 and pinned Mathlib, local LeanChecker, Con-Ron and NanoDa.
+  notes: AI-assisted independent statement alignment, proof development and local export replays.
+alignment:
+  namespace: CriticalFeedback
+  statements:
+    - {source: Theorem 1.1, lean: CriticalFeedback.theorem_1_1, module: Solution, status: proved}
+    - {source: Density consequences of Theorem 1.1, lean: CriticalFeedback.density_classification, module: Solution, status: proved}
+    - {source: Corollary 1.2, lean: CriticalFeedback.corollary_1_2, module: Solution, status: proved}
+review:
+  status: Local semantic review and all three principal proof verifications completed.
+  notes: >-
+    Frozen statement types, expanded types, universe parameters and standard axiom sets matched;
+    local LeanChecker, Con-Ron verified mode and NanoDa accepted the same final export.
+    Official protected verification is a separate workflow.

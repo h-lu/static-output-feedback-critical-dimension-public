@@ -1,0 +1,65 @@
+{
+  "CriticalFeedback.corollary_1_2": {
+    "axioms": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "equalFields": [
+      "type",
+      "expanded",
+      "levelParams"
+    ],
+    "openOrHistoricalGoalsReached": [],
+    "proofTermSHA256": "96c95dd2757160d418359565de06563be5680da5eafadc63f8cfc6cdd1dbf578",
+    "reachableProjectNames": 7868,
+    "reachableSupportProofs": 164,
+    "sha256": {
+      "expanded": "854344e7027592038e055adf9e669df8c0f6928fcd9552134f040aff2060546e",
+      "levelParams": "4f53cda18c2baa0c0354bb5f9a3ecbe5ed12ab4d8e11ba873c2f11161202b945",
+      "type": "2b8e39122ffecc3d3219c6b4ec6ffe3d8ba5655727c72377b4255bf45db23be6"
+    }
+  },
+  "CriticalFeedback.density_classification": {
+    "axioms": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "equalFields": [
+      "type",
+      "expanded",
+      "levelParams"
+    ],
+    "openOrHistoricalGoalsReached": [],
+    "proofTermSHA256": "cb6a7b128a1a9da9fc8ffd430265808eda79c5f8769db754fa5c997a265c9235",
+    "reachableProjectNames": 7883,
+    "reachableSupportProofs": 164,
+    "sha256": {
+      "expanded": "2064de016fb6974ed1ed32784c7670f9636af5492f13781c3aadc37efe706b0b",
+      "levelParams": "4f53cda18c2baa0c0354bb5f9a3ecbe5ed12ab4d8e11ba873c2f11161202b945",
+      "type": "b7b4175ae37a0fe8613b75ec3fa8d342093169732db79d9030f17ccb1ea94a14"
+    }
+  },
+  "CriticalFeedback.theorem_1_1": {
+    "axioms": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "equalFields": [
+      "type",
+      "expanded",
+      "levelParams"
+    ],
+    "openOrHistoricalGoalsReached": [],
+    "proofTermSHA256": "a5af6c2dba6144695bce2897bdcb272a6c53fe8e09aa619738deec8b77043810",
+    "reachableProjectNames": 7872,
+    "reachableSupportProofs": 163,
+    "sha256": {
+      "expanded": "3e4f91db0b8984d0db7f1afb3d03b7add99d52218e79461af981d692040860f6",
+      "levelParams": "4f53cda18c2baa0c0354bb5f9a3ecbe5ed12ab4d8e11ba873c2f11161202b945",
+      "type": "1b180861c113758c33a0df85265f111c68b2671c529834fe2500e2f573623c9b"
+    }
+  }
+}
