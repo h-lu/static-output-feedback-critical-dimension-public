@@ -1,5 +1,9 @@
 # A classification of generic stabilizability by real static output feedback at the critical dimension
 
+[![Lean official verification](https://github.com/h-lu/static-output-feedback-critical-dimension-public/actions/workflows/lean.yml/badge.svg?branch=main)](https://github.com/h-lu/static-output-feedback-critical-dimension-public/actions/runs/52292832245)
+
+**Formalization scope:** All three frozen V2 principal results passed official verification. This does not claim independent checking of every auxiliary or appendix statement. [official run](https://github.com/h-lu/static-output-feedback-critical-dimension-public/actions/runs/52292832245).
+
 **Haibo Lu** · Shanghai Institute of Technology · 28 December 2026
 
 [Read the complete paper (PDF, 56 pages)](paper.pdf) · [LaTeX source](article/manuscript/main.tex) · [Source archive with build script](article-source.zip) · [Exact manuscript source](article-source.tar.gz) · [Checksums](SHA256SUMS)
@@ -12,7 +16,7 @@ This integrated December 28 version extends and incorporates the [December 27 pa
 
 ## Lean formalization
 
-[![Lean official verification](https://github.com/h-lu/static-output-feedback-critical-dimension-public/actions/workflows/lean.yml/badge.svg)](https://github.com/h-lu/static-output-feedback-critical-dimension-public/actions/workflows/lean.yml)
+
 
 All three frozen principal results of the complete V2 have been formally proved and independently checked locally by LeanChecker, Con-Ron and NanoDa. The proofs preserve the full quantifiers and exact types, use only the three standard axioms, and contain no proof placeholders. Of 269 active supporting statements, 223 were individually checked; the remaining 46 are alternative-proof and appendix statements that the principal results do not depend on. This is complete principal-theorem formalization, not individual proof of every auxiliary statement. The [official protected CI report](https://github.com/h-lu/static-output-feedback-critical-dimension-public/actions/runs/52292832245) passed on proof commit [`9eb2f99`](https://github.com/h-lu/static-output-feedback-critical-dimension-public/commit/9eb2f9908868534452e2956db11c7da438eb440d): all three principal statements were accepted by the default Lean kernel and the independent Con-Ron and NanoDa checkers, with no errors or warnings. Palomar registration is not yet complete.
 
